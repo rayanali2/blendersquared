@@ -24,7 +24,13 @@ def good(s, c):
 
 
 with ZipFile(ROOT / "dist/blender_squared_bridge-0.4.0.zip") as z:
-    assert "geometry.py" not in z.namelist()
+    expected = {
+        "COPYING", "blender_manifest.toml", "bridge.blend", "__init__.py",
+        "bridge.py", "contract.py", "intent.py", "monitor.py", "planner.py",
+        "proposal.py", "revision.py", "wire.py",
+    }
+    assert len(z.namelist()) == len(expected) and set(z.namelist()) == expected
+    assert z.testzip() is None
     for name in z.namelist():
         assert (ROOT / "extension" / name).read_bytes() == z.read(name)
         if name.endswith(".py"):
