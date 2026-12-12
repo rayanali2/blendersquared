@@ -180,6 +180,11 @@ if not offline and os.getenv("B2_MIX"):
         ),
         ("read", "Measure the distance between Birch and Cedar.", "blocks", dict(measure=True)),
     ]
+if os.getenv("B2_FRESH") == "1":
+    if offline or os.getenv("B2_MIX"):
+        raise ValueError("Release trials require the live planner and a dedicated run")
+    from release_cases import CASES, LAYOUTS
+
 rows = []
 out = root / "reports" / (os.getenv("B2_LABEL", "offline" if offline else "jobs") + ".json")
 out.parent.mkdir(exist_ok=True)
