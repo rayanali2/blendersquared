@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from extension.intent import derive
+from regex_baseline import derive
 from semantic_cases import FOCUSED
 from bridge_case import REQUEST
 
@@ -40,7 +40,7 @@ src[2] = mesh("Owl", -4, 6)
 assert derive(FOCUSED[1].text, src).goals[0].owner == 2
 assert derive(FOCUSED[4].text, src).goals[1].center(src) == (-4, 1, 9.25)
 print("PASS named ownership, swaps, ties, per-anchor clearance and unsupported requests")
-from extension.intent import displacement
+from regex_baseline import displacement
 
 assert displacement("+3 m along y") == displacement("3 m along +y") == (0, 3, 0)
 assert displacement("-3 m along y") == displacement("3 m along -y") == (0, -3, 0)

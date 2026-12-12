@@ -7,10 +7,11 @@ from .contract import instruction, call, BRIDGE, MAX_PROGRAM
 from .wire import transaction, measurement, read
 from .revision import Revision, require, ok, failure, plain
 from .monitor import Screen
-from .intent import derive, Unresolved
+from .intent import Unresolved
+from .proposal import compile_plan
 
 EDIT = {"move", "scale", "prune", "weld", "split", "snap"}
-CREATE = {"duplicate", "box"}
+CREATE = {"duplicate", "box", "join"}
 
 
 def verify(test, reason):
@@ -71,6 +72,27 @@ class Shape:
                 "Reference connectivity mismatch",
             )
 
+    def combined(self, first, second):
+        # A node join may reorder its inputs. Require the same oriented faces,
+        # undirected edges and vertex multiplicities in world space.
+        from collections import Counter
+
+        def multisets(s):
+            xyz = [tuple(p) for p in s.xyz]
+
+            def face(indices):
+                ring = tuple(xyz[i] for i in indices)
+                return min(ring[i:] + ring[:i] for i in range(len(ring)))
+
+            return (
+                Counter(xyz),
+                Counter(tuple(sorted((xyz[i], xyz[j]))) for i, j in s.edges),
+                Counter(face(f) for f in s.faces),
+            )
+
+        for got, a, b in zip(multisets(self), multisets(first), multisets(second)):
+            verify(got == a + b, "Join changed geometry")
+
     def bounds(self):
         return [Vector([f(p[i] for p in self.xyz) for i in range(3)]) for f in (min, max)]
 
@@ -99,6 +121,33 @@ class Shape:
             )
 
 
+def local_layers(source, out):
+    """Undo slot union introduced by transporting unrelated meshes in one GN geometry."""
+    verify(len(source.polygons) == len(out.polygons), "Face mapping changed")
+    slots = list(source.materials)
+    assignments = [f.material_index for f in source.polygons]
+    # Only metadata is restored. Coordinates and connectivity remain the VM output.
+    if list(out.materials) != slots:
+        out.materials.clear()
+        for slot in slots:
+            out.materials.append(slot)
+    for f, idx in zip(out.polygons, assignments):
+        if f.material_index != idx:
+            f.material_index = idx
+    verify([f.material_index for f in out.polygons] == assignments, "Material assignment changed")
+    for attr in list(out.attributes):
+        if not attr.is_required and attr.name not in source.attributes:
+            out.attributes.remove(attr)
+    for layer in source.uv_layers:
+        actual = out.uv_layers.get(layer.name)
+        verify(
+            actual is not None
+            and len(actual.data) == len(layer.data)
+            and all((u.uv - v.uv).length <= 2e-6 for u, v in zip(actual.data, layer.data)),
+            "UV mapping changed",
+        )
+
+
 def check_edit(c, old, new, reference):
     op = c["op"]
     if op == "box":
@@ -109,6 +158,8 @@ def check_edit(c, old, new, reference):
             and all((Vector(list(map(abs, p))) - half).length < 1e-5 for p in new.xyz),
             "Box dimensions differ",
         )
+    elif op == "join":
+        new.combined(old, reference)
     elif op == "duplicate":
         old.same(new)
     elif op in ("move", "scale"):
@@ -142,6 +193,20 @@ def check_edit(c, old, new, reference):
         )
 
 
+def stamp(obj):
+    """Only use a previous turn when its named result and geometry are still in scope."""
+    from .revision import fingerprint
+    from hashlib import sha256
+
+    record = (
+        obj.name_full,
+        obj.data.name_full,
+        tuple(tuple(r) for r in obj.matrix_world),
+        fingerprint(obj.data),
+    )
+    return sha256(repr(record).encode()).hexdigest()
+
+
 class Session(Revision):
     def __init__(self, context, *, control=False):
         self.scene = context.scene
@@ -154,6 +219,8 @@ class Session(Revision):
         require(1 <= len(self.originals) <= 4, "SCOPE", "Select one to four meshes")
         dg = context.evaluated_depsgraph_get()
         users = bpy.data.user_map(subset=set(self.originals.values()))
+        state = getattr(self.scene, "b2_bridge", None)
+        recent = getattr(state, "last_result", "")
         self.meta = {}
         self.shapes = {}
         self.program = []
@@ -186,7 +253,17 @@ class Session(Revision):
                     isinstance(p, (bpy.types.Collection, bpy.types.Scene)) for p in users.get(o, ())
                 )
             )
-            self.meta[k] = dict(handle=k, name=o.name, editable=edit, created=False, changed=False)
+            self.meta[k] = dict(
+                handle=k,
+                name=o.name,
+                editable=edit,
+                created=False,
+                changed=False,
+                input_matrix_world=[list(row) for row in m.matrix_world],
+                metres_per_unit=self.unit,
+            )
+            if recent and stamp(o) == recent:
+                self.meta[k]["last_applied"] = True
             self.shapes[k] = Shape.capture(m.data, Matrix.Scale(self.unit, 4) @ m.matrix_world)
         # No language decision is possible until the native sensor has run.
         self.initial = self.dispatch(call("list"), initial=True)
@@ -201,13 +278,31 @@ class Session(Revision):
             not self.program or self.accepted, "INCOMPLETE", "Finish or discard the current turn"
         )
         self._request = text
+        self.obs = {
+            k: {
+                key: v
+                for key, v in item.items()
+                if key not in ("off_reference", "shared_reference", "verified", "queried")
+            }
+            for k, item in self.obs.items()
+        }
         self.start_obs = self.obs
         self.start_shapes = self.shapes
-        self.intent = derive(text, self.start_obs)
-        self.annotate_repair(self.obs, self.shapes)
-        self.turns.append((len(self.program), text))
+        self.intent = None
         self.accepted = False
         self.seal = None
+
+    def bind(self, proposal):
+        import json
+
+        require(
+            self.request and self.intent is None and not self.control, "SCOPE", "Set a new request"
+        )
+        data = json.loads(json.dumps(proposal, allow_nan=False))
+        self.intent = compile_plan(self.request, self.start_obs, data)
+        self.obs = {k: dict(v) for k, v in self.start_obs.items()}
+        self.annotate_repair(self.obs, self.shapes)
+        self.turns.append((len(self.program), self.request, data))
 
     def annotate_repair(self, obs, shapes, c=None):
         if not self.intent:
@@ -272,7 +367,7 @@ class Session(Revision):
         if op in CREATE:
             handle = len(meta) + 1
             require(handle <= 16, "BUDGET", "Too many outputs")
-            name = "Box" if op == "box" else meta[t]["name"] + " copy"
+            name = {"box": "Box", "join": "Joined"}.get(op) or meta[t]["name"] + " copy"
             meta[handle] = dict(handle=handle, name=name, created=True, changed=True, editable=True)
         if op in EDIT:
             require(meta[t]["editable"], "READ_ONLY", "Duplicate the evaluated mesh before editing")
@@ -324,6 +419,9 @@ class Session(Revision):
                     self.shapes[k].same(shape)
                 if record["changed"]:
                     verify(all(p.area > 1e-12 for p in m.polygons), "Degenerate faces")
+            for k, item in obs.items():
+                if self.obs.get(k, {}).get("queried") or (op in ("inspect", "measure") and k == t):
+                    item["queried"] = True
             self.annotate_repair(obs, shapes, c)
             if op == "accept":
                 if self.intent:
@@ -346,7 +444,13 @@ class Session(Revision):
         if op == "measure":
             a, d = obs[t], obs[b]
             gaps = [max(0, a["min"][i] - d["max"][i], d["min"][i] - a["max"][i]) for i in range(3)]
-            return ok(native=row, distance=math.hypot(*gaps), axis_gaps=gaps)
+            return ok(
+                native=row,
+                distance=math.hypot(*gaps),
+                axis_gaps=gaps,
+                bottom_minus_top=a["min"][2] - d["max"][2],
+                source="Host reduction of VM bounds",
+            )
         if handle:
             return ok(native=row, handle=handle, object=obs[handle])
         return (
@@ -401,11 +505,26 @@ class Session(Revision):
                     ob = self.originals.get(k)
                     # Only a world metres -> object coordinates basis change is allowed.
                     if ob:
+                        local_layers(ob.data, out)
                         matrix = ob.matrix_world.copy()
                         for c in self.program:
                             if c["target"] == k and c["op"] == "move":
                                 matrix.translation += Vector(c["vector"]) / self.unit
                     else:
+                        creator = next(
+                            c
+                            for c, row in zip(self.program, self.rows)
+                            if row["output"] == k and c["op"] in CREATE
+                        )
+                        if creator["op"] == "box":
+                            out.materials.clear()
+                            for attr in list(out.attributes):
+                                if not attr.is_required and attr.name != "UVMap":
+                                    out.attributes.remove(attr)
+                        elif creator["op"] == "duplicate" and creator["target"] in self.originals:
+                            src = self.originals[creator["target"]]
+                            if not src.modifiers:
+                                local_layers(src.data, out)
                         matrix = Matrix.Translation(Vector(self.obs[k]["center"]) / self.unit)
                     out.transform(matrix.inverted() @ Matrix.Scale(1 / self.unit, 4))
                     out.update()
@@ -436,6 +555,7 @@ class Session(Revision):
             self.accepted = False
             return ok(
                 names=[o.name for o in targets.values()],
+                last_result=stamp(next(iter(targets.values()))) if len(targets) == 1 else "",
                 cycles=sum(s["cycles"] for s in self.rows),
                 source="Geometry Nodes evaluated mesh",
             )

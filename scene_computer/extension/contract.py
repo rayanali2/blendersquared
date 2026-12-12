@@ -136,7 +136,7 @@ def constrained_schema():
 BRIDGE = {
     k: NATIVE.index(k) for k in ("inspect", "split", "snap", "weld", "accept", "refuse", "prune")
 }
-BRIDGE.update(box=11, duplicate=12, move=13, scale=14, list=15, measure=16, verify=17)
+BRIDGE.update(box=11, duplicate=12, move=13, scale=14, list=15, measure=16, verify=17, join=18)
 MAX_PROGRAM = 16
 
 

@@ -1,0 +1,42 @@
+name: Scene Computer
+on:
+  pull_request:
+    branches: [main]
+    paths: ['scene_computer/**', '.github/workflows/scene-computer.yml']
+  push:
+    branches: [main]
+    paths: ['scene_computer/**', '.github/workflows/scene-computer.yml']
+permissions:
+  contents: read
+jobs:
+  headless:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: scene_computer
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install verified Blender 4.5.17 LTS
+        run: |
+          cd "$RUNNER_TEMP"
+          archive=blender-4.5.17-linux-x64.tar.xz
+          for base in https://download.blender.org/release \
+                      https://mirrors.ocf.berkeley.edu/blender/release \
+                      https://ftp.halifax.rwth-aachen.de/blender/release
+          do
+            if curl --fail --location --proto '=https' --connect-timeout 10 --max-time 180 --retry 1 \
+              -o "$archive.part" "$base/Blender4.5/$archive" &&
+              echo "b7d09d1aa7c346fed1e56390e815dbf1589d47324734fbad9e2007fe75ca0b8d  $archive.part" | sha256sum -c -
+            then
+              mv "$archive.part" "$archive"
+              break
+            fi
+          done
+          test -s "$archive"
+          tar -xf "$archive"
+          echo "BLENDER=$RUNNER_TEMP/blender-4.5.17-linux-x64/blender" >> "$GITHUB_ENV"
+      - name: Validate contracts, build extension and execute offline native tests
+        run: bash tests/check.sh

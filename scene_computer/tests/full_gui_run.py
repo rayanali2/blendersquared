@@ -44,6 +44,31 @@ class Fixture(BaseHTTPRequestHandler):
         doc = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         user = json.loads(doc["messages"][1]["content"])
         request = user["request"]
+        stage = doc["response_format"]["json_schema"]["name"]
+        if stage in ("plan", "crosscheck"):
+            if stage == "crosscheck":
+                data = {"faithful": "yes"}
+            else:
+                import re
+
+                if "Bevel" in request:
+                    step = dict(op="ask", question="Unavailable")
+                elif "Scale" in request:
+                    step = dict(op="scale", target="Cube", factor=1.5)
+                else:
+                    step = dict(
+                        op="move",
+                        target="Cube",
+                        direction="+" + request[-1] if "positive" in request else "+Z",
+                        metres=(
+                            int(re.search(r"\d", request)[0])
+                            if "up" in request
+                            else 2 if "two" in request else 1
+                        ),
+                    )
+                data = {"steps": [step]}
+            self.send(dict(choices=[dict(message=dict(content=json.dumps(data)))]))
+            return
         n = (
             len(user["this_turn"])
             if "this_turn" in user
@@ -101,10 +126,13 @@ def main():
                 for f in sorted((ROOT / "extension").iterdir()):
                     if f.suffix in (".py", ".toml", ".blend"):
                         z.write(f, f.name)
-        for phase in ("install", "reopen"):
+        phases = ["install", "reopen"] + (["follow"] if args.bridge else [])
+        for phase in phases:
             argv = [binary, "--factory-startup", "-Y", "--offline-mode", "--enable-event-simulate"]
-            if phase == "reopen":
-                argv.extend([str(base / "edited.blend")])
+            if phase != "install":
+                argv.append(
+                    str(base / ("edited.blend" if phase == "reopen" else "committed.blend"))
+                )
             argv.extend(
                 [
                     "--python-exit-code",
@@ -116,7 +144,7 @@ def main():
                     str(output),
                     phase,
                     profile,
-                    str(args.port),
+                    str(65534 if args.bridge and phase == "reopen" else args.port),
                     args.model,
                 ]
             )

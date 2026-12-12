@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "blender_squared_bridge"
-version = "0.3.0"
+version = "0.4.0"
 name = "Blender² Scene Computer"
 tagline = "Plan locally and execute checked edits in Geometry Nodes"
 maintainer = "Blender² contributors"

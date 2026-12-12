@@ -86,7 +86,7 @@ def execute():
     isop = lambda *names: g.any(*(g.eq(op, BRIDGE[k]) for k in names))
     a, rest = select(g, world, t)[:2]
     ref = select(g, world, b)[0]
-    copies = isop("duplicate", "box")
+    copies = isop("duplicate", "box", "join")
     target = g.sel(copies, g.add(n, 1), t)
     old = summary(g, a)
     center = g.vec("SCALE", g.vec("ADD", old["Min"], old["Max"]), 0.5)
@@ -100,6 +100,7 @@ def execute():
         "prune": jobs.faces_only(g, a),
         "weld": g.node("GeometryNodeMergeByDistance", dict(Geometry=a, Distance=x)).outputs[0],
         "duplicate": a,
+        "join": g.join(a, ref),
         "box": g.node("GeometryNodeMeshCube", dict(Size=v)).outputs["Mesh"],
     }
     edited = tensor.choose(

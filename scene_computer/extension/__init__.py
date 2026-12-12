@@ -142,6 +142,11 @@ def receive(job, reply):
         job.trace["planner"] = list(job.planner.trace)
         raise ValueError(error)
     call = validate(call)
+    if job.session.intent is None:
+        job.session.bind(job.planner.proposal)
+        job.trace["proposal"] = job.planner.proposal
+        job.trace["interpretation"] = job.planner.attempts
+        job.trace["intent"] = job.session.intent.describe(job.session.start_obs)
     result = job.session.execute(call)
     after = {} if call["op"] == "refuse" else job.session.observe()
     job.planner.record(call, result, after)
@@ -166,7 +171,7 @@ def receive(job, reply):
                 raise ValueError("Preview was not accepted by the scene adapter")
             scope_ok(job)
             checkpoint = dict(
-                version=3,
+                version=4,
                 requests=job.session.turns,
                 request=job.request,
                 revision=job.session.revision,
@@ -260,7 +265,7 @@ def run(context):
     session.request = request
     observation = session.observe()
     job.trace["before"] = observation
-    job.trace["intent"] = session.intent.describe(observation)
+    job.trace["intent"] = None
     job.planner = Planner(request, history(state), observation, model, settings.port)
     state.trace = dump(job.trace)
     submit(job)
@@ -278,7 +283,7 @@ def restore(context):
     data = unpack(state.checkpoint, {})
     program = data.get("program")
     if (
-        data.get("version") != 3
+        data.get("version") != 4
         or not isinstance(program, list)
         or not 1 <= len(program) <= MAX_REPLAY
         or type(data.get("turns")) is not int
@@ -304,6 +309,7 @@ def restore(context):
                 if type(text) != str or not 0 < len(text) <= 1000:
                     raise ValueError("Invalid request")
                 session.request = text
+                session.bind(turns[starts.index(i)][2])
             success(session.execute(call))
         success(session.check())
         if (
@@ -353,6 +359,10 @@ if bpy:
         )
         request: StringProperty(name="Request", maxlen=1000, options=set())
         history: StringProperty(default="[]", options=set())
+        expanded: bpy.props.BoolProperty(
+            name="Program and CPU", default=False, options={"SKIP_SAVE"}
+        )
+        last_result: StringProperty(default="", options=set())
         trace: StringProperty(default="{}", options=set())
         checkpoint: StringProperty(options=set())
         status: StringProperty(options={"SKIP_SAVE"})
@@ -410,6 +420,7 @@ if bpy:
                 stop(str(exc))
                 self.report({"WARNING"}, str(exc))
                 return {"CANCELLED"}
+            state.last_result = result["last_result"]
             names = result.get("names", [])
             conclude(
                 state, "Applied · " + (", ".join(names) if names else "No changes"), _job.turns
@@ -470,7 +481,7 @@ if bpy:
 
         def execute(self, context):
             state = context.scene.b2_bridge
-            for key in ("history", "trace", "request", "status"):
+            for key in ("history", "trace", "request", "status", "last_result"):
                 state.property_unset(key)
             refresh()
             return {"FINISHED"}
@@ -541,11 +552,17 @@ if bpy:
                 for alias, g, k in plan.bindings(session.start_obs):
                     subject = session.meta[k]["name"]
                     panel.label(text=f"{alias}  {g.effect.title()}  #{k} {subject}"[:width])
-                    if g.anchors:
+                    if g.side:
+                        panel.label(text=f"Clearance {g.side} from #{g.reference} · {g.gap:g} m")
+                    elif g.anchors:
                         ids = ", ".join(session.meta[i]["name"] for i in g.anchors)
                         panel.label(text=f"Top of {ids} + {g.gap:g} m"[:width])
                     elif g.effect in ("move", "duplicate"):
                         panel.label(text="Δ  " + ", ".join(f"{x:+g}" for x in g.offset) + " m")
+                    elif g.effect == "measure":
+                        panel.label(text=f"Measure to #{g.reference}")
+                    elif g.effect == "join":
+                        panel.label(text=f"Sources #{g.owner} + #{g.reference} · preserve both")
                     elif g.reference:
                         panel.label(text=f"Match #{g.reference} · preserve reference")
                     elif g.effect == "scale":
@@ -571,7 +588,39 @@ if bpy:
                                 else ""
                             )
                         )
+                    if isinstance(result, dict) and "axis_gaps" in result:
+                        log.label(
+                            text="Bounds gap XYZ · "
+                            + " / ".join(f"{x:.3g}" for x in result["axis_gaps"])
+                            + " m"
+                        )
+                    if (
+                        isinstance(result, dict)
+                        and "object" in result
+                        and call.get("op") == "inspect"
+                    ):
+                        m = result["object"]
+                        log.label(
+                            text=f"{m['vertices']} points · {m['loose']} loose · {m['islands']} islands"
+                        )
             if preview:
+                layout.prop(state, "expanded", toggle=True, icon="CONSOLE")
+                if state.expanded:
+                    tape = layout.box()
+                    tape.label(text="Accepted program · Geometry Nodes")
+                    for cmd, rec in zip(session.program, session.rows):
+                        tape.label(
+                            text=f"{rec['pc']:02}  {cmd['op']}  #{rec['bound']}  ref {rec['reference']} → #{rec['output']}"
+                        )
+                        if any(cmd["vector"]):
+                            tape.label(
+                                text="XYZ  " + " / ".join(f"{a:g}" for a in cmd["vector"]) + " m"
+                            )
+                        if cmd["value"]:
+                            tape.label(text=f"Value  {cmd['value']:g}")
+                        tape.label(
+                            text=f"OP {rec['executed']}   CPU {rec['cpu']}   {rec['cycles']} cycles   {rec['before']} → {rec['after']} V"
+                        )
                 measured = unpack(state.checkpoint, {}).get("after", {})
                 for item in [v for v in measured.values() if v.get("changed")][:3]:
                     stats = layout.box()

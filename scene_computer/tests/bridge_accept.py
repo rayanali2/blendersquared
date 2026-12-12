@@ -23,8 +23,14 @@ def good(s, c):
     return r
 
 
-with ZipFile(ROOT / "dist/blender_squared_bridge-0.3.0.zip") as z:
-    assert "geometry.py" not in z.namelist()
+with ZipFile(ROOT / "dist/blender_squared_bridge-0.4.0.zip") as z:
+    expected = {
+        "COPYING", "blender_manifest.toml", "bridge.blend", "__init__.py",
+        "bridge.py", "contract.py", "intent.py", "monitor.py", "planner.py",
+        "proposal.py", "revision.py", "wire.py",
+    }
+    assert len(z.namelist()) == len(expected) and set(z.namelist()) == expected
+    assert z.testzip() is None
     for name in z.namelist():
         assert (ROOT / "extension" / name).read_bytes() == z.read(name)
         if name.endswith(".py"):
@@ -90,6 +96,7 @@ for obj in (a, b):
     obj.select_set(True)
 s = Session(C)
 s.request = "Repair Damaged against Fixed"
+s.bind({"steps": [dict(op="match", target="Damaged", reference="Fixed")]})
 before = fingerprint(b.data)
 for c in [
     call("split", 1),

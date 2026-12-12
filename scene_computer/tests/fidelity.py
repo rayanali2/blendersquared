@@ -50,6 +50,17 @@ for loose in (False, True):
     before = layers(o)
     s = Session(C)
     s.request = "Prune loose vertices" if loose else "Move Finch up 1 m"
+    s.bind(
+        {
+            "steps": [
+                (
+                    dict(op="prune", target="Finch")
+                    if loose
+                    else dict(op="move", target="Finch", direction="+Z", metres=1)
+                )
+            ]
+        }
+    )
     c = call("prune", 1) if loose else call("move", 1, vector=[0, 0, 1])
     for cmd in (c, call("accept")):
         r = s.execute(cmd)
@@ -66,6 +77,7 @@ for loose in (False, True):
     s.discard()
 s = Session(C)
 s.request = "Move Finch up 1 m"
+s.bind({"steps": [dict(op="move", target="Finch", direction="+Z", metres=1)]})
 for cmd in (call("move", 1, vector=[0, 0, 1]), call("accept")):
     assert s.execute(cmd)["code"] == "OK"
 o.vertex_groups[0].add([0], 0.125, "REPLACE")
