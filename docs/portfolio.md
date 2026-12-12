@@ -1,15 +1,17 @@
-# Demo kit
+# Studio demo kit
 
-[40-second film](../dist/demo.mp4) · [Silent cut](../dist/demo-silent.mp4) · [Studio still](../dist/hero.png) · [Front view](../dist/preview.png) · [Reveal](../reports/gui/reveal.png)
+[32-second demo](../dist/studio-demo.mp4) · [Silent cut](../dist/studio-silent.mp4) · [Rendered still](../dist/studio.png) · [Shot timings](../reports/studio-gui-cues.json) · [Reopened mesh](../reports/studio-gui/editable.png)
 
 ## Short post
 
-I built a little computer in Blender Geometry Nodes that reads a mesh and decides which tool to use next. Watch it separate a welded tube, leave a clean mesh alone, then spot a seam that still needs welding after the points line up. The transformer runs offline in Blender.
+I built a small computer in Blender Geometry Nodes. Give it two meshes and ask for a tray. Move one mesh and the tray widens. Ask for a shelf and the model stops after the base. The same transformer can also pick cleanup tools, then check what changed. I used a limited English grammar so the whole thing runs offline in stock Blender.
 
 ## Engineering contributions
 
-- Extended a node-based VM with typed observation memory, register-to-context instructions and a five-call geometry interpreter.
-- Trained and compiled a 1,536-parameter causal transformer. Checked 6,352 intermediate values against an independent scalar decoder with maximum absolute error below 0.000012.
-- Reproduced a historical Curve to Tube output defect and tested 16 repair, control and refusal cases. Verified stale-input rejection, viewport actions, undo and persistence on stock Blender.
+- Extended a Geometry Nodes VM with indexed observation memory and a five-call interpreter shared by reference repair, fitted assemblies and mesh cleanup.
+- Trained a 1,536-parameter transformer and checked 7,344 intermediate values against an independent decoder. Maximum absolute error was below 0.000006.
+- Built a shape-aware compiler and tested two additional model widths on 34 autoregressive outputs. Validated 32 end-to-end geometry cases and reopened an applied 40-vertex assembly in Edit Mode.
 
-The deterministic baseline matched the model in these cases. The film uses real Blender captures with held frames, simulated viewport input, logged click rings and synthetic Kokoro narration (af_heart). The studio still adds temporary lighting and chassis materials. [Two Figma](https://devpost.com/software/2-figma) by Leila Maleki, Eric Chen, Aum and Nathan Yan inspired the inspectable computer. The original Blender² and prior CPU work supplied the display, tool and VM foundations.
+The film uses Blender viewport captures, held frames and edited timing. The harness sent mouse and keyboard events to enter five requests. It moved Object B, changed the view, applied the modifier, saved and reopened the file through Blender's API. The narration uses Kokoro af_heart. English captions are selectable. [Capture harness](../tests/film_studio.py) · [Native checks](../reports/studio-gui.json)
+
+[Two Figma](https://devpost.com/software/2-figma) by Leila Maleki, Eric Chen, Aum and Nathan Yan inspired the visible computer. The original Blender² and CPU work supplied the display, tool and VM foundations. [Earlier repair demo](../dist/demo.mp4) and [its scene](../dist/BlenderAgent.blend) remain available with their original model.

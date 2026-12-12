@@ -1,30 +1,30 @@
-# Blender² Agent
+# Blender² Agent Studio
 
-A small transformer running in Geometry Nodes compares a mesh with a reference, chooses edits one at a time and checks the result before you apply it.
+Move either object and a tiny transformer running in Geometry Nodes builds a tray to fit the new layout, one tool call at a time.
 
-[40-second demo](dist/demo.mp4) · [Open the Blender file](dist/BlenderAgent.blend) · [Inspect the actual trace](reports/parity.json)
+[Watch 32 seconds](dist/studio-demo.mp4) · [Open Studio](dist/BlenderAgent-Studio.blend) · [Read the live measurements](reports/studio-jobs.json)
 
-![Blender viewport after repairing a welded junction. The preview has two islands and zero measured offset.](dist/preview.png)
+![Blender's Studio monitor showing the measured objects, checked tray and five executed calls](dist/studio.png)
 
-## Try the historical case
+## Try it in Blender 4.5.17 LTS
 
-Open the file in stock **Blender 4.5.17 LTS** with auto-run off. Keep **B2_State** selected alone in Object Mode. No add-on, network or runtime Python is needed.
+1. Open the file with auto-run off. In **02 Studio**, select **Agent Studio**. Find **Request • preview** under Modifiers.
+2. Type **Make a channel**, then **Build a shelf under the selection**. Watch the action trace shorten as panels disappear. Change **Clearance** or move **Object B** in the hidden input collection.
+3. Type **Clean up these meshes**. The same machine now prunes three stray points and welds the split top of the other mesh. Try **Delete everything** to see a refusal.
+4. To keep a checked edit, **Save As**, set **View = 1**, inspect the mesh, then apply the modifier on that copy. View 0 contains the entire monitor. The two input objects stay separate and untouched.
 
-1. Hover over the 3D View. Use **F3 → AG Click → Return** and click **Run** on the monitor. Repeat the search for **every** press.
-2. Compare the two top views. The welded tips separate, one island becomes two, and the maximum vertex offset drops from 90 mm to zero. **Apply** rechecks the candidate and confirms it on the working mesh. Blender Undo works.
-3. Try **Detached face** and Run. Snapping lines up the points but leaves a seam. The next measurement prompts a weld. **Clean mesh** stays unchanged. **Ambiguous** refuses the edit.
-
-Use Save As to keep a result. Reset or selecting another pair clears the working copy. The hidden inputs stay untouched. Disable the Display modifier to see the raw mesh.
+The [English grammar](docs/requests.md) accepts one short request about two explicitly assigned meshes. Parsing is deterministic. The model chooses each next operation from the goal and current measurements. All of it runs offline without an add-on or runtime Python.
 
 ```text
-Mesh pair → measured RAM → VM + transformer → next tool
-               ↑                                 │
-               └──── measure the edited mesh ←───┘
-       Accept → independent checks → preview → Apply
+Request → goal ───┐
+Meshes → measures ┴→ RAM → VM + transformer → tool
+            ↑                                  │
+            └───── measure the candidate ←─────┘
+                   Accept → checks → preview
 ```
 
-This release supports one request, **Check against reference**. Use [the reusable modifier](docs/reproduce.md) to try another pair of small meshes. The model and a deterministic policy both passed all 16 field cases. [See the failure the verifier caught](docs/results.md).
+Switch scenes to **01 Reference repair** for the historical [Curve to Tube defect](https://projects.blender.org/blender/blender-assets/pulls/84). Select only **B2_State** in Object Mode. In the 3D View invoke **F3 → AG Click → Return** before each press of **Run** or **Apply**. [Earlier repair film](dist/demo.mp4)
 
-[Machine and training](docs/machine.md) · [Build and test](docs/reproduce.md) · [Evidence](docs/results.md) · [Demo kit](docs/portfolio.md)
+The model and handwritten rules each met 16/16 Studio and 16/16 repair expectations. [Tests and limitations](docs/results.md) · [Machine and training](docs/machine.md) · [Build and use your own meshes](docs/reproduce.md) · [Demo kit](docs/portfolio.md)
 
-[Two Figma](https://devpost.com/software/2-figma) inspired the visible computer. The first pair comes from the historical [Curve to Tube fix](https://projects.blender.org/blender/blender-assets/pulls/84).
+[Two Figma](https://devpost.com/software/2-figma) inspired the visible computer and its inspectable state.

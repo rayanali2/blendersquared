@@ -5,8 +5,23 @@ Running gates
 Running eyes
 Running probe
 Running core
+Running requests
+Running panels
+Running policy
+Running shapes
+Running studio-jobs
+Running studio-rules
+Running studio-fixed
+Running still
 Running audit
 Running parity
 Running field
 Running bench
+Running studio-bench
 PASS native acceptance
+MATCH trajectories.json
+MATCH weights.json
+MATCH reports/parity.json
+MATCH reports/studio-jobs.json
+MATCH reports/studio-rules.json
+MATCH reports/studio-fixed.json
