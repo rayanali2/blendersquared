@@ -1,0 +1,26 @@
+4.5.17 LTS ['is_editable', 'is_embedded_data', 'is_evaluated', 'is_library_indirect', 'is_missing', 'is_mode_edit', 'is_mode_object', 'is_mode_paint', 'is_mode_sculpt', 'is_modifier', 'is_runtime_data', 'is_tool', 'is_type_curve', 'is_type_grease_pencil', 'is_type_mesh', 'is_type_pointcloud', 'use_extra_user', 'use_fake_user', 'use_wait_for_click']
+['GeometryNodeToolMousePosition', 'GeometryNodeViewportTransform', 'OperatorMousePath']
+['execute_node_group']
+rna_type POINTER
+asset_library_type ENUM
+asset_library_identifier STRING
+relative_asset_identifier STRING
+name STRING
+session_uid INT
+mouse_position INT
+region_size INT
+cursor_position FLOAT
+cursor_rotation FLOAT
+viewport_projection_matrix FLOAT
+viewport_view_matrix FLOAT
+viewport_is_perspective BOOLEAN
+GeometryNodeToolMousePosition [[], ['Mouse X', 'Mouse Y', 'Region Width', 'Region Height']]
+GeometryNodeViewportTransform [[], ['Projection', 'View', 'Is Orthographic']]
+FunctionNodeProjectPoint [['Vector', 'Transform'], ['Vector']]
+FunctionNodeInvertMatrix [['Matrix'], ['Matrix', 'Invertible']]
+FunctionNodeMatrixMultiply [['Matrix', 'Matrix_001'], ['Matrix']]
+GeometryNodeRaycast [['Target Geometry', 'Attribute', 'Source Position', 'Ray Direction', 'Ray Length'], ['Is Hit', 'Hit Position', 'Hit Normal', 'Hit Distance', 'Attribute']]
+GeometryNodeSampleIndex [['Geometry', 'Value', 'Index'], ['Value']]
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+
+Blender quit

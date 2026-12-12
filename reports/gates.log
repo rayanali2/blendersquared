@@ -1,0 +1,15 @@
+Info: Saved as "projection.blend"
+G1 PASS (1.0, 1.0, 0.0) (0.05005007982254028, 1.413327693939209, 0.0)
+poll True
+{'FINISHED'}
+step 1.5
+poll True
+{'FINISHED'}
+step 2.0
+Info: Saved as "step.blend"
+G2 PASS
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+Read blend: "/Users/hamzah_ali/Documents/Codex/2026-12-12/github-is-https-github-com-rayanali2/outputs/blendersquared/tests/fixtures/projection.blend"
+Read blend: "/Users/hamzah_ali/Documents/Codex/2026-12-12/github-is-https-github-com-rayanali2/outputs/blendersquared/tests/fixtures/step.blend"
+
+Blender quit
