@@ -128,3 +128,22 @@ for selector, correct, wrong in [("leftmost", "Spark", "Frost"), ("rightmost", "
     else:
         raise AssertionError("Wrong spatial binding")
 print("PASS measured selector feedback and binding limits")
+
+from extension.proposal import spatial_evidence
+
+for phrase, name in [("furthest to the left", "Spark"), ("far right", "Frost")]:
+    text = f"Lift the mesh {phrase} by 20 cm"
+    assert list(spatial_evidence(text, src).values()) == [name]
+    goal = compile_plan(text, src, {"steps": [move | dict(target=name)]}).goals[0]
+    assert goal.offset == (0, 0, 0.2) and src[goal.owner]["name"] == name
+for text, step in [
+    ("Lift the far left mesh by 20 cm", move | dict(direction="-X")),
+    ("Lift the far right mesh by 20 cm", move),
+    ("Make a copy of Spark 20 cm below it", move | dict(op="copy")),
+]:
+    try:
+        compile_plan(text, src, {"steps": [step]})
+    except Unresolved:
+        continue
+    raise AssertionError((text, step))
+print("PASS spatial description is distinct from motion and copy direction")

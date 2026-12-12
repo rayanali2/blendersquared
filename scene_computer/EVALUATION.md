@@ -146,3 +146,16 @@ B2_LABEL=baseline bash run.sh tests/jobs_live.py
 ```
 
 Local reports under `reports/` contain request data, proposals, model replies, usage, tool records and measured results. Repeated runs with the same label replace that report. Inference and wall times vary with the hardware, queue and cache.
+
+## Release verification
+
+Run from a clean checkout in `scene_computer` with `BLENDER` pointing to the 4.5.17 LTS executable. The [headless check](tests/check.sh) rebuilds the graph and ZIP, validates its contents and executes native tests including the twelve offline cases. GitHub Actions runs it on Linux using Blender's SHA-256 pinned archive. It requires no language server.
+
+```sh
+bash tests/check.sh
+# With the local server running, use a separate terminal for this live test
+B2_FRESH=1 B2_LABEL=release bash run.sh tests/jobs_live.py
+bash run.sh tests/benchmark.py -- --layout-seed 3216249977
+```
+
+[Six release cases](tests/release_cases.py) were frozen at `1ec5455` before their first live trial. Four passed on that trial, with zero wrong Applies. Clearance and offset copying succeeded. The unsupported cut and unspecified target stopped. Both swapped layouts refused a valid lift because a location phrase was mistaken for motion. The planner now receives the measured spatial selector separately, and the validator checks the motion independently. All six passed on the development rerun. This is a tuned result. The first-run inputs were authored for this test, not collected from external users.

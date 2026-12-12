@@ -222,9 +222,25 @@ def compile_plan(text, src, proposal):
     return intent
 
 
+# A superlative describes the target, even when a different direction follows.
+EXTREME = re.compile(r"\b(?:furthest|farthest|far)(?:\s+to)?(?:\s+the)?\s+(left|right)\b", re.I)
+
+
+def spatial_evidence(text, src):
+    facts = {}
+    for side in EXTREME.findall(text):
+        selector = side.lower() + "most"
+        try:
+            facts[selector] = src[resolve(selector, src)]["name"]
+        except Unresolved:
+            facts[selector] = None
+    return facts
+
+
 def evidence(text, src, intent):
     """Veto contradictions in explicit facts. No step or replacement plan is generated here."""
     q = " " + text.casefold().replace("−", "-").replace("’", "'") + " "
+    q = EXTREME.sub(lambda m: m[1] + "most", q)
     goals = intent.goals
     words = set(re.findall(r"[\w]+", q))
     demand(
@@ -456,6 +472,11 @@ def evidence(text, src, intent):
         r"([+-])\s*[.\d]+\s*(?:m|metres?|meters?|cm|mm)\s+(?:along |on )?([xyz])\b", q
     ):
         dirs.add(sign + axis.upper())
+    if motion and not any(g.side for g in goals):
+        if words & {"below", "under", "beneath"}:
+            dirs.add("-Z")
+        if words & {"above", "over"}:
+            dirs.add("+Z")
     if dirs and motion:
         actual = {
             ("+" if v > 0 else "-") + "XYZ"[i] for g in motion for i, v in enumerate(g.offset) if v

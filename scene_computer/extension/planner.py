@@ -5,6 +5,7 @@ import time, json, hashlib
 from .contract import VERSION, instruction, call
 from .proposal import (
     SelectorConflict,
+    spatial_evidence,
     explain,
     ReadWriteConflict,
     schema,
@@ -86,6 +87,13 @@ class Planner:
         context = dict(
             request=self.request, previous_turns=self.history, current_objects=self.source
         )
+        facts = spatial_evidence(self.request, self.source)
+        if facts:
+            context["measured_selectors"] = facts
+            context["selector_hint"] = (
+                "These describe object locations, not displacement. Use the measured selector as "
+                "target and the action verb for direction. Null means ambiguous."
+            )
         if any(o.get("last_applied") for o in self.source.values()):
             context["pronoun_hint"] = (
                 "A singular follow-up like it refers to last_applied unless a different subject is specified."
