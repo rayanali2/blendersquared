@@ -40,3 +40,7 @@ src[2] = mesh("Owl", -4, 6)
 assert derive(FOCUSED[1].text, src).goals[0].owner == 2
 assert derive(FOCUSED[4].text, src).goals[1].center(src) == (-4, 1, 9.25)
 print("PASS named ownership, swaps, ties, per-anchor clearance and unsupported requests")
+from extension.intent import displacement
+
+assert displacement("+3 m along y") == displacement("3 m along +y") == (0, 3, 0)
+assert displacement("-3 m along y") == displacement("3 m along -y") == (0, -3, 0)

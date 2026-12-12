@@ -165,6 +165,10 @@ class Revision:
                     obj.name_full,
                     obj.data.name_full,
                     matrix_rows(evaluated.matrix_world),
+                    tuple((g.name, g.lock_weight) for g in obj.vertex_groups),
+                    tuple(
+                        (v.index, w.group, w.weight) for v in obj.data.vertices for w in v.groups
+                    ),
                     fingerprint(obj.data),
                     fingerprint(m),
                     edit,

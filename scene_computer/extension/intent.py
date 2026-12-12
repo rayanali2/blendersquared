@@ -170,16 +170,6 @@ class Intent:
             shape.same(after[k])
 
 
-def named(text, src):
-    matches = [
-        k
-        for k, o in src.items()
-        if re.search(r"(?<!\w)" + re.escape(o["name"].casefold()) + r"(?!\w)", text)
-    ]
-    demand(len(matches) == 1, "Specify one selected object by name")
-    return matches[0]
-
-
 def derive(request, src):
     """Resolve constraints before any proposal. Ambiguity carries zero edit authority."""
     try:
@@ -234,6 +224,7 @@ def displacement(s):
     direction = " ".join(re.sub(r"\b(by|along|the|axis|on|in|to)\b", " ", remaining).split())
     signs = {"up": "+z", "down": "-z", "left": "-x", "right": "+x"}
     direction = signs.get(direction, direction.replace("positive ", "+").replace("negative ", "-"))
+    direction = re.sub(r"^([+-]) ([xyz])$", r"\1\2", direction)
     demand(re.fullmatch(r"[+-]?[xyz]", direction), "Specify one world axis")
     value = metres(m[0]) * (-1 if direction.startswith("-") else 1)
     return tuple(value if axis == direction[-1] else 0.0 for axis in "xyz")
