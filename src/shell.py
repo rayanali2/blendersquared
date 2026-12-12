@@ -263,6 +263,14 @@ def icon(m, cmd, x, y, color):
 
 
 def button(m, cmd, label, x, y, w, h):
+    if cmd in (21,22,23):
+        m.dot((RED,'9CDC8B',BLUE)[cmd-21],.16,x,y,.16,28)
+        m.label(label[-1],x,y,.245,BAR,'CENTER')
+        return
+    if cmd==24:
+        m.rect('39424D',.16,x,y,w,h,.075)
+        m.label('+ Plane',x,y,.302,TEXT,'CENTER')
+        return
     left = x - w/2
     is_view = cmd in (11,12,13,14,15,16)
     color = {2: ORANGE, 20: ORANGE, 19: ORANGE, 8: MINT, 9: MINT,
@@ -295,10 +303,8 @@ def header(m):
     m.rect(ORANGE, .16, -4.60, 3.786, 1.77, .048, .02)
     m.rect('434C57', .15, -3.60, y, .018, .39)
     m.label('Perspective', -3.29, y, .312, MUTED)
-    for i, (axis, color) in enumerate(zip('XYZ', (RED, '9CDC8B', BLUE))):
-        x = 3.20 + i*.46
-        m.dot(color, .16, x, y, .16, 28)
-        m.label(axis, x, y, .245, BAR, 'CENTER')
+    m.label('Move',2.47,y,.29,MUTED,'CENTER')
+    m.rect('434C57', .15, 1.86, y, .018, .39)
     m.rect('434C57', .15, 4.6, y, .018, .39)
     for sign in (-1, 1):
         m.stroke(MINT,.16,.024,[(5.02,y+.115*sign),(5.27,y)])

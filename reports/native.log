@@ -1,0 +1,45 @@
+Audit passed 25 tool assets 60 GN groups, 1165 nodes, 0 external paths or drivers
+PASS dispatch 110 button points, outliner, viewport, empty and outside
+PASS extra: Plane, XYZ movement, pixel preview, applying model-only duplicate without metadata vertex
+PASS T01 Reset from empty mesh gives 8 V / 12 E / 6 quads, plus one metadata point.
+PASS T02 Added cubes 2 and 3. ID 1 coordinates unchanged.
+PASS T03 Selected ID 2 translates by +0.5 X. Other vertices and metadata unchanged.
+PASS T04 15 degree Z turn around nonzero mean pivot matches matrix oracle within 1e-5.
+PASS T05 Pivot scale by 1.2 and inverse scale agree with vector oracle. Other IDs fixed.
+PASS T06 Current global face index selects its owner. Invalid face and object IDs are inert.
+PASS T07 Single face region extruded +0.6 normal. 12 V / 20 E / 10 quads.
+PASS T08 Second extrusion retains top selection and owner. 16 V / 28 E / 14 quads rotate about their mean.
+PASS T09 One all-edge subdivision gives 26 V / 48 E / 24 quads.
+PASS T10 Delete keeps subdivided neighbor. Last delete leaves sentinel. Add after empty uses fresh ID.
+PASS T11 Reset restores camera, initial geometry, ID allocator, count and active selection.
+PASS T18 No-face extrude inert. Zoom bounded 4–24, subdivision stops at 1538 vertices, object cap enforced.
+PASS extra: Icosphere, triangle extrusion, arbitrary duplicate, isolated subdivision and rollback
+PASS T12 Orbit and zoom move projected polygons independently. Input vertices and host camera unchanged.
+PASS T13 Three camera poses, 54 triangle corners, max XYZ error 6.95e-07.
+PASS T14 Finite bounded strokes and faces at zoom extremes. Near-plane intersections and all four screen corners verified.
+PASS T15 Two overlapping cubes from opposite views, three face centers, miss, out of bounds and empty scene.
+Live statistics [1, 8, 12, 6, -1, 1]
+Live statistics [2, 16, 24, 12, -1, 2]
+Add Cube (16, 24, 12)
+Live statistics [2, 16, 24, 12, 0, 2]
+Select Face (16, 24, 12)
+Live statistics [2, 20, 32, 16, 0, 2]
+Extrude (20, 32, 16)
+Live statistics [2, 50, 92, 46, -1, 2]
+Subdivide (50, 92, 46)
+Live statistics [0, 8, 12, 6, -1, 1]
+Delete (8, 12, 6)
+Live statistics [1, 8, 12, 6, -1, 1]
+Select Object (8, 12, 6)
+Live statistics [0, 0, 0, 0, -1, 0]
+Delete (0, 0, 0)
+Live statistics [1, 8, 12, 6, -1, 1]
+Reset (8, 12, 6)
+Info: Saved as "saved.blend"
+Live statistics [1, 16, 28, 14, 0, 1]
+PASS 20/20 native checks
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+Read blend: "/Users/hamzah_ali/Documents/Codex/2026-12-12/github-is-https-github-com-rayanali2/outputs/blendersquared/dist/Blender2.blend"
+Read blend: "/var/folders/ck/2fq8hbz56hn0pqxqz0h8tw_c0000gn/T/tmpftq09s7u/saved.blend"
+
+Blender quit

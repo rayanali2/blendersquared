@@ -55,7 +55,7 @@ def state(mesh):
     assert kinds.count(1) == 1 and kinds.count(0) == len(kinds)-1, kinds
     s = kinds.index(1)
     return {name:attr(mesh, name)[s] for name in
-            ("active", "count", "next", "yaw", "pitch", "distance")}
+            ("active", "axis", "count", "next", "yaw", "pitch", "distance")}
 
 
 def vertices(mesh, owner):
@@ -63,6 +63,7 @@ def vertices(mesh, owner):
 
 
 def selected(mesh):
+    if not mesh.polygons:return []
     return [p for p,k in zip(mesh.polygons, attr(mesh,"selected")) if k == 1]
 
 

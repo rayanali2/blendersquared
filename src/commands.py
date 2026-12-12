@@ -7,10 +7,10 @@ from math import radians
 from src.nodes import CFG, Graph
 
 GEO = {"Geometry":"GEOMETRY"}
-META = {"Active":"INT", "Count":"INT", "Next":"INT",
+META = {"Active":"INT", "Axis":"INT", "Count":"INT", "Next":"INT",
         "Yaw":"FLOAT", "Pitch":"FLOAT", "Distance":"FLOAT"}
 CAM = {k:META[k] for k in ("Yaw", "Pitch", "Distance")}
-RESET = {"Active":1, "Count":1, "Next":2, **{k:CFG[k.lower()] for k in CAM}}
+RESET = {"Active":1, "Axis":0, "Count":1, "Next":2, **{k:CFG[k.lower()] for k in CAM}}
 
 
 def size(g, mesh):
@@ -79,6 +79,8 @@ def create():
     offset = g.xyz(axis(integer(g,"MODULO",slot,4)), axis(integer(g,"DIVIDE",slot,4)), 0)
     ico = g.node("GeometryNodeMeshIcoSphere",{"Radius":1,"Subdivisions":2}).outputs[0]
     primitive = g.switch("GEOMETRY",g.cmp("EQUAL",g.i["Command"],20),cube(g),ico)
+    plane = g.node("GeometryNodeMeshGrid",{0:2.,1:2.,2:2,3:2}).outputs[0]
+    primitive = g.switch("GEOMETRY",g.cmp("EQUAL",g.i["Command"],24),primitive,plane)
     source, _ = separate(g,g.i["Geometry"],g.i["Active"])
     clone = g.cmp("EQUAL",g.i["Command"],19)
     new = g.node("GeometryNodeSetPosition",{
@@ -105,7 +107,7 @@ def select():
 
 
 def transform():
-    g = Graph("B2_Edit_Transform",{**GEO,"Active":"INT","Command":"INT"},GEO)
+    g = Graph("B2_Edit_Transform",{**GEO,"Active":"INT","Command":"INT","Axis":"INT"},GEO)
     mesh, cmd = g.i["Geometry"],g.i["Command"]
     selected = g.cmp("EQUAL",g.attr("b2_object"),g.i["Active"])
     pivot = g.node("GeometryNodeAttributeStatistic", {
@@ -117,7 +119,9 @@ def transform():
     scale = g.switch("FLOAT",g.cmp("EQUAL",cmd,7),1/1.2,1.2)
     scaled = g.vec("ADD",pivot,g.vec("SCALE",g.vec("SUBTRACT",g.pos,pivot),scale))
     dx = g.switch("FLOAT",g.cmp("EQUAL",cmd,5),-0.5,0.5)
-    moved = g.vec("ADD",g.pos,g.xyz(dx,0,0))
+    direction = g.switch("VECTOR",g.cmp("EQUAL",g.i["Axis"],1),(1,0,0),(0,1,0))
+    direction = g.switch("VECTOR",g.cmp("EQUAL",g.i["Axis"],2),direction,(0,0,1))
+    moved = g.vec("ADD",g.pos,g.vec("SCALE",direction,dx))
     pos = g.switch("VECTOR",g.bool("OR",g.cmp("EQUAL",cmd,5),g.cmp("EQUAL",cmd,17)),scaled,moved)
     pos = g.switch("VECTOR",g.cmp("EQUAL",cmd,6),pos,rotation)
     result = g.node("GeometryNodeSetPosition",{
@@ -192,7 +196,8 @@ def build():
     selection = g.call(pick,{**args,"ID":g.i["ID"],"By Face":match(4)}).outputs
     addition = g.call(add,{**args,"Next":state["Next"],"Command":cmd}).outputs[0]
     cameras = g.call(view,{"Command":cmd,**{k:state[k] for k in CAM}}).outputs
-    moved = g.call(move,{**args,"Command":cmd}).outputs[0]
+    axis = g.switch("INT",match(21,22,23),state["Axis"],integer(g,"SUBTRACT",cmd,21))
+    moved = g.call(move,{**args,"Command":cmd,"Axis":axis}).outputs[0]
     edited = g.call(edit,{**args,"Extrude":match(8)}).outputs[0]
     deleted = g.node("GeometryNodeDeleteGeometry", {
         "Geometry":mesh, "Selection":g.cmp("EQUAL",g.attr("b2_object"),active)
@@ -200,7 +205,7 @@ def build():
 
     # Branch switches are lazy. Only the chosen operation runs on this mesh.
     valid = g.cmp("GREATER_THAN",active,0)
-    creating = g.bool("OR",match(2,20),g.bool("AND",valid,match(19)))
+    creating = g.bool("OR",match(2,20,24),g.bool("AND",valid,match(19)))
     selecting = match(3,4)
     removing = g.bool("AND",valid,match(10))
     result = g.switch("GEOMETRY",selecting,mesh,selection["Geometry"])
@@ -216,7 +221,7 @@ def build():
     count = integer(g,"SUBTRACT",count,g.switch("INT",removing,0,1))
     next_id = integer(g,"ADD",state["Next"],g.switch("INT",creating,0,1))
     packed = g.call("B2_Command_Write",{
-        "Geometry":result, "Active":updated, "Next":next_id, "Count":count,
+        "Geometry":result, "Active":updated, "Axis":axis, "Next":next_id, "Count":count,
         **{k:cameras[k] for k in CAM}
     }).outputs[0]
     allowed = g.call(fits,{"Geometry":result,"Count":count}).outputs[0]

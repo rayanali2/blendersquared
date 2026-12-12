@@ -1,0 +1,11 @@
+Blender 4.5.17 LTS grid 136 100 pitch 0.075 0.075
+PASS square: 1,156 unique covered centers, including shared diagonal
+PASS crossing planes (1, 2) pixels 5436 max screen-Z error 6.133317943801675e-09
+PASS crossing planes (2, 1) pixels 5436 max screen-Z error 6.133317943801675e-09
+PASS vector fallback at 435,200 candidates
+Native cube B2_Pixels, default visible cells 1899
+40 background depsgraph evaluations after 6 warmups, alternating yaw +/-0.08 rad
+median 4.129 ms, p95 4.452 ms
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+
+Blender quit

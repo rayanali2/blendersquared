@@ -170,6 +170,7 @@ def instance(g, points, shape, sel=True):
 def shades():
     g = Graph('B2_Shade', dict(**GEOM, **FRAME), GEOM)
     front = g.call('B2_VisibleFaces', dict(Geometry=g.i['Geometry'], Eye=g.i['Eye'])).outputs[0]
+    n = g.node("GeometryNodeInputNormal").outputs["True Normal"]
     # A camera-relative key keeps both sides distinct during orbit.
     v, m = g.vec, g.math
     light = v("NORMALIZE", v("ADD", (0, 0, 1.),

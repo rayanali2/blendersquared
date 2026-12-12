@@ -40,7 +40,18 @@ def actions():
     yield from button(2)
     assert state(data())['active']==2 and topology(data())==(16,24,12)
     screenshot('add.png')
-    yield from click(5.45,2.8)
+    # F3 remembers the last item. Confirm an immediate Return re-arms it.
+    move(0,0)
+    yield .12
+    key('F3')
+    yield .3
+    key('RET')
+    yield .25
+    move(5.45,2.8)
+    yield .15
+    key('LEFTMOUSE')
+    yield .35
+    print('F3 REPEAT',inspect()['active'],flush=True)
     assert state(data())['active']==1
     yield from click(5.45,2.4)
     assert state(data())['active']==2
@@ -83,6 +94,13 @@ def actions():
     yield from button(14)
     assert state(data())['distance']==9
     screenshot('sphere.png')
+    yield from button(23)
+    assert state(data())["axis"]==2
+    before_z=vertices(data(),3)[0].z
+    yield from button(5)
+    assert abs(vertices(data(),3)[0].z-before_z-.5)<1e-5
+    yield from button(24)
+    assert len(vertices(data(),4))==4
     print('PERSPECTIVE PASS',flush=True)
     yield from button(1)
     assert topology(data())==(8,12,6)

@@ -1,0 +1,26 @@
+{
+  "blender": "4.5.17 LTS",
+  "build": "2f5ec98689b8",
+  "cases": {
+    "T01": "Reset from empty mesh gives 8 V / 12 E / 6 quads, plus one metadata point.",
+    "T02": "Added cubes 2 and 3. ID 1 coordinates unchanged.",
+    "T03": "Selected ID 2 translates by +0.5 X. Other vertices and metadata unchanged.",
+    "T04": "15 degree Z turn around nonzero mean pivot matches matrix oracle within 1e-5.",
+    "T05": "Pivot scale by 1.2 and inverse scale agree with vector oracle. Other IDs fixed.",
+    "T06": "Current global face index selects its owner. Invalid face and object IDs are inert.",
+    "T07": "Single face region extruded +0.6 normal. 12 V / 20 E / 10 quads.",
+    "T08": "Second extrusion retains top selection and owner. 16 V / 28 E / 14 quads rotate about their mean.",
+    "T09": "One all-edge subdivision gives 26 V / 48 E / 24 quads.",
+    "T10": "Delete keeps subdivided neighbor. Last delete leaves sentinel. Add after empty uses fresh ID.",
+    "T11": "Reset restores camera, initial geometry, ID allocator, count and active selection.",
+    "T12": "Orbit and zoom move projected polygons independently. Input vertices and host camera unchanged.",
+    "T13": "Three camera poses, 54 triangle corners, max XYZ error 6.95e-07.",
+    "T14": "Finite bounded strokes and faces at zoom extremes. Near-plane intersections and all four screen corners verified.",
+    "T15": "Two overlapping cubes from opposite views, three face centers, miss, out of bounds and empty scene.",
+    "T16": "All six readouts match source after eight native commands including empty scene and reset.",
+    "T17": "Node tool extrusion survived save/reload, second extrusion produced 16 V / 28 E / 14 F.",
+    "T18": "No-face extrude inert. Zoom bounded 4\u201324, subdivision stops at 1538 vertices, object cap enforced.",
+    "T19": "No libraries, drivers, file paths or auto-run texts. Native emission shaders, 25 tool assets.",
+    "T20": "Fresh file opened and evaluated with auto-execution disabled. All group links valid."
+  }
+}

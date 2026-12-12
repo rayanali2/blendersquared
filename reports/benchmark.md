@@ -6,13 +6,13 @@ All values are milliseconds. Each column pair summarizes 40 trials after 6 warmu
 
 | Fixture | Vertices | Faces | Move median | Move p95 | View median | View p95 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Cube | 8 | 6 | 0.172 | 0.431 | 1.264 | 1.452 |
-| 8 cubes | 64 | 48 | 0.157 | 0.207 | 1.301 | 1.494 |
-| Cube subdivided 1× | 26 | 24 | 0.162 | 0.306 | 1.297 | 1.464 |
-| Cube subdivided 2× | 98 | 96 | 0.162 | 0.253 | 1.381 | 1.528 |
-| Cube subdivided 3× | 386 | 384 | 0.183 | 0.254 | 1.833 | 2.007 |
-| Cube subdivided 4× | 1538 | 1536 | 0.270 | 0.462 | 3.622 | 4.053 |
-| 7 mixed levels | 2000 | 1986 | 0.286 | 0.498 | 4.507 | 5.246 |
+| Cube | 8 | 6 | 0.175 | 0.320 | 1.279 | 1.446 |
+| 8 cubes | 64 | 48 | 0.172 | 0.212 | 1.337 | 1.482 |
+| Cube subdivided 1× | 26 | 24 | 0.179 | 0.255 | 1.274 | 1.420 |
+| Cube subdivided 2× | 98 | 96 | 0.177 | 0.210 | 1.396 | 1.532 |
+| Cube subdivided 3× | 386 | 384 | 0.199 | 0.303 | 1.816 | 1.932 |
+| Cube subdivided 4× | 1538 | 1536 | 0.344 | 0.446 | 3.773 | 4.031 |
+| 7 mixed levels | 2000 | 1986 | 0.337 | 0.420 | 4.486 | 4.879 |
 
 The **Move** test alternates commands 5 and 17 against the same source with `B2_ApplyCommand`. It checks that the active object's first vertex translates by exactly ±0.5 along X within 1e-5. The **View** test reads the carrier with `B2_Command_Read` and alternates a ±0.08 radian yaw offset before `B2_Render`. A projected triangle must change each time. This includes native clipping, projected fills, outlines and grid.
 

@@ -1,7 +1,8 @@
 BLENDER²     /     GEOMETRY NODES MODELER
 Keep B2_State selected in Object Mode. Hover over the outer 3D View.
 Press F3, type B2 Click, press Return and click once on the monitor.
-Invoke again for each action. Esc cancels. Use Blender Undo to step back.
+For the next click press F3, Return when B2 Click is first. Esc cancels.
+Use Blender Undo to step back.
 
 Pick a visible face and use Extrude. The new cap stays selected.
 Click a Mesh row for object selection. Move, rotate, scale, subdivide,
@@ -11,3 +12,11 @@ Use File > Save As to keep edits. Do not apply the Screen modifier.
 
 Direct tools are available via F3. Search B2 Add Cube, B2 Select Face
 or B2 Orbit Right. F9 changes the ID on explicit selection tools.
+
+Click X, Y or Z in the top bar to choose the Move axis. Steps are 0.5.
+Rotate turns 15 degrees about Z. Scale uses 1.2 and its inverse.
+Select + Plane for a one-sided quad. Use Zoom - to see distant objects.
+
+The modifier's Pixel Preview enables a 136 x 100 triangle rasterizer.
+For export duplicate B2_State independently, turn on Model Only on
+the copy and apply its modifier. Keep the original for further edits.

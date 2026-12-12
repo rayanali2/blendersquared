@@ -81,7 +81,7 @@ def build():
     for b in BUTTONS+[dict(cmd=3,label='Select Object'),dict(cmd=4,label='Select Face')]:
         inputs={'Geometry':'GEOMETRY'}
         if b['cmd'] in [3,4]:inputs['ID']='INT'
-        title={5:'Move Right',17:'Move Left',7:'Grow',18:'Shrink',11:'Orbit Right',13:'Orbit Left',12:'Zoom In',14:'Zoom Out',15:'Tilt Up',16:'Tilt Down',2:'Add Cube',20:'Add Sphere'}.get(b['cmd'],b['label'])
+        title={5:'Move Positive',17:'Move Negative',7:'Grow',18:'Shrink',11:'Orbit Right',13:'Orbit Left',12:'Zoom In',14:'Zoom Out',15:'Tilt Up',16:'Tilt Down',2:'Add Cube',20:'Add Sphere'}.get(b['cmd'],b['label'])
         g=Graph('B2 '+title,inputs,{'Geometry':'GEOMETRY'})
         if b['cmd']==3:
             next(s for s in g.tree.interface.items_tree if s.name=='ID').default_value=1

@@ -1,0 +1,17 @@
+PASS T01 Reset from empty mesh gives 8 V / 12 E / 6 quads, plus one metadata point.
+PASS T02 Added cubes 2 and 3. ID 1 coordinates unchanged.
+PASS T03 Selected ID 2 translates by +0.5 X. Other vertices and metadata unchanged.
+PASS T04 15 degree Z turn around nonzero mean pivot matches matrix oracle within 1e-5.
+PASS T05 Pivot scale by 1.2 and inverse scale agree with vector oracle. Other IDs fixed.
+PASS T06 Current global face index selects its owner. Invalid face and object IDs are inert.
+PASS T07 Single face region extruded +0.6 normal. 12 V / 20 E / 10 quads.
+PASS T08 Second extrusion retains top selection and owner. 16 V / 28 E / 14 quads rotate about their mean.
+PASS T09 One all-edge subdivision gives 26 V / 48 E / 24 quads.
+PASS T10 Delete keeps subdivided neighbor. Last delete leaves sentinel. Add after empty uses fresh ID.
+PASS T11 Reset restores camera, initial geometry, ID allocator, count and active selection.
+PASS T18 No-face extrude inert. Zoom bounded 4–24, subdivision stops at 1538 vertices, object cap enforced.
+PASS extra: Icosphere, triangle extrusion, arbitrary duplicate, isolated subdivision and rollback
+PASS stress: 1000 transitions, seed 32127, peak 1998 model vertices.
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+
+Blender quit

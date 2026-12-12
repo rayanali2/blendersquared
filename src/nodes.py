@@ -66,6 +66,12 @@ class Graph:
             n.width=190
             rows[x]=n.location.y-185-25*sum(s.enabled for s in [*n.inputs,*n.outputs])
             n.select=False
+        # Open the graph around its center even before the editor fits the view.
+        cx=(245*max(rows)+190)/2
+        cy=min(rows.values())/2
+        for n in self.tree.nodes:
+            n.location.x-=cx
+            n.location.y-=cy
         return self.tree
     @cached_property
     def pos(self):return self.node('GeometryNodeInputPosition').outputs[0]

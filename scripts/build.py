@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 import bpy
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from src import commands,renderer,display,tools,shell
+from src import commands,renderer,display,tools,shell,pixels
 from src.nodes import ROOT
 
 VERSION=(4,5,17)
@@ -38,6 +38,8 @@ def stage(scene):
     camdata.ortho_scale=17.95
     cam.hide_select=True
     a=next(a for a in bpy.context.screen.areas if a.type=='VIEW_3D')
+    for area in bpy.context.screen.areas:
+        if area.type=='PROPERTIES':area.spaces.active.context='MODIFIER'
     space=a.spaces.active
     space.shading.type='SOLID'
     shading(space.shading)
@@ -50,7 +52,7 @@ def stage(scene):
     rv=space.region_3d
     rv.view_location=(0,-.8,0)
     rv.view_rotation=(1,0,0,0)
-    rv.view_distance=13
+    rv.view_distance=14.2
     rv.view_perspective='ORTHO'
 
 def carrier(scene,cmd,screen):
@@ -79,6 +81,7 @@ def build(path):
     scene=bpy.context.scene
     cmd=commands.build()
     renderer.build()
+    pixels.build()
     tools.build()
     screen=display.build()
     stage(scene)
