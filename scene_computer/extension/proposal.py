@@ -228,8 +228,8 @@ EXTREME = re.compile(r"\b(?:furthest|farthest|far)(?:\s+to)?(?:\s+the)?\s+(left|
 
 def spatial_evidence(text, src):
     facts = {}
-    for side in EXTREME.findall(text):
-        selector = side.lower() + "most"
+    normalized = EXTREME.sub(lambda m: m[1] + "most", text.casefold())
+    for selector in re.findall(r"\b(?:leftmost|rightmost)\b", normalized):
         try:
             facts[selector] = src[resolve(selector, src)]["name"]
         except Unresolved:
@@ -517,7 +517,7 @@ def explain(plan, src):
     """Decode effects for a fresh semantic check without the planner's chat history."""
 
     def length(x):
-        return f"{x:g} metres ({x*100:g} cm)"
+        return f"{x:g} metres ({x*100:g} cm, {x*1000:g} mm)"
 
     names = {k: v["name"] for k, v in src.items()}
     result = []

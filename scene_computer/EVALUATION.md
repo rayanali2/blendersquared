@@ -159,3 +159,5 @@ bash run.sh tests/benchmark.py -- --layout-seed 3216249977
 ```
 
 [Six release cases](tests/release_cases.py) were frozen at `1ec5455` before their first live trial. Four passed on that trial, with zero wrong Applies. Clearance and offset copying succeeded. The unsupported cut and unspecified target stopped. Both swapped layouts refused a valid lift because a location phrase was mistaken for motion. The planner now receives the measured spatial selector separately, and the validator checks the motion independently. All six passed on the development rerun. This is a tuned result. The first-run inputs were authored for this test, not collected from external users.
+
+The separate three-object layout run at `3342277` scored 4/6 with two unnecessary refusals and no wrong Apply. Both involved a superlative and a displacement in millimetres. Returning the measured name repaired one case. The semantic checker also needed a clear view of the proposed sign and equivalent lengths, so it now sees the resolved effect for these selectors. Both cases then passed a targeted rerun.

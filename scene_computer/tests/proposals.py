@@ -147,3 +147,21 @@ for text, step in [
         continue
     raise AssertionError((text, step))
 print("PASS spatial description is distinct from motion and copy direction")
+
+wide = {**src, 3: sample("Pebble", -5)}
+assert spatial_evidence("Just the leftmost part", wide) == {"leftmost": "Pebble"}
+assert spatial_evidence("The rightmost item", wide) == {"rightmost": "Frost"}
+wide[2] = sample("Frost", -5)
+assert spatial_evidence("The leftmost item", wide) == {"leftmost": None}
+print("PASS measured superlatives include three-way comparisons and ties")
+
+from extension.proposal import explain
+
+plan = compile_plan(
+    "Lower the rightmost mesh by 289 mm",
+    src,
+    {"steps": [move | dict(target="rightmost", direction="-Z", metres=0.289)]},
+)
+description = explain(plan, src)[0]
+assert "Frost" in description and "289 mm" in description and "-Z" in description
+print("PASS semantic check includes resolved name, sign and millimetres")
