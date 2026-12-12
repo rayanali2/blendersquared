@@ -1,0 +1,54 @@
+Screen open
+Open <temporary>/isolated.blend 4.5.17 LTS {"meta": {"bc_p": 0, "bc_a": 0, "bc_shape": 2, "bc_action": 4, "bc_error": 0, "bc_status": 1, "bc_count": 4, "bc_steps": 341, "bc_t0": 1, "bc_pc0": 34, "bc_r0": 1, "bc_step0": 84, "bc_t1": 2, "bc_pc1": 34, "bc_r1": 2, "bc_step1": 168, "bc_t2": 4, "bc_pc2": 34, "bc_r2": 2, "bc_step2": 252, "bc_t3": 6, "bc_pc3": 34, "bc_r3": 3, "bc_step3": 336, "bc_op0": 11, "bc_op1": 11, "bc_op2": 11, "bc_op3": 11}, "spans": [2.0, 2.0, 2.0], "verts": 8, "edges": 12, "faces": 6, "display_verts": 6330}
+Click 0 observed after 0.32 s {"meta": {"bc_p": 0, "bc_a": 0, "bc_shape": 2, "bc_action": 4, "bc_error": 0, "bc_status": 1, "bc_count": 4, "bc_steps": 341, "bc_t0": 1, "bc_pc0": 34, "bc_r0": 1, "bc_step0": 84, "bc_t1": 2, "bc_pc1": 34, "bc_r1": 2, "bc_step1": 168, "bc_t2": 4, "bc_pc2": 34, "bc_r2": 2, "bc_step2": 252, "bc_t3": 6, "bc_pc3": 34, "bc_r3": 3, "bc_step3": 336, "bc_op0": 11, "bc_op1": 11, "bc_op2": 11, "bc_op3": 11}, "spans": [2.0, 2.0, 2.0], "verts": 8, "edges": 12, "faces": 6, "display_verts": 6330}
+Screen close
+Screen search
+Click 1 observed after 0.32 s {"meta": {"bc_p": 0, "bc_a": 0, "bc_shape": 2, "bc_action": 4, "bc_error": 0, "bc_status": 1, "bc_count": 4, "bc_steps": 341, "bc_t0": 1, "bc_pc0": 34, "bc_r0": 1, "bc_step0": 84, "bc_t1": 2, "bc_pc1": 34, "bc_r1": 2, "bc_step1": 168, "bc_t2": 4, "bc_pc2": 34, "bc_r2": 2, "bc_step2": 252, "bc_t3": 6, "bc_pc3": 34, "bc_r3": 3, "bc_step3": 336, "bc_op0": 11, "bc_op1": 11, "bc_op2": 11, "bc_op3": 11}, "spans": [2.0, 2.0, 2.0], "verts": 8, "edges": 12, "faces": 6, "display_verts": 6330}
+Screen cube-grow-prompt
+Click 5 observed after 0.32 s {"meta": {"bc_p": 0, "bc_a": 0, "bc_shape": 2, "bc_action": 4, "bc_error": 0, "bc_status": 1, "bc_count": 4, "bc_steps": 341, "bc_t0": 1, "bc_pc0": 34, "bc_r0": 1, "bc_step0": 84, "bc_t1": 2, "bc_pc1": 34, "bc_r1": 2, "bc_step1": 168, "bc_t2": 4, "bc_pc2": 34, "bc_r2": 2, "bc_step2": 252, "bc_t3": 6, "bc_pc3": 34, "bc_r3": 3, "bc_step3": 336, "bc_op0": 11, "bc_op1": 11, "bc_op2": 11, "bc_op3": 11}, "spans": [2.0, 2.0, 2.0], "verts": 8, "edges": 12, "faces": 6, "display_verts": 6330}
+Screen cube-grow-boot
+Click 6 observed after 0.32 s {"meta": {"bc_status": 1, "bc_r0": 1, "bc_r1": 2, "bc_r2": 2, "bc_r3": 3, "bc_op0": 11, "bc_op1": 11, "bc_op2": 11, "bc_op3": 11, "bc_pc0": 34, "bc_pc1": 34, "bc_pc2": 34, "bc_pc3": 34, "bc_step0": 84, "bc_step1": 168, "bc_step2": 252, "bc_step3": 336, "bc_t1": 2, "bc_t3": 6, "bc_count": 4, "bc_error": 0, "bc_shape": 2, "bc_action": 4, "bc_a": 0, "bc_t0": 1, "bc_steps": 341, "bc_p": 0, "bc_t2": 4}, "spans": [2.4000000953674316, 2.4000000953674316, 2.4000000953674316], "verts": 8, "edges": 12, "faces": 6, "display_verts": 6242}
+Screen cube-grow-edit
+Click 6 observed after 0.32 s {"meta": {"bc_status": 1, "bc_r0": 1, "bc_r1": 2, "bc_r2": 2, "bc_r3": 3, "bc_op0": 11, "bc_op1": 11, "bc_op2": 11, "bc_op3": 11, "bc_pc0": 34, "bc_pc1": 34, "bc_pc2": 34, "bc_pc3": 34, "bc_step0": 84, "bc_step1": 168, "bc_step2": 252, "bc_step3": 336, "bc_t1": 2, "bc_t3": 6, "bc_count": 4, "bc_error": 0, "bc_shape": 2, "bc_action": 4, "bc_a": 0, "bc_t0": 1, "bc_steps": 341, "bc_p": 0, "bc_t2": 4}, "spans": [2.880000114440918, 2.880000114440918, 2.880000114440918], "verts": 8, "edges": 12, "faces": 6, "display_verts": 6360}
+Screen cube-grow-again
+Click 4 observed after 0.32 s {"meta": {"bc_status": 1, "bc_r0": 1, "bc_r1": 2, "bc_r2": 2, "bc_r3": 3, "bc_op0": 11, "bc_op1": 11, "bc_op2": 11, "bc_op3": 11, "bc_pc0": 34, "bc_pc1": 34, "bc_pc2": 34, "bc_pc3": 34, "bc_step0": 84, "bc_step1": 168, "bc_step2": 252, "bc_step3": 336, "bc_t1": 2, "bc_t3": 6, "bc_count": 4, "bc_error": 0, "bc_shape": 2, "bc_action": 4, "bc_a": 1, "bc_t0": 1, "bc_steps": 341, "bc_p": 1, "bc_t2": 4}, "spans": [2.880000114440918, 2.880000114440918, 2.880000114440918], "verts": 8, "edges": 12, "faces": 6, "display_verts": 6360}
+Screen sphere-subdivide-prompt
+Click 5 observed after 0.32 s {"meta": {"bc_p": 1, "bc_a": 1, "bc_shape": 3, "bc_action": 5, "bc_error": 0, "bc_status": 1, "bc_count": 4, "bc_steps": 341, "bc_t0": 1, "bc_pc0": 34, "bc_r0": 1, "bc_step0": 84, "bc_t1": 3, "bc_pc1": 34, "bc_r1": 2, "bc_step1": 168, "bc_t2": 5, "bc_pc2": 34, "bc_r2": 2, "bc_step2": 252, "bc_t3": 6, "bc_pc3": 34, "bc_r3": 3, "bc_step3": 336, "bc_op0": 11, "bc_op1": 11, "bc_op2": 11, "bc_op3": 11}, "spans": [1.9021157026290894, 1.9999998807907104, 2.0], "verts": 42, "edges": 120, "faces": 80, "display_verts": 7829}
+Screen sphere-subdivide-boot
+Click 6 observed after 0.321 s {"meta": {"bc_status": 1, "bc_r0": 1, "bc_r1": 2, "bc_r2": 2, "bc_r3": 3, "bc_op0": 11, "bc_op1": 11, "bc_op2": 11, "bc_op3": 11, "bc_pc0": 34, "bc_pc1": 34, "bc_pc2": 34, "bc_pc3": 34, "bc_step0": 84, "bc_step1": 168, "bc_step2": 252, "bc_step3": 336, "bc_t1": 3, "bc_t3": 6, "bc_count": 4, "bc_error": 0, "bc_shape": 3, "bc_action": 5, "bc_a": 1, "bc_t0": 1, "bc_steps": 341, "bc_p": 1, "bc_t2": 5}, "spans": [1.9021157026290894, 1.9999998807907104, 2.0], "verts": 242, "edges": 480, "faces": 240, "display_verts": 9615}
+Screen sphere-subdivide-edit
+Click 2 observed after 0.321 s {"meta": {"bc_status": 1, "bc_r0": 1, "bc_r1": 2, "bc_r2": 2, "bc_r3": 3, "bc_op0": 11, "bc_op1": 11, "bc_op2": 11, "bc_op3": 11, "bc_pc0": 34, "bc_pc1": 34, "bc_pc2": 34, "bc_pc3": 34, "bc_step0": 84, "bc_step1": 168, "bc_step2": 252, "bc_step3": 336, "bc_t1": 3, "bc_t3": 6, "bc_count": 4, "bc_error": 0, "bc_shape": 3, "bc_action": 5, "bc_a": 1, "bc_t0": 1, "bc_steps": 341, "bc_p": 0, "bc_t2": 5}, "spans": [1.9021157026290894, 1.9999998807907104, 2.0], "verts": 242, "edges": 480, "faces": 240, "display_verts": 9615}
+Screen cube-subdivide-prompt
+Click 5 observed after 0.32 s {"meta": {"bc_p": 0, "bc_a": 1, "bc_shape": 2, "bc_action": 5, "bc_error": 0, "bc_status": 1, "bc_count": 4, "bc_steps": 341, "bc_t0": 1, "bc_pc0": 34, "bc_r0": 1, "bc_step0": 84, "bc_t1": 2, "bc_pc1": 34, "bc_r1": 2, "bc_step1": 168, "bc_t2": 5, "bc_pc2": 34, "bc_r2": 2, "bc_step2": 252, "bc_t3": 6, "bc_pc3": 34, "bc_r3": 3, "bc_step3": 336, "bc_op0": 11, "bc_op1": 11, "bc_op2": 11, "bc_op3": 11}, "spans": [2.0, 2.0, 2.0], "verts": 8, "edges": 12, "faces": 6, "display_verts": 6907}
+Screen cube-subdivide-boot
+Click 6 observed after 0.32 s {"meta": {"bc_status": 1, "bc_r0": 1, "bc_r1": 2, "bc_r2": 2, "bc_r3": 3, "bc_op0": 11, "bc_op1": 11, "bc_op2": 11, "bc_op3": 11, "bc_pc0": 34, "bc_pc1": 34, "bc_pc2": 34, "bc_pc3": 34, "bc_step0": 84, "bc_step1": 168, "bc_step2": 252, "bc_step3": 336, "bc_t1": 2, "bc_t3": 6, "bc_count": 4, "bc_error": 0, "bc_shape": 2, "bc_action": 5, "bc_a": 1, "bc_t0": 1, "bc_steps": 341, "bc_p": 0, "bc_t2": 5}, "spans": [2.0, 2.0, 2.0], "verts": 26, "edges": 48, "faces": 24, "display_verts": 7106}
+Screen cube-subdivide-edit
+Click 3 observed after 0.32 s {"meta": {"bc_status": 1, "bc_r0": 1, "bc_r1": 2, "bc_r2": 2, "bc_r3": 3, "bc_op0": 11, "bc_op1": 11, "bc_op2": 11, "bc_op3": 11, "bc_pc0": 34, "bc_pc1": 34, "bc_pc2": 34, "bc_pc3": 34, "bc_step0": 84, "bc_step1": 168, "bc_step2": 252, "bc_step3": 336, "bc_t1": 2, "bc_t3": 6, "bc_count": 4, "bc_error": 0, "bc_shape": 2, "bc_action": 5, "bc_a": 0, "bc_t0": 1, "bc_steps": 341, "bc_p": 1, "bc_t2": 5}, "spans": [2.0, 2.0, 2.0], "verts": 26, "edges": 48, "faces": 24, "display_verts": 7106}
+Screen sphere-grow-prompt
+Inspector 24 {'inspect_pc': 23, 'inspect_op': 14, 'inspect_score': -2, 'inspect_count': 0, 'inspect_steps': 24, 'inspect_status': 8, 'inspect_shape': 0, 'inspect_action': 0, 'inspect_t0': 0, 'inspect_t1': 0, 'inspect_t2': 0, 'inspect_t3': 0}
+Screen cpu-24
+Inspector 84 {'inspect_pc': 34, 'inspect_op': 11, 'inspect_score': 1, 'inspect_count': 1, 'inspect_steps': 84, 'inspect_status': 8, 'inspect_shape': 0, 'inspect_action': 0, 'inspect_t0': 1, 'inspect_t1': 0, 'inspect_t2': 0, 'inspect_t3': 0}
+Screen cpu-84
+Inspector 168 {'inspect_pc': 34, 'inspect_op': 11, 'inspect_score': -1, 'inspect_count': 2, 'inspect_steps': 168, 'inspect_status': 8, 'inspect_shape': 0, 'inspect_action': 0, 'inspect_t0': 1, 'inspect_t1': 3, 'inspect_t2': 0, 'inspect_t3': 0}
+Screen cpu-168
+Inspector 252 {'inspect_pc': 34, 'inspect_op': 11, 'inspect_score': 1, 'inspect_count': 3, 'inspect_steps': 252, 'inspect_status': 8, 'inspect_shape': 0, 'inspect_action': 0, 'inspect_t0': 1, 'inspect_t1': 3, 'inspect_t2': 4, 'inspect_t3': 0}
+Screen cpu-252
+Inspector 336 {'inspect_pc': 34, 'inspect_op': 11, 'inspect_score': 3, 'inspect_count': 4, 'inspect_steps': 336, 'inspect_status': 8, 'inspect_shape': 0, 'inspect_action': 0, 'inspect_t0': 1, 'inspect_t1': 3, 'inspect_t2': 4, 'inspect_t3': 6}
+Screen cpu-336
+Inspector 341 {'inspect_pc': 39, 'inspect_op': 0, 'inspect_score': 3, 'inspect_count': 4, 'inspect_steps': 341, 'inspect_status': 1, 'inspect_shape': 3, 'inspect_action': 4, 'inspect_t0': 1, 'inspect_t1': 3, 'inspect_t2': 4, 'inspect_t3': 6}
+Screen cpu-341
+Click 5 observed after 0.321 s {"meta": {"bc_p": 1, "bc_a": 0, "bc_shape": 3, "bc_action": 4, "bc_error": 0, "bc_status": 1, "bc_count": 4, "bc_steps": 341, "bc_t0": 1, "bc_pc0": 34, "bc_r0": 1, "bc_step0": 84, "bc_t1": 3, "bc_pc1": 34, "bc_r1": 2, "bc_step1": 168, "bc_t2": 4, "bc_pc2": 34, "bc_r2": 2, "bc_step2": 252, "bc_t3": 6, "bc_pc3": 34, "bc_r3": 3, "bc_step3": 336, "bc_op0": 11, "bc_op1": 11, "bc_op2": 11, "bc_op3": 11}, "spans": [1.9021157026290894, 1.9999998807907104, 2.0], "verts": 42, "edges": 120, "faces": 80, "display_verts": 7252}
+Screen sphere-grow-boot
+Click 6 observed after 0.321 s {"meta": {"bc_status": 1, "bc_r0": 1, "bc_r1": 2, "bc_r2": 2, "bc_r3": 3, "bc_op0": 11, "bc_op1": 11, "bc_op2": 11, "bc_op3": 11, "bc_pc0": 34, "bc_pc1": 34, "bc_pc2": 34, "bc_pc3": 34, "bc_step0": 84, "bc_step1": 168, "bc_step2": 252, "bc_step3": 336, "bc_t1": 3, "bc_t3": 6, "bc_count": 4, "bc_error": 0, "bc_shape": 3, "bc_action": 4, "bc_a": 0, "bc_t0": 1, "bc_steps": 341, "bc_p": 1, "bc_t2": 4}, "spans": [2.282538890838623, 2.3999998569488525, 2.4000000953674316], "verts": 42, "edges": 120, "faces": 80, "display_verts": 7410}
+Screen sphere-grow-edit
+Info: Saved as "edited.blend"
+Screen BC-CPU
+Screen BC-CPU-detail
+Screen BC-Firmware
+Screen BC-Firmware-detail
+Screen BC-Command
+GUI PASS
+Read blend: "<temporary>/isolated.blend"
+Saved session recovery to "<temporary>/quit.blend"
+
+Blender quit

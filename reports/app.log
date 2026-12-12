@@ -1,0 +1,23 @@
+Blender 4.5.17 LTS 2f5ec98689b8 file BlenderComputer-Slice1.blend
+PASS preset 1 bytes [1, 2, 4, 6] emissions at [84, 168, 252, 336] PC [34, 34, 34, 34] score [1, 2, 2, 3] steps 341 counts [(8, 12, 6), (8, 12, 6), (8, 12, 6)] spans [(2.0, 2.0, 2.0), (2.4000000953674316, 2.4000000953674316, 2.4000000953674316), (2.880000114440918, 2.880000114440918, 2.880000114440918)] boot ms 135.248 edits ms [4.596, 3.946]
+PASS preset 4 bytes [1, 3, 5, 6] emissions at [84, 168, 252, 336] PC [34, 34, 34, 34] score [1, 2, 2, 3] steps 341 counts [(42, 120, 80), (242, 480, 240), (962, 1920, 960)] spans [(1.9021157026290894, 1.9999998807907104, 2.0), (1.9021157026290894, 1.9999998807907104, 2.0), (1.9021157026290894, 1.9999998807907104, 2.0)] boot ms 125.425 edits ms [8.659, 4.911]
+PASS preset 2 bytes [1, 2, 5, 6] emissions at [84, 168, 252, 336] PC [34, 34, 34, 34] score [1, 2, 2, 3] steps 341 counts [(8, 12, 6), (26, 48, 24), (98, 192, 96)] spans [(2.0, 2.0, 2.0), (2.0, 2.0, 2.0), (2.0, 2.0, 2.0)] boot ms 144.952 edits ms [7.177, 7.33]
+PASS preset 3 bytes [1, 3, 4, 6] emissions at [84, 168, 252, 336] PC [34, 34, 34, 34] score [1, 2, 2, 3] steps 341 counts [(42, 120, 80), (42, 120, 80), (42, 120, 80)] spans [(1.9021157026290894, 1.9999998807907104, 2.0), (2.282538890838623, 2.3999998569488525, 2.4000000953674316), (2.739046812057495, 2.879999876022339, 2.880000114440918)] boot ms 153.075 edits ms [4.544, 3.892]
+PASS 35 malformed programs, only the diagnostic changed
+PASS unsupported primitive and action preserve model, app and trace
+PASS tokens override pending choices and subdivision guard refuses over-budget edits
+Trained Cube/Grow native bytes [1, 2, 4, 6] action logits [-1, -2, 0, 0, 2, 0, 1] steps 341
+W[4][6] = +2 Cube/Grow native bytes [1, 2, 6, 6] action logits [-1, -2, 0, 0, -2, 0, 1] steps 341
+PASS perturbed Cube/Subdivide installed Grow on a 2:2 tie, extent (2.4000000953674316, 2.4000000953674316, 2.4000000953674316)
+All weights zero Cube/Grow native bytes [0, 0, 0, 0] action logits [0, 0, 0, 0, 0, 0, 0] steps 327
+PASS invalid boots rolled back, trained weights restored
+Headless dependency graph + mesh copy. No UI, setup or redraw.
+Boot 4 warmups, 20 trials. Median / p95 ms 147.498 207.043 series [124.384, 131.088, 139.17, 153.173, 129.361, 126.871, 242.262, 154.22, 133.437, 125.905, 125.015, 151.699, 207.043, 146.69, 171.179, 135.144, 170.407, 174.606, 148.306, 161.171]
+Edit 4 warmups, 20 trials. Median / p95 ms 5.596 13.912 series [3.938, 5.601, 5.427, 9.93, 3.83, 4.33, 15.109, 8.942, 4.133, 4.534, 4.025, 13.912, 5.59, 6.186, 4.303, 9.625, 8.003, 4.817, 6.38, 8.496]
+Info: Saved copy as "restore.blend"
+PASS headless save/reopen and second Grow (2.880000114440918, 2.880000114440918, 2.880000114440918)
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+Read blend: "<project>/dist/BlenderComputer-Slice1.blend"
+Read blend: "<temporary>/restore.blend"
+
+Blender quit

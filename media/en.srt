@@ -1,0 +1,54 @@
+1
+00:00:00,080 --> 00:00:03,250
+Inside Blender, this computer
+runs on Geometry Nodes.
+
+2
+00:00:03,400 --> 00:00:06,400
+The cube grows twice.
+Its vertex count stays at eight.
+
+3
+00:00:06,520 --> 00:00:10,100
+Boot a different prompt.
+Now, Subdivide adds 200 vertices.
+
+4
+00:00:10,250 --> 00:00:14,480
+That works on a cube, too. Now try
+the pairing left out of training.
+
+5
+00:00:14,600 --> 00:00:16,750
+Watch the processor emit four bytes.
+
+6
+00:00:16,800 --> 00:00:20,300
+Three means sphere.
+Four binds the Grow button.
+
+7
+00:00:20,780 --> 00:00:22,480
+Boot installs the program.
+
+8
+00:00:22,480 --> 00:00:25,360
+Click Grow, save, reopen and grow again.
+
+9
+00:00:25,630 --> 00:00:29,570
+Pull back. The entire machine
+is running inside this Blender scene.
+
+10
+00:00:29,890 --> 00:00:32,400
+The processor runs a tiny language model.
+
+11
+00:00:32,400 --> 00:00:34,610
+It scores seven tokens at each step.
+
+12
+00:00:34,610 --> 00:00:38,600
+A parser checks the winning bytes
+before installing the app.

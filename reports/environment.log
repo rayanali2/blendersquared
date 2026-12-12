@@ -1,0 +1,14 @@
+GeometryNodeRepeatInput [('Iterations', 'Iterations'), ('INT', 'Item_1'), ('GEOMETRY', 'Item_2'), ('', '__extend__')] [('Iteration', 'Iteration'), ('INT', 'Item_1'), ('GEOMETRY', 'Item_2'), ('', '__extend__')]
+GeometryNodeRepeatOutput [('INT', 'Item_1'), ('GEOMETRY', 'Item_2'), ('', '__extend__')] [('INT', 'Item_1'), ('GEOMETRY', 'Item_2'), ('', '__extend__')]
+FunctionNodeBooleanMath [('Boolean', 'Boolean'), ('Boolean', 'Boolean_001')] [('Boolean', 'Boolean')]
+['AND', 'OR', 'NOT', 'NAND', 'NOR', 'XNOR', 'XOR', 'IMPLY', 'NIMPLY']
+FunctionNodeBitMath [('A', 'A'), ('B', 'B')] [('Value', 'Value')]
+['AND', 'OR', 'XOR', 'NOT', 'SHIFT', 'ROTATE']
+FunctionNodeIntegerMath [('Value', 'Value'), ('Value', 'Value_001')] [('Value', 'Value')]
+['ADD', 'SUBTRACT', 'MULTIPLY', 'DIVIDE', 'MULTIPLY_ADD', 'ABSOLUTE', 'NEGATE', 'POWER', 'MINIMUM', 'MAXIMUM', 'SIGN', 'DIVIDE_ROUND', 'DIVIDE_FLOOR', 'DIVIDE_CEIL', 'FLOORED_MODULO', 'MODULO', 'GCD', 'LCM']
+GeometryNodeSampleIndex [('Geometry', 'Geometry'), ('Value', 'Value'), ('Index', 'Index')] [('Value', 'Value')]
+GeometryNodeStoreNamedAttribute [('Geometry', 'Geometry'), ('Selection', 'Selection'), ('Name', 'Name'), ('Value', 'Value')] [('Geometry', 'Geometry')]
+GeometryNodeIndexSwitch [('Index', 'Index'), ('0', 'Item_0'), ('1', 'Item_1'), ('', '__extend__')] [('Output', 'Output')]
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+
+Blender quit
