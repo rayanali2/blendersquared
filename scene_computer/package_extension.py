@@ -13,6 +13,7 @@ with ZipFile(file, "w") as z:
         "__init__.py",
         "contract.py",
         "bridge.py",
+        "intent.py",
         "wire.py",
         "revision.py",
         "monitor.py",

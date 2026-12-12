@@ -32,7 +32,7 @@ with ZipFile(ROOT / "dist/blender_squared_bridge-0.2.0.zip") as z:
 passed("installed archive source parity and absence of legacy modeling code")
 C = bpy.context
 o = C.object
-s = Session(C)
+s = Session(C, control=True)
 fp = fingerprint(o.data)
 assert s.initial["native"]["executed"] == 15 and s.observe()[1]["min"] == [-1] * 3
 assert s.execute(call("move", 1, vector=[1, float("nan"), 2]))["code"] == "INVALID_ARGUMENT"
@@ -68,13 +68,13 @@ s.discard()
 C.object.select_set(False)
 C.view_layer.objects.active = o
 C.scene.unit_settings.scale_length = 0.01
-s = Session(C)
+s = Session(C, control=True)
 good(s, call("move", 1, vector=[0.1, 0, 0]))
 good(s, call("accept"))
 o.location.z += 0.5
 assert s.apply()["code"] == "STALE" and fingerprint(o.data) == fp and o.location.x == 0
 s.discard()
-s = Session(C)
+s = Session(C, control=True)
 good(s, call("move", 1, vector=[0.1, 0, 0]))
 good(s, call("accept"))
 assert s.apply()["code"] == "OK" and abs(o.location.x - 10) < 1e-5
@@ -88,7 +88,7 @@ a, b = [
 for obj in (a, b):
     obj.hide_set(False)
     obj.select_set(True)
-s = Session(C)
+s = Session(C, control=True)
 before = fingerprint(b.data)
 for c in [
     call("split", 1),

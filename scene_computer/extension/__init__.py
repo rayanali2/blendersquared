@@ -166,7 +166,8 @@ def receive(job, reply):
                 raise ValueError("Preview was not accepted by the scene adapter")
             scope_ok(job)
             checkpoint = dict(
-                version=2,
+                version=3,
+                requests=job.session.turns,
                 request=job.request,
                 revision=job.session.revision,
                 program=job.program,
@@ -259,6 +260,7 @@ def run(context):
     session.request = request
     observation = session.observe()
     job.trace["before"] = observation
+    job.trace["intent"] = session.intent.describe(observation)
     job.planner = Planner(request, history(state), observation, model, settings.port)
     state.trace = dump(job.trace)
     submit(job)
@@ -276,7 +278,7 @@ def restore(context):
     data = unpack(state.checkpoint, {})
     program = data.get("program")
     if (
-        data.get("version") != 2
+        data.get("version") != 3
         or not isinstance(program, list)
         or not 1 <= len(program) <= MAX_REPLAY
         or type(data.get("turns")) is not int
@@ -290,8 +292,18 @@ def restore(context):
     try:
         if session.revision != data["revision"]:
             raise ValueError("STALE · Inputs changed, discard and rerun")
-        session.request = str(data.get("request", ""))[:1000]
-        for call in calls:
+        turns = data.get("requests")
+        if type(turns) != list or len(turns) != data["turns"]:
+            raise ValueError("Invalid turn records")
+        starts = [0] + [i + 1 for i, c in enumerate(calls[:-1]) if c["op"] == "accept"]
+        if [t[0] for t in turns] != starts or turns[-1][1] != data["request"]:
+            raise ValueError("Invalid request boundaries")
+        for i, call in enumerate(calls):
+            if i in starts:
+                text = turns[starts.index(i)][1]
+                if type(text) != str or not 0 < len(text) <= 1000:
+                    raise ValueError("Invalid request")
+                session.request = text
             success(session.execute(call))
         success(session.check())
         if (

@@ -7,6 +7,7 @@ from .contract import instruction, call, BRIDGE, MAX_PROGRAM
 from .wire import transaction, measurement, read
 from .revision import Revision, require, ok, failure, plain
 from .monitor import Screen
+from .intent import derive, Unresolved
 
 EDIT = {"move", "scale", "prune", "weld", "split", "snap"}
 CREATE = {"duplicate", "box"}
@@ -114,7 +115,7 @@ def check_edit(c, old, new, reference):
 
 
 class Session(Revision):
-    def __init__(self, context):
+    def __init__(self, context, *, control=False):
         self.scene = context.scene
         self.view = context.view_layer
         self.closed = self.accepted = False
@@ -128,7 +129,11 @@ class Session(Revision):
         self.meta = {}
         self.shapes = {}
         self.program = []
-        self.request = ""
+        self._request = ""
+        self.intent = None
+        self.control = control
+        self.turns = []
+        self.seal = None
         self.rows = []
         self.obs = {}
         for k, o in self.originals.items():
@@ -158,6 +163,23 @@ class Session(Revision):
         # No language decision is possible until the native sensor has run.
         self.initial = self.dispatch(call("list"), initial=True)
 
+    @property
+    def request(self):
+        return self._request
+
+    @request.setter
+    def request(self, text):
+        require(
+            not self.program or self.accepted, "INCOMPLETE", "Finish or discard the current turn"
+        )
+        self._request = text
+        self.start_obs = self.obs
+        self.start_shapes = self.shapes
+        self.intent = derive(text, self.start_obs)
+        self.turns.append((len(self.program), text))
+        self.accepted = False
+        self.seal = None
+
     def digest(self):
         from hashlib import sha256
         import json
@@ -167,7 +189,9 @@ class Session(Revision):
             for shape in self.shapes.values()
         ]
         return sha256(
-            json.dumps([self.program, self.rows, order], allow_nan=False).encode()
+            json.dumps(
+                [self.program, self.rows, self.turns, self.meta, order], allow_nan=False
+            ).encode()
         ).hexdigest()
 
     def observe(self):
@@ -183,7 +207,12 @@ class Session(Revision):
         except ValueError as e:
             return dict(code=str(e), message="Unsupported or malformed native instruction")
         try:
+            require(self.intent or self.control, "NO_INTENT", "Bind a request before editing")
+            if self.intent:
+                self.intent.authorize(c, self.start_obs, self.obs)
             return self.dispatch(c)
+        except Unresolved as exc:
+            return dict(code="INTENT", message=str(exc))
         except Exception as e:
             return failure(e)
 
@@ -249,6 +278,8 @@ class Session(Revision):
                 if record["changed"]:
                     verify(all(p.area > 1e-12 for p in m.polygons), "Degenerate faces")
             if op == "accept":
+                if self.intent:
+                    self.intent.check(self.start_obs, self.start_shapes, shapes)
                 panel = port.sample(2)
                 verify(
                     read(panel, "b2_Steps") == sum(r["cycles"] for r in rows)
@@ -260,6 +291,8 @@ class Session(Revision):
         if not initial:
             self.program, self.rows = program, rows
         self.accepted = op == "accept"
+        if self.accepted:
+            self.seal = self.digest()
         if op == "refuse":
             return dict(code="REFUSED", native=row)
         if op == "measure":
@@ -286,6 +319,14 @@ class Session(Revision):
             return check
         if not self.accepted:
             return dict(code="NOT_ACCEPTED")
+        try:
+            verify(self.seal == self.digest(), "Accepted program or preview changed")
+            if self.intent:
+                self.intent.check(self.start_obs, self.start_shapes, self.shapes)
+            else:
+                verify(self.control, "Missing request constraints")
+        except Exception as exc:
+            return failure(exc)
         meshes, created, saved = [], [], []
         plans = {}
         try:
