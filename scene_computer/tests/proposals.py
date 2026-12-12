@@ -84,3 +84,19 @@ assert (
 )
 assert received[0]["response_format"]["json_schema"]["schema"] == schema(src)
 print("PASS raw-text dispatch, tampered proposals, unit and owner vetoes and contextual binding")
+
+# An overreaching allocation may try an independent creation once. The schema
+# cannot carry the conflicting write or more than one output on the retry.
+from extension.proposal import ReadWriteConflict
+
+try:
+    compile_plan("A combined panel, 20 cm thick", src, dict(steps=[box, move]))
+except ReadWriteConflict:
+    limited = schema(src, True)["properties"]["steps"]
+    assert limited["maxItems"] == 1
+    by_op = {s["properties"]["op"]["const"]: s for s in limited["items"]["oneOf"]}
+    assert set(by_op) == {"box", "copy", "join", "ask"}
+    assert "each" not in by_op["box"]["properties"]["anchor"]["enum"]
+else:
+    raise AssertionError("Allocation wrote its own input")
+print("PASS conflicting allocation reduces retry permissions")

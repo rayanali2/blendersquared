@@ -50,9 +50,26 @@ def specs(src):
     }
 
 
-def schema(src):
-    cases = [obj(op={"const": key}, **values) for key, values in specs(src).items()]
-    return obj(steps={"type": "array", "items": {"oneOf": cases}, "minItems": 1, "maxItems": 6})
+class ReadWriteConflict(Unresolved):
+    """A requested allocation also edits an input it depends on."""
+
+
+def schema(src, protect_inputs=False, allow_each=False):
+    rules = specs(src)
+    if protect_inputs:
+        rules = {k: v for k, v in rules.items() if k in {"box", "copy", "join", "ask"}}
+        # On a conflicting write retry only a single allocation can be proposed.
+        if not allow_each:
+            rules["box"]["anchor"]["enum"].remove("each")
+    cases = [obj(op={"const": key}, **values) for key, values in rules.items()]
+    return obj(
+        steps={
+            "type": "array",
+            "items": {"oneOf": cases},
+            "minItems": 1,
+            "maxItems": 1 if protect_inputs else 6,
+        }
+    )
 
 
 def resolve(name, src):
@@ -128,6 +145,10 @@ def compile_plan(text, src, proposal):
             continue
         for k in ids:
             b = resolve(d["reference"], src) if "reference" in d else 0
+            if k == b and any(g.effect in ("box", "duplicate", "join") for g in goals):
+                raise ReadWriteConflict(
+                    "Cannot align an input to itself. Return only an allocation effect. Each makes a separate object above every anchor."
+                )
             demand(k != b, "Pick a different reference")
             if op in ("move", "copy"):
                 demand(d["metres"] >= 0.0001, "Specify an offset")
@@ -166,6 +187,10 @@ def compile_plan(text, src, proposal):
         | {k for g in goals for k in g.anchors}
         | {g.owner for g in goals if g.effect in ("duplicate", "join")}
     )
+    if reads.intersection(writes) and any(g.effect in ("box", "duplicate", "join") for g in goals):
+        raise ReadWriteConflict(
+            "Do not edit allocation inputs. Propose creation effects alone, or ask. Use all for one shared output, each only for separate outputs."
+        )
     demand(
         len(set(writes)) == len(writes) and not reads.intersection(writes),
         "Use a follow-up for dependent writes",
@@ -256,7 +281,9 @@ def evidence(text, src, intent):
         len(src) > 1
         and not named
         and not spatial
+        and len(writes) == 1
         and words.intersection({"it", "that", "previous", "last", "result"})
+        and not words.intersection({"each", "either", "any", "all"})
     ):
         recent = {k for k, o in src.items() if o.get("last_applied")}
         demand(
@@ -353,6 +380,16 @@ def evidence(text, src, intent):
             "Join creates a new mesh. Keep both originals?",
         )
     if creates:
+        count = re.search(
+            r"\b(two|three|four|[234]) (?:separate )?(?:(?:\d+(?:\.\d+)?|\.\d+)\s*(?:cm|m|mm) )?(?:boxes|cubes|copies|duplicates)\b",
+            q,
+        )
+        if count:
+            demand(
+                len(creates)
+                == int({"two": "2", "three": "3", "four": "4"}.get(count[1], count[1])),
+                "Wrong output count",
+            )
         demand(
             not (
                 len(creates) > 1
@@ -423,3 +460,52 @@ def evidence(text, src, intent):
         r"\b(?:no|do not|don\x27t|never) (move|edit|change|create|add|touch|modify)\b", q
     ) and not re.search(r"\botherwise\b", q):
         demand(not writes and not creates, "Please clarify protected objects")
+
+
+def explain(plan, src):
+    """Decode effects for a fresh semantic check without the planner's chat history."""
+
+    def length(x):
+        return f"{x:g} metres ({x*100:g} cm)"
+
+    names = {k: v["name"] for k, v in src.items()}
+    result = []
+    for g in plan.goals:
+        n = names.get(g.owner)
+        ref = names.get(g.reference)
+        if g.side:
+            action = f"Translate {n} only on {g.side[-1]} for {length(g.gap)} clearance on the {g.side} side of {ref}"
+        elif g.effect in ("move", "duplicate"):
+            a = next(i for i, v in enumerate(g.offset) if v)
+            sign = ("+" if g.offset[a] > 0 else "-") + "XYZ"[a]
+            direction = {
+                "+X": "right",
+                "-X": "left",
+                "+Z": "up",
+                "-Z": "down",
+                "+Y": "positive Y",
+                "-Y": "negative Y",
+            }[sign]
+            effect = (
+                f"Make one new duplicate of {n} and offset only this copy"
+                if g.effect == "duplicate"
+                else f"Move {n}"
+            )
+            action = f"{effect} {direction} ({sign}) by {length(abs(g.offset[a]))}"
+        elif g.effect == "box":
+            action = f"One new box covering {', '.join(names[k] for k in g.anchors)} centred above those bounds. XYZ size {g.size} metres, thickness {length(g.size[2])}, bottom gap {length(g.gap)}"
+        elif g.effect == "join":
+            action = f"Create a new joined mesh of {n} and {ref}"
+        elif g.effect == "match":
+            action = f"Repair {n} to match reference {ref}"
+        elif g.effect == "scale":
+            action = f"Uniformly scale {n} by factor {g.factor:g}"
+        elif g.effect == "prune":
+            action = f"Remove loose vertices from {n} if any, preserve faces"
+        else:
+            action = f"{g.effect} {n} with {ref}"
+        result.append(action)
+    result.append(
+        "Unmodified inputs: " + ", ".join(names[k] for k in plan.describe(src)["preserve"])
+    )
+    return result

@@ -359,6 +359,9 @@ if bpy:
         )
         request: StringProperty(name="Request", maxlen=1000, options=set())
         history: StringProperty(default="[]", options=set())
+        expanded: bpy.props.BoolProperty(
+            name="Program and CPU", default=False, options={"SKIP_SAVE"}
+        )
         last_result: StringProperty(default="", options=set())
         trace: StringProperty(default="{}", options=set())
         checkpoint: StringProperty(options=set())
@@ -601,6 +604,23 @@ if bpy:
                             text=f"{m['vertices']} points · {m['loose']} loose · {m['islands']} islands"
                         )
             if preview:
+                layout.prop(state, "expanded", toggle=True, icon="CONSOLE")
+                if state.expanded:
+                    tape = layout.box()
+                    tape.label(text="Accepted program · Geometry Nodes")
+                    for cmd, rec in zip(session.program, session.rows):
+                        tape.label(
+                            text=f"{rec['pc']:02}  {cmd['op']}  #{rec['bound']}  ref {rec['reference']} → #{rec['output']}"
+                        )
+                        if any(cmd["vector"]):
+                            tape.label(
+                                text="XYZ  " + " / ".join(f"{a:g}" for a in cmd["vector"]) + " m"
+                            )
+                        if cmd["value"]:
+                            tape.label(text=f"Value  {cmd['value']:g}")
+                        tape.label(
+                            text=f"OP {rec['executed']}   CPU {rec['cpu']}   {rec['cycles']} cycles   {rec['before']} → {rec['after']} V"
+                        )
                 measured = unpack(state.checkpoint, {}).get("after", {})
                 for item in [v for v in measured.values() if v.get("changed")][:3]:
                     stats = layout.box()

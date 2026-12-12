@@ -12,6 +12,12 @@ from extension.bridge import Session
 from extension.planner import Planner
 import fixtures, studio
 
+# Explicit offline mode executes only checked synthetic programs. It cannot
+# supply live planner results, and never enters the extension package.
+offline = os.getenv("B2_OFFLINE") == "1"
+if offline:
+    programs = json.loads((root / "tests" / "programs.json").read_text())
+
 
 def run(key, text, layout, expected):
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -51,17 +57,24 @@ def run(key, text, layout, expected):
     start = time.monotonic()
     s = Session(C)
     s.request = text
-    p = Planner(text, [], s.observe(), port=int(os.environ.get("B2_PORT", "8088")))
+    if not offline:
+        p = Planner(text, [], s.observe(), port=int(os.environ.get("B2_PORT", "8088")))
+    else:
+        s.bind(programs[key]["plan"])
     status = "budget"
     records = []
     try:
         for i in range(12):
-            c = p.next()
-            if not i and hasattr(p, "proposal"):
+            c = programs[key]["calls"][i][0] if offline else p.next()
+            if not offline and not i and hasattr(p, "proposal"):
                 s.bind(p.proposal)
             r = s.execute(c)
             records.append([c, r])
-            p.record(c, r, s.observe())
+            if offline:
+                if r["code"] != programs[key]["calls"][i][1]:
+                    raise ValueError("Unexpected native return code")
+            else:
+                p.record(c, r, s.observe())
             if c["op"] == "refuse":
                 status = "refuse"
                 break
@@ -131,16 +144,17 @@ def run(key, text, layout, expected):
         preserved=preserve,
         wrong=status == "OK" and not passed,
         seconds=round(time.monotonic() - start, 2),
-        retries=p.rejected + p.failed,
+        profile="offline replay" if offline else "live",
+        retries=None if offline else p.rejected + p.failed,
         records=records,
-        trace=p.trace,
-        attempts=getattr(p, "attempts", []),
+        trace=[] if offline else p.trace,
+        attempts=[] if offline else getattr(p, "attempts", []),
         before=before,
         after=after,
     )
 
 
-if os.getenv("B2_MIX"):
+if not offline and os.getenv("B2_MIX"):
     from random import Random
 
     # Draw a composition after the implementation freeze. The oracle knows
@@ -167,7 +181,7 @@ if os.getenv("B2_MIX"):
         ("read", "Measure the distance between Birch and Cedar.", "blocks", dict(measure=True)),
     ]
 rows = []
-out = root / "reports" / (os.getenv("B2_LABEL", "jobs") + ".json")
+out = root / "reports" / (os.getenv("B2_LABEL", "offline" if offline else "jobs") + ".json")
 out.parent.mkdir(exist_ok=True)
 for case in CASES:
     if "--" in sys.argv and case[0] not in sys.argv[sys.argv.index("--") + 1 :]:
@@ -176,7 +190,7 @@ for case in CASES:
     rows.append(r)
     out.write_text(json.dumps(rows))
     print(
-        "JOB",
+        "REPLAY" if offline else "JOB",
         r["key"],
         r["passed"],
         r["status"],

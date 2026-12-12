@@ -308,6 +308,11 @@ def integrated():
         validate(1, True)
         yield from snap("reopened")
         print("PASS replay and committed measured output", flush=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(base / "committed.blend"), compress=True)
+        return
+    if phase == "follow":
+        assert state().last_result and not state().checkpoint and not agent()._job
+        validate(1, True)
         from full_cases import snapshot, bounds
 
         saved = {o.name: snapshot(o) for o in C.scene.objects if o.name != "Box"}
@@ -346,7 +351,9 @@ def integrated():
         yield from click(0.4, 218)
         yield from wait()
         data = trace("lid" + str(k))
+        state().expanded = True
         yield from snap("monitor" + str(k))
+        state().expanded = False
         validate(k)
         assert agent()._job and state().checkpoint
         assert data["sensor"]["native"]["executed"] == 15

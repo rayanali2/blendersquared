@@ -126,10 +126,13 @@ def main():
                 for f in sorted((ROOT / "extension").iterdir()):
                     if f.suffix in (".py", ".toml", ".blend"):
                         z.write(f, f.name)
-        for phase in ("install", "reopen"):
+        phases = ["install", "reopen"] + (["follow"] if args.bridge else [])
+        for phase in phases:
             argv = [binary, "--factory-startup", "-Y", "--offline-mode", "--enable-event-simulate"]
-            if phase == "reopen":
-                argv.extend([str(base / "edited.blend")])
+            if phase != "install":
+                argv.append(
+                    str(base / ("edited.blend" if phase == "reopen" else "committed.blend"))
+                )
             argv.extend(
                 [
                     "--python-exit-code",
@@ -141,7 +144,7 @@ def main():
                     str(output),
                     phase,
                     profile,
-                    str(args.port),
+                    str(65534 if args.bridge and phase == "reopen" else args.port),
                     args.model,
                 ]
             )
