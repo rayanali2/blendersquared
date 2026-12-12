@@ -1,0 +1,14 @@
+{
+  "fixture": "../fixtures/third.blend",
+  "object": "Cyclic",
+  "modifier": "Nodes",
+  "old": "Array 5fd9e49e",
+  "new": "Array 03934af3",
+  "frame": 1,
+  "tolerances": {
+    "distance": 1e-05,
+    "bounds": 1e-05
+  },
+  "samples": 2048,
+  "expected": "different"
+}

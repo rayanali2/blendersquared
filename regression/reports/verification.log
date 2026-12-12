@@ -1,0 +1,27 @@
+PASS independent-control pass []
+PASS independent different ['bounds', 'old_to_new', 'new_to_old']
+PASS reorder pass []
+PASS retessellation pass []
+PASS third-control pass []
+PASS third different ['bounds', 'old_to_new', 'new_to_old']
+PASS tube-flat pass []
+PASS tube-missing different ['old_to_new', 'new_to_old', 'components']
+PASS tube-off pass []
+PASS tube-valid pass []
+PASS unchanged pass []
+Build 5.3.1 6dba84d904e6
+PASS replay fresh and shipped independent cd9937295302ec4e44e1d996c456e8c1f38efb9623f85fc6140488f58e7354ea
+PASS replay fresh and shipped third bfea71226f6cbf02b35e2e0aaaea4f35dfe9a803450c2a48cc64876dc9e863f4
+PASS replay fresh and shipped tube-missing 1055bd453a9dc0883539ebfff6f590f1ea430a9be12e8e2620c59f0ba08bcdb4
+PASS empty-both pass []
+PASS empty different ['empty', 'surface_presence']
+PASS evaluation evaluation_error Target modifier disabled in viewport
+PASS incompatible incompatible_sockets Different identifier, name, direction or type in Incompatible
+PASS invalid-graph evaluation_error No Output has no active Group Output
+PASS missing missing_dependency Missing or ambiguous group Unavailable
+PASS tube-end different ['old_to_new', 'new_to_old']
+PASS tube-round different ['bounds', 'old_to_new', 'new_to_old']
+PASS tube-start different ['old_to_new', 'new_to_old']
+PASS approval changes only the reviewed comparison
+PASS extension operators and stale-file guards
+PASS fixtures, manifests and saved differences byte-identical after verification

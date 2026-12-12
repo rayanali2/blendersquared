@@ -1,0 +1,14 @@
+Blender 5.3.1 6dba84d904e6
+old 5fd9e49e446cc79e63700bfc69509f0f1a0c8317 cbc6548b13c5dd140820c606ed8d8c89ea10bea2764b232744157792c797e80c 866397 CC0 - Public Domain 360 nodes 491 links
+new 03934af3b06d68016917e0cfdac343fa6e8fdaba ac31feb95c864e62a6f82d84487a12a84464e33770f7aceb3de2224f015b4da2 855273 CC0 - Public Domain 365 nodes 497 links
+Identical interface, 36 sockets
+00:00.648  blend            | Read blend: "<regression>/fixtures/third.blend"
+Info: Saved as "third.blend"
+Cyclic old V/E/F (32, 48, 24) local centers [(3.0, 0.0, 0.0), (-1.414214, 2.414213, 0.0), (-1.414213, -2.414213, 0.0), (3.0, 0.0, 0.0)]
+Cyclic new V/E/F (32, 48, 24) local centers [(3.0, 0.0, 0.0), (0.0, 3.0, 0.0), (-3.0, 0.0, 0.0), (0.0, -3.0, 0.0)]
+Per Curve old V/E/F (32, 48, 24) local centers [(3.0, 0.0, 0.0), (0.0, 3.0, 0.0), (-3.0, 0.0, 0.0), (0.0, -3.0, 0.0)]
+Per Curve new V/E/F (32, 48, 24) local centers [(3.0, 0.0, 0.0), (0.0, 3.0, 0.0), (-3.0, 0.0, 0.0), (0.0, -3.0, 0.0)]
+PASS single cyclic curve regression and Per Curve control after save/reopen
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02)
+
+Blender quit
