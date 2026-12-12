@@ -1,0 +1,1 @@
+PASS PyTorch 2.15.0 export vs scalar reference 2464 logits max absolute error 3.029876105342666e-06

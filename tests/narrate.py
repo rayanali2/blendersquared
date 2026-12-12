@@ -37,7 +37,7 @@ def narrate(silent):
             "-metadata:s:a:0",
             "language=eng",
             "-metadata",
-            "title=Blender² Computer | The four-byte modeler",
+            "title=Blender² Computer 02 | A transformer in Geometry Nodes",
             "-movflags",
             "+faststart",
             str(ROOT / "dist/demo.mp4"),

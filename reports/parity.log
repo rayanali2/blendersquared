@@ -1,0 +1,36 @@
+Stock Blender 4.5.17 LTS b'2f5ec98689b8' online and autoexec off
+Checkpoint d7a6e9d055063494c22512c03c24d0e17f5567f98c017eacf18e714c874d1d5c
+PASS all stages, prefixes 5 to 18 (5, 6, 8, 9) {'x': 1.1920928955078125e-07, 'n0': 2.567058272617828e-07, 'q': 3.029616926220058e-07, 'k': 3.109655328792371e-07, 'v': 2.723963912210081e-07, 'score': 1.0600172419827913e-06, 'att': 1.4577859802633597e-07, 'mix': 5.208180420268604e-07, 'u': 6.137974630782139e-07, 'n1': 3.0787523952469087e-07, 'ff': 5.853531659660849e-07, 'z': 7.452874848379309e-07, 'n2': 4.4414005645476706e-07, 'logit': 1.8088062661014703e-06}
+PASS all stages, prefixes 5 to 18 (6, 5, 9, 8) {'x': 1.1920928955078125e-07, 'n0': 2.567058272617828e-07, 'q': 3.1227128738375853e-07, 'k': 3.109655328792371e-07, 'v': 3.39602643784076e-07, 'score': 1.0600172419827913e-06, 'att': 1.4577859802633597e-07, 'mix': 5.208180420268604e-07, 'u': 9.326883327887003e-07, 'n1': 4.27474869058031e-07, 'ff': 8.764173631270467e-07, 'z': 1.1066158851491537e-06, 'n2': 8.982572244908837e-07, 'logit': 4.076474196645918e-06}
+PASS (5, 5, 8, 8) [1, 2, 3, 5, 2, 4, 5, 7, 3, 8, 7, 4, 8, 10] train
+PASS (5, 5, 8, 9) [1, 2, 3, 5, 2, 4, 5, 7, 3, 8, 7, 4, 9, 10] train
+PASS (5, 5, 9, 8) [1, 2, 3, 5, 2, 4, 5, 7, 3, 9, 7, 4, 8, 10] train
+PASS (5, 5, 9, 9) [1, 2, 3, 5, 2, 4, 5, 7, 3, 9, 7, 4, 9, 10] train
+PASS (5, 6, 8, 8) [1, 2, 3, 5, 2, 4, 6, 7, 3, 8, 7, 4, 8, 10] train
+PASS (5, 6, 8, 9) [1, 2, 3, 5, 2, 4, 6, 7, 3, 8, 7, 4, 9, 10] held
+PASS (5, 6, 9, 8) [1, 2, 3, 5, 2, 4, 6, 7, 3, 9, 7, 4, 8, 10] train
+PASS (5, 6, 9, 9) [1, 2, 3, 5, 2, 4, 6, 7, 3, 9, 7, 4, 9, 10] train
+PASS (6, 5, 8, 8) [1, 2, 3, 6, 2, 4, 5, 7, 3, 8, 7, 4, 8, 10] train
+PASS (6, 5, 8, 9) [1, 2, 3, 6, 2, 4, 5, 7, 3, 8, 7, 4, 9, 10] train
+PASS (6, 5, 9, 8) [1, 2, 3, 6, 2, 4, 5, 7, 3, 9, 7, 4, 8, 10] held
+PASS (6, 5, 9, 9) [1, 2, 3, 6, 2, 4, 5, 7, 3, 9, 7, 4, 9, 10] train
+PASS (6, 6, 8, 8) [1, 2, 3, 6, 2, 4, 6, 7, 3, 8, 7, 4, 8, 10] train
+PASS (6, 6, 8, 9) [1, 2, 3, 6, 2, 4, 6, 7, 3, 8, 7, 4, 9, 10] train
+PASS (6, 6, 9, 8) [1, 2, 3, 6, 2, 4, 6, 7, 3, 9, 7, 4, 8, 10] train
+PASS (6, 6, 9, 9) [1, 2, 3, 6, 2, 4, 6, 7, 3, 9, 7, 4, 9, 10] train
+PASS all 16 registers and trace fields, 227 instructions on both holdouts
+PASS all 227 PCs, opcodes and writes to the 14-byte output buffer
+PASS interchangeable squares [9, 4, 1]
+PASS interchangeable ram [15]
+PASS trap bank 10
+PASS trap opcode 3
+PASS trap address 5
+PASS trap gas 8
+PASS trap capacity 6
+PASS zero query matrix makes attention uniform and changes bytes [1, 2, 3, 6, 2, 4, 5, 7, 3, 9, 7, 4, 9, 10]
+PASS restore Q. Worst absolute errors {'x': 1.1920928955078125e-07, 'n0': 2.567058272617828e-07, 'q': 3.1227128738375853e-07, 'k': 3.109655328792371e-07, 'v': 3.39602643784076e-07, 'score': 1.0600172419827913e-06, 'att': 1.4577859802633597e-07, 'mix': 5.208180420268604e-07, 'u': 9.326883327887003e-07, 'n1': 4.27474869058031e-07, 'ff': 8.764173631270467e-07, 'z': 1.1066158851491537e-06, 'n2': 8.982572244908837e-07, 'logit': 4.076474196645918e-06, 'autoregressive logits': 4.584594142986731e-06} values 24864
+PASS feedback intervention. Forcing initial 5 instead of 1 changed fourth prediction 5 to 6. Remaining 143 logits max absolute error 2.48742721087325e-06 [5, 2, 3, 6, 2, 4, 6, 7, 3, 8, 7, 4, 9, 10]
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+Read blend: "<project>/dist/BlenderComputer-Slice2.blend"
+
+Blender quit

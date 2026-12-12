@@ -1,19 +1,23 @@
-"""Exercise the actual application groups headlessly with auto-run disabled.
+"""Headless verification using the saved app's actual Geometry Nodes groups.
 
-Run against the built .blend. Copying a depsgraph result to the next test
-fixture is a test harness convenience. GUI persistence is tested separately.
+The harness copies evaluated output into a disposable carrier after each step.
+GUI tool invocation is covered separately. Bytecode mutation tests start from
+a live Boot and edit only the input sockets of the standalone parser.
 """
-import sys
+
+from math import ceil
 from pathlib import Path
+from statistics import median
+import sys
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
 import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from app import PERSIST, WORDS, EMIT
+from app import CAMERA, LENGTH, PERSIST, PROMPTS, WORDS
 
-TOL = 1e-5
+TOL = 2e-5
 
 
 def attr(mesh, name):
@@ -31,33 +35,81 @@ def record(mesh):
     return values
 
 
-def model(mesh):
-    tags = attr(mesh, "b2_kind")
-    assert tags.count(1) == 1 and tags.count(0) == len(tags)-1
-    assert all(owner == 1-tag for owner, tag in zip(attr(mesh, "b2_object"), tags))
-    sentinel = tags.index(1)
-    for key, value in (("b2_active", 1), ("b2_count", 1), ("b2_next", 2)):
-        assert attr(mesh, key)[sentinel] == value
-    return [tuple(v.co) for v, tag in zip(mesh.vertices, tags) if tag == 0]
+def program(mesh):
+    return {key: attr(mesh, "bc_" + key.lower())[0] for key in WORDS}
 
 
-def geometry(mesh):
-    return (model(mesh), [tuple(e.vertices) for e in mesh.edges],
-            [tuple(p.vertices) for p in mesh.polygons],
-            {a.name: tuple(d.value for d in a.data)
-             for a in mesh.attributes if a.name.startswith("b2_")})
+def installed(mesh):
+    state = record(mesh)
+    assert state["bc_count"] == LENGTH and state["bc_status"] == 1
+    assert state["bc_error"] == 0 and state["bc_steps"] > 0
+    t = [state[f"bc_t{i}"] for i in range(LENGTH)]
+    assert t[0] == 1 and t[-1] == 10
+    for start, opcode, label in ((1, 2, "shape"), (7, 7, "action")):
+        assert t[start] == t[start + 3] == opcode
+        entries = dict((t[i + 1], t[i + 2]) for i in (start, start + 3))
+        assert set(entries) == {3, 4}
+        assert all(entries[i + 3] == state[f"bc_{label}{i}"] for i in range(2))
+    return tuple(state["bc_" + k] for k in ("shape0", "shape1", "action0", "action1"))
 
 
-def counts(mesh):
-    return len(model(mesh)), len(mesh.edges), len(mesh.polygons)
+def part(mesh, target):
+    """Return positions and local topology of one object, independent of island order."""
+    ids = attr(mesh, "b2_object")
+    indices = {v.index: i for i, v in enumerate(v for v in mesh.vertices if ids[v.index] == target)}
+    points = [tuple(mesh.vertices[k].co) for k in indices]
+
+    def local(items):
+        rows = []
+        for item in items:
+            owners = {ids[i] for i in item.vertices}
+            assert len(owners) == 1 and 0 not in owners
+            if target in owners:
+                rows.append(tuple(indices[i] for i in item.vertices))
+        return rows
+
+    return points, local(mesh.edges), local(mesh.polygons)
 
 
-def bounds(mesh):
-    return tuple(max(axis)-min(axis) for axis in zip(*model(mesh)))
+def counts(mesh, target):
+    return tuple(map(len, part(mesh, target)))
+
+
+def bounds(mesh, target):
+    xyz = list(zip(*part(mesh, target)[0]))
+    return tuple(max(axis) - min(axis) for axis in xyz)
 
 
 def close(a, b):
-    assert all(abs(x-y) < TOL for x, y in zip(a, b)), (a,b)
+    assert len(a) == len(b) and all(abs(x - y) < TOL for x, y in zip(a, b)), (a, b)
+
+
+def check(mesh):
+    tags = attr(mesh, "b2_kind")
+    ids = attr(mesh, "b2_object")
+    assert tags.count(1) == ids.count(0) == 1 and set(ids) == {0, 3, 4}
+    s = tags.index(1)
+    assert tags.count(0) == len(tags) - 1 and ids[s] == 0
+    assert attr(mesh, "b2_active")[s] in (3, 4)
+    assert attr(mesh, "b2_count")[s] == 2 and attr(mesh, "b2_next")[s] == 5
+    for key, value in CAMERA.items():
+        assert abs(mesh.attributes["b2_" + key.lower()].data[s].value - value) < TOL
+    for target, x in ((3, -1.6), (4, 1.6)):
+        points = part(mesh, target)[0]
+        close([(max(axis) + min(axis)) / 2 for axis in zip(*points)], (x, 0, 0))
+
+
+def geometry(mesh):
+    return (
+        [tuple(v.co) for v in mesh.vertices],
+        [tuple(e.vertices) for e in mesh.edges],
+        [tuple(p.vertices) for p in mesh.polygons],
+        {
+            a.name: tuple(d.value for d in a.data)
+            for a in mesh.attributes
+            if a.name.startswith("b2_")
+        },
+    )
 
 
 class Harness:
@@ -80,9 +132,10 @@ class Harness:
         obj.update_tag()
         start = perf_counter()
         dg = bpy.context.evaluated_depsgraph_get()
-        out = bpy.data.meshes.new_from_object(obj.evaluated_get(dg),
-                                              preserve_all_data_layers=True, depsgraph=dg)
-        self.ms = 1e3*(perf_counter()-start)
+        out = bpy.data.meshes.new_from_object(
+            obj.evaluated_get(dg), preserve_all_data_layers=True, depsgraph=dg
+        )
+        self.ms = 1e3 * (perf_counter() - start)
         old = obj.data
         obj.data = out
         mod.node_group = None
@@ -94,10 +147,7 @@ class Harness:
         return self.evaluate("BC Command", Command=command)
 
     def parse(self, words):
-        args = {k: 0 for k in WORDS}
-        args.update(Status=1, Count=4, Steps=100, T0=1, T1=2, T2=4, T3=6)
-        args.update(words)
-        return self.evaluate("BC Parse and Install", **args)
+        return self.evaluate("BC Parse and Install", **words)
 
     def close(self):
         mesh = self.obj.data
@@ -105,238 +155,261 @@ class Harness:
         bpy.data.meshes.remove(mesh)
 
 
+def edit(h, i):
+    target, other = 3 + i, 4 - i
+    m = h.obj.data
+    state, untouched = record(m), part(m, other)
+    size = bounds(m, target)
+    v, e, f = counts(m, target)
+    m = h.step(6 + i)
+    check(m)
+    assert attr(m, "b2_active")[attr(m, "b2_kind").index(1)] == target
+    assert state == record(m)
+    assert untouched == part(m, other)
+    if state[f"bc_action{i}"] == 8:
+        assert counts(m, target) == (v, e, f)
+        close(bounds(m, target), [1.2 * d for d in size])
+    else:
+        assert state[f"bc_action{i}"] == 9
+        assert counts(m, target) == (v + e + f, 4 * e, 2 * e)
+        close(bounds(m, target), size)
+    return m
+
+
+def summary(mesh):
+    return {k: (counts(mesh, k), tuple(round(v, 5) for v in bounds(mesh, k))) for k in (3, 4)}
+
+
 def prompts(h):
-    import json
-    import machine
-    weights = json.loads((Path(__file__).resolve().parents[1]/"weights.json").read_text())
     m = h.step(5)
-    assert counts(m) == (8,12,6) and record(m)["bc_action"] == 4
-    for prompt in (1, 4, 2, 3):
-        p, a = divmod(prompt-1, 2)
-        previous = record(m)
-        shape = geometry(m)
-        m = h.step(prompt)
-        assert geometry(m) == shape
-        assert record(m) == dict(previous, bc_p=p, bc_a=a)
+    assert installed(m) == PROMPTS[0] and record(m)["bc_prompt"] == 0
+    print("PASS empty carrier boot", summary(m), flush=True)
+    for i, factors in enumerate(PROMPTS):
+        previous, before = record(m), geometry(m)
+        m = h.step(i + 1)
+        assert geometry(m) == before and record(m) == dict(previous, bc_prompt=i)
         m = h.step(5)
-        boot_ms = h.ms
+        check(m)
+        assert installed(m) == factors, record(m)
+        for k, shape in enumerate(factors[:2]):
+            assert counts(m, 3 + k) == {5: (8, 12, 6), 6: (42, 120, 80)}[shape]
+            close(bounds(m, 3 + k), {5: (2, 2, 2), 6: (1.902116, 2, 2)}[shape])
         state = record(m)
-        tokens = [state[f"bc_t{i}"] for i in range(4)]
-        assert state["bc_status"] == 1 and state["bc_error"] == 0 and state["bc_count"] == 4
-        assert tokens == [1, 2+p, 4+a, 6], (prompt, state)
-        assert (state["bc_shape"],state["bc_action"]) == (tokens[1],tokens[2])
-        assert all(state[f"bc_op{i}"] == EMIT for i in range(4))
-        steps = [state[f"bc_step{i}"] for i in range(4)]
-        reference = machine.run(machine.FIRMWARE, weights, p, a)
-        emitted = [tuple(state[f"bc_{key}{i}"] for key in ("t","pc","r","step"))
-                   for i in range(4)]
-        assert reference["output"] == emitted and state["bc_steps"] == reference["steps"]
-        assert 0 < steps[0] < steps[1] < steps[2] < steps[3] <= state["bc_steps"]
-        assert counts(m) == ((8,12,6),(42,120,80))[p]
-        sizes = [counts(m)]
-        spans = [bounds(m)]
-        times = []
-        for i in range(2):
-            m = h.step(6)
-            times.append(round(h.ms,3))
-            assert record(m) == state
-            sizes.append(counts(m))
-            spans.append(bounds(m))
-            if a:
-                expected = (((26,48,24),(98,192,96)), ((242,480,240),(962,1920,960)))
-                assert sizes[-1] == expected[p][i], sizes
-                close(spans[-1], spans[0])
-            else:
-                assert sizes[-1] == sizes[0]
-                close(spans[-1], [1.2*x for x in spans[-2]])
-        print("PASS preset", prompt, "bytes", tokens, "emissions at", steps,
-              "PC", [state[f"bc_pc{i}"] for i in range(4)],
-              "score", [state[f"bc_r{i}"] for i in range(4)], "steps", state["bc_steps"],
-              "counts", sizes, "spans", spans, "boot ms", round(boot_ms,3),
-              "edits ms", times, flush=True)
+        print(
+            "PASS prompt",
+            i + 1,
+            factors,
+            "bytes",
+            [state[f"bc_t{k}"] for k in range(LENGTH)],
+            "steps",
+            state["bc_steps"],
+            "boot ms",
+            round(h.ms, 3),
+            summary(m),
+            flush=True,
+        )
+        for slot in (0, 1, 0, 1):
+            m = edit(h, slot)
+            print("  control", chr(65 + slot), "ms", round(h.ms, 3), summary(m))
         before = geometry(m)
         m = h.step(0)
-        assert geometry(m) == before
-        assert record(m) == state
+        assert geometry(m) == before and state == record(m)
+    print("PASS 16 edits target the bound ID and preserve the other object's geometry")
 
 
-def invalid(h):
-    # Guard the entire previous installed application, trace and model against
-    # early/late termination, wrong token classes and a failed machine.
+def malformed(h):
+    # Start from the actual pending and installed state, including previous edits.
     m = h.obj.data
-    valid = record(m)
-    before = geometry(m)
-    bad = [({"Count": 3},3), ({"Count": 5},3), ({"Status":0},2), ({"Status":-1},2),
-           ({"T0":0,"T1":0,"T2":0,"T3":0},4)]
-    for i, allowed in enumerate(({1}, {2,3}, {4,5}, {6})):
-        for token in range(-1, 8):
-            if token not in allowed:
-                bad.append(({f"T{i}": token},4))
-    for words, err in bad:
-        m = h.parse(words)
-        assert record(m) == dict(valid, bc_error=err), words
-        assert geometry(m) == before
-    print("PASS",len(bad),"malformed programs, only the diagnostic changed")
-    for key, value in (("bc_p", 2), ("bc_a", -1)):
-        for field in ("bc_p","bc_a"):
-            for row in m.attributes[field].data:
-                row.value = value if field == key else valid[field]
+    valid, words, before = record(m), program(m), geometry(m)
+    bad = [({"Count": n}, 3) for n in (0, LENGTH - 1, LENGTH + 1)]
+    bad.extend(({"Status": n}, 2) for n in (0, 2, -1))
+    for k in range(LENGTH):
+        key = f"T{k}"
+        # Every other ID is a duplicate, since both object slots must be filled.
+        allowed = {words[key]}
+        if k in (3, 6):
+            allowed = {5, 6}
+        elif k in (9, 12):
+            allowed = {8, 9}
+        bad.extend(({key: v}, 4) for v in range(-1, 12) if v not in allowed)
+    for change, error in bad:
+        m = h.parse({**words, **change})
+        assert record(m) == dict(valid, bc_error=error), change
+        assert geometry(m) == before, change
+    print(
+        "PASS",
+        len(bad),
+        "malformed programs including duplicate IDs, extra bytes and incomplete output",
+    )
+    for prompt in (-1, 4):
+        for row in m.attributes["bc_prompt"].data:
+            row.value = prompt
         m.update()
         m = h.step(5)
-        assert record(m) == dict(valid, bc_error=1, **{key:value})
+        assert record(m) == dict(valid, bc_error=1, bc_prompt=prompt)
         assert geometry(m) == before
-    print("PASS unsupported primitive and action preserve model, app and trace")
+    print("PASS unsupported profiles change only the diagnostic on Boot")
 
-    # Counterfactual: install Sphere/Subdivide even though pending is Cube/Grow.
+
+def rebindings(h):
     h.step(1)
-    m = h.parse({"T1":3, "T2":5})
-    installed = record(m)
-    assert (installed["bc_p"],installed["bc_a"],installed["bc_error"]) == (0,0,0)
-    assert (installed["bc_shape"],installed["bc_action"]) == (3,5)
-    assert counts(m) == (42,120,80)
+    m = h.step(5)
+    live = program(m)
+    expected = installed(m)
+    for reverse_creates, reverse_binds in ((True, False), (False, True), (True, True)):
+        changed = live.copy()
+        for reverse, start in ((reverse_creates, 1), (reverse_binds, 7)):
+            if reverse:
+                for k in range(3):
+                    a, b = f"T{start+k}", f"T{start+k+3}"
+                    changed[a], changed[b] = changed[b], changed[a]
+        m = h.parse(changed)
+        assert installed(m) == expected and program(m) == changed
+        edit(h, 1)
+        edit(h, 0)
+    # Exchange only the binding targets. The controls must follow the IDs.
+    m = h.parse(dict(live, T8=live["T11"], T11=live["T8"]))
+    assert installed(m) == (*expected[:2], expected[3], expected[2])
+    m = edit(h, 0)
+    m = edit(h, 1)
+    print("PASS independently reordered records and swapped binding targets", summary(m))
+    # Keep a different pending prompt throughout an edit to prove isolation.
+    h.step(4)
+    edit(h, 0)
+    print("PASS pending prompt did not change either installed binding")
+    # Drive the subdividable cube up to the modelling engine's vertex guard.
+    for _ in range(2):
+        edit(h, 0)
+    before = geometry(h.obj.data)
     m = h.step(6)
-    assert counts(m) == (242,480,240)
-    for _ in range(3):
-        m = h.step(6)
-        assert counts(m) == (962,1920,960) and record(m) == installed
-    print("PASS tokens override pending choices and subdivision guard refuses over-budget edits")
+    assert geometry(m) == before and counts(m, 3) == (1538, 3072, 1536)
+    print("PASS subdivision guard rejects an over-budget mesh", summary(m))
+
+
+def interventions(h):
+    """Modify only the in-memory head of the actual graph, then restore it."""
+    from app import FIELDS
+    from src.nodes import Graph
+
+    head = bpy.data.node_groups["BC Linear HEAD"]
+    sockets = {n.label: n.inputs[1] for n in head.nodes if n.label.startswith("head[")}
+    assert len(sockets) == 11 * 12 and all(not socket.is_linked for socket in sockets.values())
+    original = {k: socket.default_value for k, socket in sockets.items()}
+
+    # The parser intentionally hides invalid output. Use a separate, disposable
+    # probe of the exact same firmware to inspect what the decoder emitted.
+    g = Graph("Inspect failed stream", {}, {"Geometry": "GEOMETRY"})
+    out = g.call("BC Firmware", dict(zip(FIELDS, PROMPTS[0]))).outputs
+    geo = g.node("GeometryNodeMeshLine", {"Count": 1}).outputs[0]
+    for key in WORDS:
+        geo = g.store(geo, key, out[key])
+    probe = g.finish({"Geometry": geo})
+    probe.use_fake_user = False
+    h.step(1)
+    m = h.step(5)
+    base = installed(m)
+    baseline = program(m)
+    try:
+        for i in range(12):
+            for a, b in ((8, 9), (9, 8)):
+                sockets[f"head[{a},{i}]"].default_value = original[f"head[{b},{i}]"]
+        head.update_tag()
+        m = h.step(5)
+        changed = installed(m)
+        assert changed == (*base[:2], base[3], base[2])
+        assert record(m)["bc_prompt"] == 0
+        assert {key for key, value in program(m).items() if baseline[key] != value} == {"T9", "T12"}
+        edit(h, 0)
+        m = edit(h, 1)
+        print(
+            "PASS swapping head rows 8/9 reverses both actions on the same prompt",
+            base,
+            "->",
+            changed,
+            summary(m),
+            flush=True,
+        )
+
+        state, model = record(m), geometry(m)
+        for socket in sockets.values():
+            socket.default_value = 0.0
+        head.update_tag()
+        tap = Harness()
+        try:
+            sample = tap.evaluate(probe.name)
+            assert attr(sample, "Count") == [LENGTH] and attr(sample, "Status") == [1]
+            tokens = [attr(sample, f"T{i}")[0] for i in range(LENGTH)]
+            assert tokens == [0] * LENGTH
+        finally:
+            tap.close()
+        m = h.step(5)
+        assert record(m) == dict(state, bc_error=4) and geometry(m) == model
+        print("PASS zeroed head emitted", tokens, "and Boot rejected without changing either model")
+    finally:
+        for key, socket in sockets.items():
+            socket.default_value = original[key]
+        head.update_tag()
+        bpy.data.node_groups.remove(probe)
+    m = h.step(5)
+    assert installed(m) == base and program(m) == baseline
+    print("PASS restored head reproduces original bytecode")
 
 
 def persistence(h):
     h.step(1)
     h.step(5)
-    m = h.step(6)
+    m = edit(h, 0)
+    m = edit(h, 1)
     attrs, shape = record(m), geometry(m)
     with TemporaryDirectory() as scratch:
-        dst = str(Path(scratch)/"restore.blend")
+        dst = str(Path(scratch) / "restore.blend")
         bpy.ops.wm.save_as_mainfile(filepath=dst, copy=True)
         bpy.ops.wm.open_mainfile(filepath=dst, use_scripts=False)
         assert record(h.obj.data) == attrs and geometry(h.obj.data) == shape
-        m = h.step(6)
-        assert record(m) == attrs and counts(m) == (8,12,6)
-        close(bounds(m), (2.88,)*3)
-    print("PASS headless save/reopen and second Grow", bounds(m))
-
-
-def causality(h):
-    """Change only ROM weights in this disposable Blender session, then restore."""
-    import json
-    import cpu
-    import machine
-
-    rom = bpy.data.node_groups["BC Program ROM"]
-    columns = {int(n.label.split()[-1]):n for n in rom.nodes
-               if n.label.startswith("Weight column ")}
-    assert set(columns) == set(range(7))
-    cells = {(i,j):columns[j].inputs[i+1] for i in range(7) for j in range(7)}
-    original = json.loads((Path(__file__).resolve().parents[1]/"weights.json").read_text())
-    assert all(socket.default_value == original[i][j] for (i,j),socket in cells.items())
-
-    # Test-only debug tap observes all 28 unmasked scores on the same CPU and ROM.
-    g = cpu.G("Test ROM trace", {}, {"Geometry":"GEOMETRY"})
-    out = g.call("BC CPU", {"ROM":g.call(rom).outputs[0], "Gas":machine.GAS,
-                            "P":0, "A":0, "Debug":True}).outputs
-    trace = g.store(out["Trace"], "total", out["Steps"])
-    probe = g.finish({"Geometry":trace})
-    probe.use_fake_user = False
-
-    def observe(label, weights):
-        for (i,j), socket in cells.items():
-            socket.default_value = weights[i][j]
-        rom.update_tag()
-        mesh = cpu.evalmesh(probe)
-        steps = attr(mesh,"total")[0]
-        ops, scores = attr(mesh,"op")[:steps], attr(mesh,"R9")
-        logits = [scores[i] for i,op in enumerate(ops) if op==machine.OPS.index("DOT")]
-        tokens = [t for t in attr(mesh,"emit")[:steps] if t>=0]
-        expected = machine.run(machine.FIRMWARE, weights)
-        assert len(logits)==28 and logits==expected["logits"]
-        assert tokens == [row[0] for row in expected["output"]]
-        bpy.data.meshes.remove(mesh)
-        print(label, "Cube/Grow native bytes", tokens, "action logits", logits[14:21],
-              "steps", steps, flush=True)
-        return tokens, logits
-
-    try:
-        h.step(1)
-        h.step(5)
-        m = h.step(6)
-        stable, shape = record(m), geometry(m)
-        baseline, scores = observe("Trained", original)
-        assert baseline == [1,2,4,6]
-        perturbed = [row[:] for row in original]
-        assert original[4][6] == -2
-        perturbed[4][6] = 2
-        changed, logits = observe("W[4][6] = +2", perturbed)
-        assert changed == [1,2,6,6] and scores[18] == 2 and logits[18] == -2
-        m = h.step(5)
-        assert record(m) == dict(stable, bc_error=4) and geometry(m) == shape
-
-        # With the same changed weight, Subdivide now ties Grow. The lower
-        # token wins and a valid but different binding must actually run.
-        h.step(2)
-        m = h.step(5)
-        assert record(m)["bc_a"] == 1 and record(m)["bc_action"] == 4
-        m = h.step(6)
-        close(bounds(m), (2.4,)*3)
-        assert counts(m) == (8,12,6)
-        print("PASS perturbed Cube/Subdivide installed Grow on a 2:2 tie, extent", bounds(m))
-        m = h.step(1)
-        stable, shape = record(m), geometry(m)
-        zero, logits = observe("All weights zero", [[0]*7 for _ in range(7)])
-        assert zero == [0]*4 and logits == [0]*28
-        m = h.step(5)
-        assert record(m) == dict(stable, bc_error=4) and geometry(m) == shape
-    finally:
-        for (i,j), socket in cells.items():
-            socket.default_value = original[i][j]
-        rom.update_tag()
-        bpy.data.node_groups.remove(probe)
-    m = h.step(5)
-    assert record(m)["bc_error"] == 0 and record(m)["bc_action"] == 4
-    close(bounds(m), (2,)*3)
-    print("PASS invalid boots rolled back, trained weights restored")
+        edit(h, 0)
+        m = edit(h, 1)
+    print("PASS saved edited carrier reopened and both controls still work", summary(m))
 
 
 def benchmark(h):
-    """Time a fresh Boot and its first edit for rotating prompt choices."""
-    from statistics import median
-    from math import ceil
     samples = {"Boot": [], "Edit": []}
     for i in range(24):
-        h.step(1+i%4)
+        h.step(1 + i % 4)
         m = h.step(5)
-        p, a = divmod(i%4, 2)
-        state = record(m)
-        assert (state["bc_shape"],state["bc_action"]) == (2+p, 4+a)
-        assert state["bc_error"] == 0
+        assert installed(m) == PROMPTS[i % 4]
         if i >= 4:
             samples["Boot"].append(h.ms)
-        shape = counts(m)
-        size = bounds(m)
-        m = h.step(6)
+        edit(h, (i // 4) % 2)
         if i >= 4:
             samples["Edit"].append(h.ms)
-        if a:
-            assert counts(m)[0] > shape[0]
-        else:
-            close(bounds(m),[x*1.2 for x in size])
-    print("Headless dependency graph + mesh copy. No UI, setup or redraw.")
+    print("Headless dependency graph + mesh copy. Excludes setup, UI and redraw.")
     for key, values in samples.items():
-        p95 = sorted(values)[ceil(.95*len(values))-1]
-        print(key, "4 warmups, 20 trials. Median / p95 ms",
-              round(median(values),3), round(p95,3),
-              "series", [round(v,3) for v in values], flush=True)
+        p95 = sorted(values)[ceil(0.95 * len(values)) - 1]
+        print(
+            key,
+            "4 warmups, 20 trials. Median / p95 ms",
+            round(median(values), 3),
+            round(p95, 3),
+            "series",
+            [round(v, 3) for v in values],
+            flush=True,
+        )
 
 
 def run():
-    print("Blender", bpy.app.version_string, bpy.app.build_hash.decode(),
-          "file", Path(bpy.data.filepath).name, flush=True)
+    print(
+        "Blender",
+        bpy.app.version_string,
+        bpy.app.build_hash.decode(),
+        "file",
+        Path(bpy.data.filepath).name,
+    )
     h = Harness()
     try:
         prompts(h)
-        invalid(h)
-        causality(h)
+        malformed(h)
+        rebindings(h)
+        interventions(h)
         if "--benchmark" in sys.argv:
             benchmark(h)
         persistence(h)

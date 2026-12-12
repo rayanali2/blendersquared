@@ -10,7 +10,7 @@ for log in reports.glob("*.log"):
     s = log.read_text()
     s = s.replace(str(root), "<project>")
     s = re.sub(
-        r'/Users/[^"\n\']*?/(?:isolated|restore|edited|BlenderComputer-Slice1)\.blend',
+        r'/Users/[^"\n\']*?/(?:isolated|restore|edited|BlenderComputer-Slice2)\.blend',
         lambda m: "<isolated>/" + m.group().split("/")[-1],
         s,
     )
@@ -27,6 +27,7 @@ with (reports / "SHA256SUMS").open("w") as out:
             *(root / "dist").glob("*"),
             *reports.glob("*.log"),
             *reports.glob("*.json"),
+            *(reports / "gui").glob("*.png"),
             *(root / "media").glob("*"),
         ]
     ):

@@ -1,67 +1,48 @@
-# Inside the computer
+# Following the program
 
-![Live inspection of the held-out Sphere / Grow result](../dist/inspection.png)
+![The second preset halfway through generation](../reports/gui/cpu-112.png)
 
-## Trace one decision
+## From prompt to token
 
-Use the scene selector and choose **02 CPU inspection**. Select **Step CPU**. Set Program to 0, enable Sphere and leave Subdivide off. Change Gas in the modifier. The debug graph rebuilds a prefix from reset. It runs independently of the Modeler scene so the last committed edit stays intact.
+The first preset encodes cube, sphere, grow and subdivide. Its four role-specific input IDs are 11, 14, 15 and 18. A start token of 0 follows. The other possible IDs for those fields are 12, 13, 16 and 17 respectively. The preset table in [app.py](../app.py) supplies only the four factors. The CPU translates them into the input vocabulary.
 
-| Gas | Inspect | Output so far |
-| ---: | --- | --- |
-| 24 | First DOT reads a learned row | empty |
-| 84 | PC 34 executes EMIT with R11 equal to 1 | 1 |
-| 168 | The primitive factor selects the sphere | 1 3 |
-| 252 | The action factor selects Grow | 1 3 4 |
-| 336 | End token arrives | 1 3 4 6 |
-| 341 | HALT releases the parsed preview | 1 3 4 6 |
+[learn.py](../learn.py) trains a single causal block with 1,536 FP32 parameters. Token and position tables contribute 19×12 and 18×12 weights. Four attention matrices contribute 4×12×12, the feedforward pair contributes 2×12×16 and the head contributes 11×12. There are no biases or learned normalization gains. [tensor.py](../tensor.py) compiles the exported values into index switches and labelled multiply sockets. The .blend is self-contained. Rebuilding from a changed export changes the graph.
 
-The PC is the address fetched for the displayed instruction. Registers are the post-instruction values. A short budget yields status 8, shown as Paused on the bench. Changing Gas recomputes that many steps. No history cache is required. Set Gas to 400 and switch Program to 1 for the RAM loop or 2 for squares.
+The activation tape has 19 points for five inputs and fourteen outputs. The longest evaluated prefix is 18. For each byte the graph recomputes the prefix embeddings and divides each vector by the square root of its mean square plus 0.00001. It computes Q, K and V. Only the newest query needs attention because the model has one layer and only the next token is requested. Earlier keys and values still contribute.
 
-## Find the logic in Blender
+**BC Attention** scores that query against the keys, scales by 1/√12, subtracts the selected maximum, exponentiates and divides by the selected sum. Point-domain Attribute Statistic nodes reduce over indices up to the current position. Later weights are zero. The weighted V sum feeds the output projection and residual. The remaining path is RMS, a width-16 ReLU layer, down projection with residual, final RMS and eleven logits. Only the current position's final activations are meaningful. Greedy selection uses the lowest index on ties and no grammar mask. EMIT appends the chosen byte to both the tape and the output buffer.
 
-Open a Geometry Nodes editor, choose a group in its data-block selector, press Home to frame the graph and Tab to enter a group. The text editor contains **Firmware.asm** and **START HERE.txt**. Node tool assets such as **BC Click** appear in Tool mode. In the Outliner the monitor, static labels, editable carrier and inspector live in separate collections.
+![The saved attention graph in Blender](../reports/gui/BC-Attention.png)
 
-| Graph | Inspect |
-| --- | --- |
-| BC Program ROM | Instruction columns and seven learned weight columns on indexed geometry |
-| BC CPU | A bounded Repeat Zone carrying registers, PC, status, output, trace and RAM |
-| BC Cycle | Fetch, decode, validation, branch, ALU and atomic writeback |
-| BC Dot 7 | Signed multiply and sum over one ROM row and R0 through R6 |
-| BC Ripple 8 → BC Full Adder | Eight carry-linked Boolean stages using XOR, AND and OR |
-| BC Firmware | Run the same CPU and sample its actual emission buffer |
-| BC Parse and Install | Validate all four bytes and construct the primitive, binding and trace |
-| BC Hit Test → BC Command | Dispatch a viewport click to a prompt, Boot or the one installed control |
-| BC Run Button | Decode the stored binding, apply a guarded mesh edit and restore metadata |
-| BC_Screen | Draw the live model, readouts, trace and generated control |
-| BC Step Inspector | Run interchangeable ROMs and preview the parsed result at HALT |
+## Processor
 
-## Instruction encoding
+[Assembler and firmware](../machine.py) · [Scalar execution unit](../cpu.py) · [Tensor instructions](../tensor.py)
 
-Each ROM point carries four integer attributes, `op d x y`. Addresses are zero-based. The assembler and independent stepper are in [machine.py](../machine.py). A register is a signed integer in the range −32767 through 32767. Intermediate arithmetic uses Blender integer nodes. DOT accepts weights from −127 through 127, so its worst-case magnitude is 29,129,863. A word result outside range traps. Debug execution routes the sequential low-byte PC increment through the gate adder, including carry. Normal Boot uses native integer addition. The arithmetic model runs above the Boolean gate level.
+**BC Tensor CPU** takes a point-indexed ROM of four-integer rows (opcode, d, x, y). A Repeat Zone carries a PC, 16 signed registers, 16 RAM words, a tape, 14 output rows, counters and optional trace. Gas is clamped to 1–400. The compiler specializes the matrix banks and tape width. The ROM chooses the instruction schedule. Program 1 uses the same CPU to sum 0 through 5 with RAM writes. Program 2 prints 9, 4, 1.
 
-| Code | Assembly | Operation |
-| ---: | --- | --- |
-| 0 | HALT | Stop successfully |
-| 1 | LI d x | R[d] gets immediate x |
-| 2 | READ d x | R[d] gets RAM[R[x]] |
-| 3 | WRITE d x | RAM[R[x]] gets R[d] |
-| 4–8 | ADD, SUB, MUL, AND, OR d x y | Combine R[x] and R[y] into R[d] |
-| 9, 13 | GT, EQ d x y | Compare R[x] with R[y], write 0 or 1 to R[d] |
-| 10 | JMP d | Jump to address d |
-| 11 | EMIT d | Append R[d] as an unsigned byte with PC, R10 and step |
-| 12 | JNZ d x | Jump to x when R[d] is nonzero |
-| 14 | DOT d x | R[d] gets the dot product of R0…R6 and weight row R[x] |
+| Opcode | Operation | Effect |
+|---|---|---|
+| 0–14 | HALT LI READ WRITE ADD SUB MUL AND OR GT JMP EMIT JNZ EQ DOT | Scalar control, memory, output and legacy dot product |
+| 15 | EMBED | Token plus position into x |
+| 16 | RMS d | Normalize x, first residual or second residual for banks 0–2 |
+| 17 | PROJECT d | Q, K, V, O, up, down or head for banks 0–6 |
+| 18 | ATTEND | Causal softmax and weighted reduction |
+| 19 | ARGMAX | Write the highest scoring index to R0 |
 
-There are 16 registers, 16 writable words and four separate output slots. Validated indices protect memory operations. The 400-step budget leaves 59 steps beyond the measured 341. State is frozen after a stop. Status 0 runs, 1 halts, 2 rejects a PC, 3 rejects an opcode, 4 rejects a register, 5 rejects an address, 6 rejects a byte or a full buffer, 7 reports arithmetic overflow, 8 exhausts gas and 9 rejects a missing or invalid weight row.
+The nineteen ROM rows comprise two loads, a sixteen-instruction loop and HALT. R12 holds one, R13 counts down from fourteen. EMIT is at PC 15 and executes on steps 16, 32, …, 224. Step 227 halts. An inspection prefix ends with status 8 when the budget runs out. Archival text Firmware.asm shows the source. The live ROM is the BC Program ROM graph. Changing the text alone does not recompile it.
 
-## What was learned
+The host interpreter models the scalar ISA and the production tensor schedule. It calls [the independent scalar decoder](../reference.py) at ARGMAX. Native intermediate layers are checked separately by reading tape attributes in [verify.py](../verify.py). Arbitrary new tensor schedules require their own host reference.
 
-[learn.py](../learn.py) deterministically trains an integer multiclass perceptron using seed 23711. Three four-transition sequences supply the entire corpus. Training stops after a mistake-free epoch. Weights start at zero and use integer updates, so packing requires no rounding. The exact rows and checksum are in [the model manifest](../reports/model.json). No external data or checkpoint is involved.
+## Application bytecode, BC2 version 2
 
-For each next-token prediction the firmware builds seven inputs. They are a bias, indicators for BOS, APP_BEGIN, either primitive and either action, the signed primitive bit gated by APP_BEGIN, and the signed action bit gated by either primitive. These categories deliberately share the action decision across shapes. R14 and R15 hold signed prompt values after setup. R7 holds the context, R8 indexes the candidate, R9 stores the current score, R10 and R11 retain the highest score and its ID, R12 is scratch and R13 counts remaining positions.
+Version 2 selects the fixed 14-byte format externally through this decoder. Byte 1 is BEGIN. There is no separate version field or automatic migration from Slice 1.
 
-All seven rows compete at every step. A strict greater-than update in ascending ID order resolves ties toward the lower ID. Firmware writes each chosen ID and feeds it into the next iteration. The parser runs only after execution. It accepts exactly APP_BEGIN (1), Cube or Sphere (2 or 3), Grow or Subdivide (4 or 5), APP_END (6). BOS (0) starts inference. Any invalid stream retains the old mesh and program. The diagnostic in bc_error means unsupported prompt (1), VM failure (2), wrong count (3) or invalid grammar (4).
+```text
+BEGIN  CREATE A CUBE    CREATE B SPHERE  BIND A GROW       BIND B SUBDIVIDE  END
+  1      2    3  5        2    4   6      7   3  8           7   4    9       10
+  1      2    3  6        2    4   5      7   3  9           7   4    8       10
+```
 
-## Committed state
+The second row of numbers is the second held-out prompt. **BC Decode** requires a clean halt, exact length, sentinels, two creation records and two binding records. Either pair can be reordered. Each must address IDs 3 and 4 exactly once. Only shapes 5/6 and operations 8/9 are valid. Invalid Boot changes the error flag and keeps the committed app. Codes 1–4 mean invalid preset, CPU status, length and syntax respectively.
 
-The carrier has one metadata point tagged b2_kind = 1. Geometry statistics exclude it. Application and trace attributes are constant across the carrier and restored after every modeling operation. The prompt and installed app are separate records. Only Boot calls firmware. Each generated button shares its slot rectangle with the native hit test and gets its label and action from bc_action. The display modifier draws a projection, while the native tool commits source geometry. To inspect the source directly, disable the screen modifier in a copy.
+**BC Parse and Install** creates two disconnected, ID-tagged meshes on the same B2_State carrier and stores program attributes on the geometry. **BC Run Button** selects by owner ID, then uses the installed binding. Grow scales around the object's center by 1.2. Subdivide splits faces. [BC Click](../click.py) is a native one-shot node tool. Rendering, click regions, layout and operation implementations are authored. The generated program determines shape and control assignment in those slots. The inspector is a separate execution and its preview is read-only. Use the modeler to persist edits.

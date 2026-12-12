@@ -1,20 +1,23 @@
-modifier {'Geometry': 'Socket_0', 'Gas': 'Socket_1', 'Program': 'Socket_2', 'Sphere': 'Socket_3', 'Subdivide': 'Socket_4'} {'Socket_1': 341, 'Socket_1_use_attribute': 0, 'Socket_1_attribute_name': '', 'Socket_2': 0, 'Socket_2_use_attribute': 0, 'Socket_2_attribute_name': '', 'Socket_3': False, 'Socket_3_use_attribute': 0, 'Socket_3_attribute_name': '', 'Socket_4': False, 'Socket_4_use_attribute': 0, 'Socket_4_attribute_name': ''}
-0 1 0 1 6244 {'pc': 0, 'op': 1, 'score': 0, 'count': 0, 'steps': 1, 'status': 8, 'shape': 0, 'action': 0, 't0': 0, 't1': 0, 't2': 0, 't3': 0}
-0 1 0 24 6852 {'pc': 23, 'op': 14, 'score': -2, 'count': 0, 'steps': 24, 'status': 8, 'shape': 0, 'action': 0, 't0': 0, 't1': 0, 't2': 0, 't3': 0}
-0 1 0 84 5919 {'pc': 34, 'op': 11, 'score': 1, 'count': 1, 'steps': 84, 'status': 8, 'shape': 0, 'action': 0, 't0': 1, 't1': 0, 't2': 0, 't3': 0}
-0 1 0 168 6352 {'pc': 34, 'op': 11, 'score': -1, 'count': 2, 'steps': 168, 'status': 8, 'shape': 0, 'action': 0, 't0': 1, 't1': 3, 't2': 0, 't3': 0}
-0 1 0 252 6255 {'pc': 34, 'op': 11, 'score': 1, 'count': 3, 'steps': 252, 'status': 8, 'shape': 0, 'action': 0, 't0': 1, 't1': 3, 't2': 4, 't3': 0}
-0 1 0 336 6709 {'pc': 34, 'op': 11, 'score': 3, 'count': 4, 'steps': 336, 'status': 8, 'shape': 0, 'action': 0, 't0': 1, 't1': 3, 't2': 4, 't3': 6}
-0 1 0 341 5716 {'pc': 39, 'op': 0, 'score': 3, 'count': 4, 'steps': 341, 'status': 1, 'shape': 3, 'action': 4, 't0': 1, 't1': 3, 't2': 4, 't3': 6}
+PASS 0 1 1 {'pc': 0, 'op': 1, 'count': 0, 'steps': 1, 'status': 8, 'winner': 0, 'remaining': 0, 't0': 0, 't1': 0, 't2': 0, 't3': 0, 't4': 0, 't5': 0, 't6': 0, 't7': 0, 't8': 0, 't9': 0, 't10': 0, 't11': 0, 't12': 0, 't13': 0, 'shape0': 0, 'shape1': 0, 'action0': 0, 'action1': 0}
+PASS 0 1 8 {'pc': 7, 'op': 18, 'count': 0, 'steps': 8, 'status': 8, 'winner': 0, 'remaining': 14, 't0': 0, 't1': 0, 't2': 0, 't3': 0, 't4': 0, 't5': 0, 't6': 0, 't7': 0, 't8': 0, 't9': 0, 't10': 0, 't11': 0, 't12': 0, 't13': 0, 'shape0': 0, 'shape1': 0, 'action0': 0, 'action1': 0}
+PASS 0 1 16 {'pc': 15, 'op': 11, 'count': 1, 'steps': 16, 'status': 8, 'winner': 1, 'remaining': 14, 't0': 1, 't1': 0, 't2': 0, 't3': 0, 't4': 0, 't5': 0, 't6': 0, 't7': 0, 't8': 0, 't9': 0, 't10': 0, 't11': 0, 't12': 0, 't13': 0, 'shape0': 0, 'shape1': 0, 'action0': 0, 'action1': 0}
+PASS 0 1 64 {'pc': 15, 'op': 11, 'count': 4, 'steps': 64, 'status': 8, 'winner': 6, 'remaining': 11, 't0': 1, 't1': 2, 't2': 3, 't3': 6, 't4': 0, 't5': 0, 't6': 0, 't7': 0, 't8': 0, 't9': 0, 't10': 0, 't11': 0, 't12': 0, 't13': 0, 'shape0': 0, 'shape1': 0, 'action0': 0, 'action1': 0}
+PASS 0 1 112 {'pc': 15, 'op': 11, 'count': 7, 'steps': 112, 'status': 8, 'winner': 5, 'remaining': 8, 't0': 1, 't1': 2, 't2': 3, 't3': 6, 't4': 2, 't5': 4, 't6': 5, 't7': 0, 't8': 0, 't9': 0, 't10': 0, 't11': 0, 't12': 0, 't13': 0, 'shape0': 0, 'shape1': 0, 'action0': 0, 'action1': 0}
+PASS 0 1 160 {'pc': 15, 'op': 11, 'count': 10, 'steps': 160, 'status': 8, 'winner': 9, 'remaining': 5, 't0': 1, 't1': 2, 't2': 3, 't3': 6, 't4': 2, 't5': 4, 't6': 5, 't7': 7, 't8': 3, 't9': 9, 't10': 0, 't11': 0, 't12': 0, 't13': 0, 'shape0': 0, 'shape1': 0, 'action0': 0, 'action1': 0}
+PASS 0 1 208 {'pc': 15, 'op': 11, 'count': 13, 'steps': 208, 'status': 8, 'winner': 8, 'remaining': 2, 't0': 1, 't1': 2, 't2': 3, 't3': 6, 't4': 2, 't5': 4, 't6': 5, 't7': 7, 't8': 3, 't9': 9, 't10': 7, 't11': 4, 't12': 8, 't13': 0, 'shape0': 0, 'shape1': 0, 'action0': 0, 'action1': 0}
+PASS 0 1 224 {'pc': 15, 'op': 11, 'count': 14, 'steps': 224, 'status': 8, 'winner': 10, 'remaining': 1, 't0': 1, 't1': 2, 't2': 3, 't3': 6, 't4': 2, 't5': 4, 't6': 5, 't7': 7, 't8': 3, 't9': 9, 't10': 7, 't11': 4, 't12': 8, 't13': 10, 'shape0': 0, 'shape1': 0, 'action0': 0, 'action1': 0}
+PASS 0 1 227 {'pc': 18, 'op': 0, 'count': 14, 'steps': 227, 'status': 1, 'winner': 10, 'remaining': 0, 't0': 1, 't1': 2, 't2': 3, 't3': 6, 't4': 2, 't5': 4, 't6': 5, 't7': 7, 't8': 3, 't9': 9, 't10': 7, 't11': 4, 't12': 8, 't13': 10, 'shape0': 6, 'shape1': 5, 'action0': 9, 'action1': 8}
 Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
-Read blend: "<project>/dist/BlenderComputer-Slice1.blend"
+Read blend: "<project>/dist/BlenderComputer-Slice2.blend"
 Saved: '<project>/dist/inspection.png'
-Time: 00:00.45 (Saving: 00:00.20)
+Time: 00:06.99 (Saving: 00:00.42)
 
-0 1 0 400 5716 {'pc': 39, 'op': 0, 'score': 3, 'count': 4, 'steps': 341, 'status': 1, 'shape': 3, 'action': 4, 't0': 1, 't1': 3, 't2': 4, 't3': 6}
-1 0 0 400 5070 {'pc': 11, 'op': 0, 'score': 0, 'count': 1, 'steps': 37, 'status': 1, 'shape': 0, 'action': 0, 't0': 15, 't1': 0, 't2': 0, 't3': 0}
-2 0 0 400 5390 {'pc': 8, 'op': 0, 'score': 0, 'count': 3, 'steps': 21, 'status': 1, 'shape': 0, 'action': 0, 't0': 9, 't1': 4, 't2': 1, 't3': 0}
-0 1 1 341 6153 {'pc': 39, 'op': 0, 'score': 3, 'count': 4, 'steps': 341, 'status': 1, 'shape': 3, 'action': 5, 't0': 1, 't1': 3, 't2': 5, 't3': 6}
-PASS distinct scene, program selection, in-flight trace, HALT, parsed preview
+PASS 0 1 400 {'pc': 18, 'op': 0, 'count': 14, 'steps': 227, 'status': 1, 'winner': 10, 'remaining': 0, 't0': 1, 't1': 2, 't2': 3, 't3': 6, 't4': 2, 't5': 4, 't6': 5, 't7': 7, 't8': 3, 't9': 9, 't10': 7, 't11': 4, 't12': 8, 't13': 10, 'shape0': 6, 'shape1': 5, 'action0': 9, 'action1': 8}
+PASS 0 0 227 {'pc': 18, 'op': 0, 'count': 14, 'steps': 227, 'status': 1, 'winner': 10, 'remaining': 0, 't0': 1, 't1': 2, 't2': 3, 't3': 5, 't4': 2, 't5': 4, 't6': 6, 't7': 7, 't8': 3, 't9': 8, 't10': 7, 't11': 4, 't12': 9, 't13': 10, 'shape0': 5, 'shape1': 6, 'action0': 8, 'action1': 9}
+PASS 0 2 227 {'pc': 18, 'op': 0, 'count': 14, 'steps': 227, 'status': 1, 'winner': 10, 'remaining': 0, 't0': 1, 't1': 2, 't2': 3, 't3': 5, 't4': 2, 't5': 4, 't6': 5, 't7': 7, 't8': 3, 't9': 9, 't10': 7, 't11': 4, 't12': 9, 't13': 10, 'shape0': 5, 'shape1': 5, 'action0': 9, 'action1': 9}
+PASS 0 3 227 {'pc': 18, 'op': 0, 'count': 14, 'steps': 227, 'status': 1, 'winner': 10, 'remaining': 0, 't0': 1, 't1': 2, 't2': 3, 't3': 6, 't4': 2, 't5': 4, 't6': 6, 't7': 7, 't8': 3, 't9': 8, 't10': 7, 't11': 4, 't12': 8, 't13': 10, 'shape0': 6, 'shape1': 6, 'action0': 8, 'action1': 8}
+PASS 1 0 400 {'pc': 11, 'op': 0, 'count': 1, 'steps': 37, 'status': 1, 'winner': 6, 'remaining': 0, 't0': 15, 't1': 0, 't2': 0, 't3': 0, 't4': 0, 't5': 0, 't6': 0, 't7': 0, 't8': 0, 't9': 0, 't10': 0, 't11': 0, 't12': 0, 't13': 0, 'shape0': 0, 'shape1': 0, 'action0': 0, 'action1': 0}
+PASS 2 0 400 {'pc': 8, 'op': 0, 'count': 3, 'steps': 21, 'status': 1, 'winner': 0, 'remaining': 0, 't0': 9, 't1': 4, 't2': 1, 't3': 0, 't4': 0, 't5': 0, 't6': 0, 't7': 0, 't8': 0, 't9': 0, 't10': 0, 't11': 0, 't12': 0, 't13': 0, 'shape0': 0, 'shape1': 0, 'action0': 0, 'action1': 0}
+PASS inspection ROMs, prefixes, decoded apps
 
 Blender quit

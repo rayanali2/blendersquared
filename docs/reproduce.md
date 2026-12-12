@@ -1,45 +1,57 @@
-# Reproduce the build
+# Reproduce Slice 2
 
-Use stock [Blender 4.5.17 LTS](https://download.blender.org/release/Blender4.5/) and keep the saved UI. The scene is standalone. To try it without any project files, copy only the .blend to another folder and use the [click guide](../guide.txt).
+Run from the repository root in a disposable copy. Verification writes reports and the inspector image. Rebuilding also replaces the scene and weights. Verify release hashes **before** running anything that writes output.
 
-Run these commands from the repository root. Set BLENDER to the executable on your machine. These examples use a macOS application bundle.
+## Use the release
 
 ```sh
+shasum -a 256 -c reports/SHA256SUMS
 export BLENDER="/Applications/Blender.app/Contents/MacOS/Blender"
-"$BLENDER" --factory-startup --offline-mode -Y dist/BlenderComputer-Slice1.blend
+"$BLENDER" --version
+"$BLENDER" --factory-startup --offline-mode -Y dist/BlenderComputer-Slice2.blend
 ```
 
-## Rebuild and test
+Use the path to stock **4.5.17 LTS, build 2f5ec98689b8**. The interactive command has no Python entry point. The two embedded texts are a guide and assembly listing. [Click instructions](../README.md)
 
-Use a fresh checkout. Rebuilding replaces the scene and reports under dist and reports. Save personal edits elsewhere. The tested environment had Python 3.12, Bash and Blender's bundled Python. Training and generation use the standard library and bpy. FFmpeg is required only to regenerate the movie.
+## Test the shipped graph
 
 ```sh
-bash accept.sh --rebuild
-BLENDER="$BLENDER" python3 tests/run_gui.py --video
-bash run.sh capture.py
+bash accept.sh
+python3 tests/run_gui.py
 ```
 
-The headless suite takes the following path.
+The first command runs the numerical checks, isolation audit, hit tests, readouts, inspector, app tests and benchmark. The second needs a desktop. It opens isolated copies in two Blender processes with event simulation enabled, exercises the search tool and real presses, saves, reopens and edits. Leave those windows undisturbed. Explicit Python scripts are instrumentation. Auto-run remains off.
 
-1. [learn.py](../learn.py) generates the training pairs, deterministic perceptron weights and held-out report.
-2. [probe.py](../probe.py) records the Blender sockets. [verify.py](../verify.py) tests gates, memory, executable ROMs, traps and full native traces against the independent integer model.
-3. [build.py](../build.py) writes the application, tool and inspector to the standalone scene. The file's initial cube is created by applying the actual Boot graph to an empty carrier.
-4. [audit.py](../tests/audit.py) checks the saved file for dependencies and executes both actions. [hit_test.py](../tests/hit_test.py) checks button boundaries. [readouts.py](../tests/readouts.py) tests displayed values against the committed carrier.
-5. [inspection.py](../tests/inspection.py) runs the diagnostic scene at multiple budgets, switches ROMs and captures a held-out halt. [app.py](../tests/app.py) tests all prompts, malformed inputs, changes to learned weights, edit limits and save/reopen. [bench.py](../tests/bench.py) times CPU runs.
+For the isolated-file audit alone, this probe imports only bpy and needs no other files beside the scene in the temporary directory.
 
-To test the existing release without rebuilding the scene run `bash accept.sh`. It refreshes the corresponding reports and inspection render. The individual headless commands are listed in [accept.sh](../accept.sh).
+```sh
+tmp=$(mktemp -d)
+cp dist/BlenderComputer-Slice2.blend "$tmp/isolated.blend"
+"$BLENDER" -b --factory-startup --offline-mode -Y "$tmp/isolated.blend" --python-exit-code 1 -P tests/audit.py
+```
 
-## Capture
+## Train and rebuild
 
-The GUI runner copies the file to a temporary folder, enables Blender's simulated event input and sends F3, text, Return and mouse events to Blender. It verifies actual source-mesh changes, saves the edited scene, then launches a second Blender process to reopen and edit again. Keep these windows visible and avoid manually changing them during capture. No click coordinates or scripts are needed to use the finished scene.
+Tested with Python 3.12.4 and PyTorch 2.15.0 on CPU. Installing packages requires a package source. The Blender graph needs none of them at runtime.
 
-The movie is an edited sequence of Blender window captures. It holds individual changes for readability, adds rings at logged click coordinates and uses a 48-frame viewport pullback. The close-up of execution is a separate run in the inspector with the held-out prompt. The modeler then runs Boot itself. The last screen shows the surrounding Blender interface. The edit uses an offline synthetic voice track and optional English subtitles in [media](../media). Those files are solely for video production. The front image uses Workbench with the saved camera. The [alternate product photograph](../dist/hero.png) uses temporary Cycles studio lighting and metallic casing materials with the same evaluated screen.
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install torch==2.15.0 numpy==2.5.5
+bash accept.sh --rebuild
+shasum -a 256 weights.json
+```
 
-## Dependencies and attribution
+[Training](../learn.py) uses seed 439, a single thread, 600 AdamW updates, learning rate 0.016, weight decay 0.012 and full-batch teacher forcing. Each input uses four role-specific tokens plus BOS. The loss covers only the 14 program tokens. Inference feeds back its own choices. The bundled [checkpoint](../weights.json) has SHA-256 `d7a6e9d055063494c22512c03c24d0e17f5567f98c017eacf18e714c874d1d5c`. A [clean rebuild](../reports/rebuild.log) reproduced that hash and numerical report here. Floating point training can vary by platform. Blender saves may differ bytewise.
 
-- Blender is a separate [GPL-licensed application](https://www.blender.org/about/license/). The file uses its built-in font and stock nodes. No Blender binaries, Python packages, external fonts or training assets are bundled.
-- The source reuses the project’s own Blender² carrier, mesh commands, monitor, projection and picking modules from the original modeler at 0be1a52. They are included locally to allow an independent build.
-- The video build invokes the locally installed [FFmpeg](https://ffmpeg.org/legal.html). No encoder binary ships here. The included narration was synthesized separately with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M), voice af_heart. The speech model is unrelated to the integer model executing in the scene.
-- [Two Figma](https://devpost.com/software/2-figma) inspired the emphasis on inspecting a running machine. This project implements its own instruction set and runs inside Blender.
+To recompile the exported checkpoint without retraining, run `bash run.sh build.py` and then `bash accept.sh`. The compiled node groups contain all runtime coefficients. The host files may be moved away after building.
 
-[Release checksums](../reports/SHA256SUMS) cover the delivered scene, media, weights and key test records. A fresh Blender save may serialize differently. Use the trace and mesh assertions for behavioral reproducibility.
+## Recreate media
+
+```sh
+bash run.sh capture.py
+python3 tests/run_gui.py --video
+python3 tests/narrate.py dist/demo-silent.mp4
+```
+
+The movie requires FFmpeg with libx264. It combines real Blender captures held for readability, a 48-frame pullback and rings at the logged clicks. [Shot timing](../reports/video-cues.json) follows the UI tests. The final command muxes the supplied synthetic English voice track (Kokoro, af_heart) and [optional subtitles](../media/en.srt). The [studio still](../dist/hero.png) uses temporary lights and materials for the chassis. The [front view](../dist/preview.png) and [inspector](../dist/inspection.png) show the saved displays. [release.py](../release.py) normalizes local log paths, checks document links and writes the checksum manifest.

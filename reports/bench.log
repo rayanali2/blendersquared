@@ -1,12 +1,12 @@
 Stock Blender 4.5.17 LTS b'2f5ec98689b8' arm64 26.6
-Graph count, nodes 49 1845
+Graph count, nodes 66 5386
 4 warm-ups + 20 evaluations, milliseconds incl. depsgraph and output read. No GPU redraw.
-Memory loop {'median': 5.614, 'p95': 5.993, 'series': [5.993, 5.744, 5.538, 5.821, 5.604, 5.789, 5.623, 5.583, 5.512, 6.022, 5.531, 5.683, 5.681, 5.681, 5.833, 5.552, 5.428, 5.568, 5.545, 5.465], 'gas': 40, 'instructions': 37, 'tokens': 1, 'debug': False}
-Print squares {'median': 3.053, 'p95': 3.24, 'series': [3.065, 3.158, 3.104, 3.055, 3.036, 3.007, 3.101, 3.051, 3.028, 2.991, 3.24, 3.012, 3.264, 3.003, 3.003, 3.199, 3.036, 3.199, 3.139, 3.045], 'gas': 24, 'instructions': 21, 'tokens': 3, 'debug': False}
-Firmware {'median': 58.163, 'p95': 73.53, 'series': [73.53, 61.177, 59.078, 61.41, 65.888, 66.281, 58.277, 57.338, 57.972, 58.049, 58.045, 57.798, 57.895, 57.919, 57.613, 57.842, 57.621, 58.584, 59.016, 87.676], 'gas': 400, 'instructions': 341, 'tokens': 4, 'debug': False}
-Firmware with per-instruction trace {'median': 104.712, 'p95': 121.535, 'series': [104.903, 103.698, 100.546, 100.381, 100.093, 109.841, 109.629, 110.27, 109.219, 121.535, 127.465, 112.362, 104.521, 108.296, 103.796, 100.041, 100.617, 100.383, 102.023, 105.149], 'gas': 400, 'instructions': 341, 'tokens': 4, 'debug': True}
-Process peak RSS bytes on macOS incl. Blender and instrumentation 315899904
+Memory loop {'median': 13.782, 'p95': 17.078, 'series': [8.96, 8.919, 9.851, 9.931, 12.004, 13.596, 14.999, 14.109, 20.167, 17.078, 14.343, 13.551, 15.632, 15.262, 15.05, 10.865, 10.916, 12.525, 13.969, 14.837], 'gas': 40, 'instructions': 37, 'tokens': 1, 'debug': False}
+Print squares {'median': 8.038, 'p95': 9.326, 'series': [8.952, 7.752, 8.301, 8.119, 7.779, 8.96, 8.325, 8.435, 7.972, 9.352, 9.326, 8.678, 6.621, 7.077, 6.57, 7.734, 6.796, 8.104, 7.527, 7.04], 'gas': 24, 'instructions': 21, 'tokens': 3, 'debug': False}
+Firmware {'median': 170.368, 'p95': 296.89, 'series': [296.89, 316.428, 224.321, 186.186, 200.598, 203.771, 175.005, 167.619, 166.886, 166.629, 165.749, 170.457, 166.783, 165.279, 191.953, 227.463, 170.28, 162.633, 161.837, 162.164], 'gas': 227, 'instructions': 227, 'tokens': 14, 'debug': False}
+Firmware with per-instruction trace {'median': 188.138, 'p95': 197.249, 'series': [209.176, 193.342, 187.053, 187.414, 186.574, 188.142, 187.36, 189.918, 188.675, 185.304, 188.177, 187.427, 185.922, 188.135, 187.918, 189.817, 197.249, 188.289, 187.156, 189.177], 'gas': 227, 'instructions': 227, 'tokens': 14, 'debug': True}
+Process peak RSS bytes on macOS incl. Blender and instrumentation 376143872
 Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
-Read blend: "<project>/dist/BlenderComputer-Slice1.blend"
+Read blend: "<project>/dist/BlenderComputer-Slice2.blend"
 
 Blender quit

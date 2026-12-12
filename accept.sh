@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 export BLENDER="${BLENDER:-$PWD/../../work/Blender.app/Contents/MacOS/Blender}"
-scene=dist/BlenderComputer-Slice1.blend
+scene=dist/BlenderComputer-Slice2.blend
 check() {
     echo "Running $1"
     local log="reports/$1.log"
@@ -12,10 +12,11 @@ check() {
 mkdir -p reports dist
 if [ "${1:-}" = "--rebuild" ]; then
     python3 learn.py
+    python3 tests/checkpoint.py > reports/checkpoint.log
     check environment --python-exit-code 1 -P probe.py
-    check cpu --python-exit-code 1 -P verify.py
     check build --python-exit-code 1 -P build.py
 fi
+check parity "$scene" --python-exit-code 1 -P verify.py
 check audit "$scene" --python-exit-code 1 -P tests/audit.py
 check hit-test --python-exit-code 1 -P tests/hit_test.py
 check readouts --python-exit-code 1 -P tests/readouts.py

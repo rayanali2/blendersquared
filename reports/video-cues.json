@@ -1,0 +1,142 @@
+[
+  {
+    "shot": "close",
+    "start": 0.0,
+    "duration": 1.72
+  },
+  {
+    "shot": "search",
+    "start": 1.72,
+    "duration": 1.28
+  },
+  {
+    "shot": "program-1-prompt",
+    "start": 3.0,
+    "duration": 1.2
+  },
+  {
+    "shot": "program-1-boot",
+    "start": 4.2,
+    "duration": 1.72
+  },
+  {
+    "shot": "program-1-edit-A",
+    "start": 5.92,
+    "duration": 1.48
+  },
+  {
+    "shot": "program-1-edit-B",
+    "start": 7.4,
+    "duration": 1.6
+  },
+  {
+    "shot": "program-2-prompt",
+    "start": 9.0,
+    "duration": 2.0
+  },
+  {
+    "shot": "cpu-8",
+    "start": 11.0,
+    "duration": 0.72
+  },
+  {
+    "shot": "cpu-16",
+    "start": 11.72,
+    "duration": 0.8
+  },
+  {
+    "shot": "cpu-64",
+    "start": 12.52,
+    "duration": 0.8
+  },
+  {
+    "shot": "cpu-112",
+    "start": 13.32,
+    "duration": 0.8
+  },
+  {
+    "shot": "cpu-160",
+    "start": 14.12,
+    "duration": 0.8
+  },
+  {
+    "shot": "cpu-208",
+    "start": 14.92,
+    "duration": 0.8
+  },
+  {
+    "shot": "cpu-224",
+    "start": 15.72,
+    "duration": 0.88
+  },
+  {
+    "shot": "cpu-227",
+    "start": 16.6,
+    "duration": 1.2
+  },
+  {
+    "shot": "program-2-prompt",
+    "start": 17.8,
+    "duration": 0.2
+  },
+  {
+    "shot": "program-2-boot",
+    "start": 18.0,
+    "duration": 1.76
+  },
+  {
+    "shot": "program-2-edit-A",
+    "start": 19.76,
+    "duration": 1.56
+  },
+  {
+    "shot": "program-2-edit-B",
+    "start": 21.32,
+    "duration": 1.68
+  },
+  {
+    "shot": "resume-close",
+    "start": 23.0,
+    "duration": 1.2
+  },
+  {
+    "shot": "reopened-edited",
+    "start": 24.2,
+    "duration": 1.8
+  },
+  {
+    "shot": "orbit-00",
+    "start": 26.0,
+    "duration": 1.92
+  },
+  {
+    "shot": "oblique",
+    "start": 27.92,
+    "duration": 0.68
+  },
+  {
+    "shot": "reveal",
+    "start": 28.6,
+    "duration": 1.4
+  },
+  {
+    "shot": "BC-Tensor-CPU",
+    "start": 30.0,
+    "duration": 1.4
+  },
+  {
+    "shot": "BC-Attention",
+    "start": 31.4,
+    "duration": 1.4
+  },
+  {
+    "shot": "BC-Command",
+    "start": 32.8,
+    "duration": 1.2
+  },
+  {
+    "shot": "reveal",
+    "start": 34.0,
+    "duration": 2.0
+  }
+]

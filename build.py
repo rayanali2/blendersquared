@@ -4,7 +4,7 @@ import bpy, sys
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from src import commands, renderer
-import cpu, app, screen, click, machine
+import tensor, cpu, app, screen, click, machine
 
 
 def build():
@@ -12,9 +12,7 @@ def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
-    cpu.gates()
-    cpu.machine()
-    cpu.firmware()
+    tensor.build()
     cpu.rom("BC Loop ROM", machine.LOOP)
     cpu.rom("BC Squares ROM", machine.PRINT)
     commands.build()
@@ -43,7 +41,7 @@ def build():
         len(obj.data.vertices),
         {k.name: k.data[0].value for k in obj.data.attributes if k.name.startswith("bc_")},
     )
-    assert len(obj.data.vertices) == 9 and obj.data.attributes["bc_steps"].data[0].value == 341
+    assert len(obj.data.vertices) == 51 and obj.data.attributes["bc_steps"].data[0].value == 227
     obj.modifiers.new("Display • committed app", "NODES").node_group = display
     dg = bpy.context.evaluated_depsgraph_get()
     print("Screen vertices", len(obj.evaluated_get(dg).data.vertices))
@@ -60,7 +58,7 @@ def build():
         "nodes",
         sum(len(g.nodes) for g in bpy.data.node_groups),
     )
-    path = ROOT / "dist/BlenderComputer-Slice1.blend"
+    path = ROOT / "dist/BlenderComputer-Slice2.blend"
     path.parent.mkdir(exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
 

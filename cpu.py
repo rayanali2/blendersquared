@@ -244,8 +244,18 @@ def machine():
     return tree
 
 
-def cycle():
-    g = G("BC Cycle", dict(ROM="GEOMETRY", Gas="INT", Debug="BOOLEAN", **STATE), STATE)
+def cycle(tensor=False):
+    g = G(
+        "BC Tensor cycle" if tensor else "BC Cycle",
+        dict(
+            ROM="GEOMETRY",
+            Gas="INT",
+            Debug="BOOLEAN",
+            **STATE,
+            **({"Tape": "GEOMETRY"} if tensor else {}),
+        ),
+        dict(**STATE, **({"Tape": "GEOMETRY"} if tensor else {})),
+    )
     s = g.i
     gas = s["Gas"]
     code = s["ROM"]
@@ -276,7 +286,7 @@ def cycle():
         g.both(binary, bad(y, 0, 15)),
     )
     addr_bad = g.any(g.both(between(2, 3), bad(rx, 0, 15)), g.both(isop(14), bad(rx, 0, 6)))
-    emit_bad = g.both(isop(11), g.any(bad(rd, 0, 255), bad(s["Count"], 0, 3)))
+    emit_bad = g.both(isop(11), g.any(bad(rd, 0, 255), bad(s["Count"], 0, 13 if tensor else 3)))
     result = g.call(
         "BC Dot 7", dict(ROM=code, Row=safe(rx, 6), **{k: s[k] for k in REG[:7]})
     ).outputs
@@ -309,10 +319,14 @@ def cycle():
         (emit_bad, 6),
         (addr_bad, 5),
         (reg_bad, 4),
-        (bad(op, 0, 14), 3),
+        (bad(op, 0, 19 if tensor else 14), 3),
         (pc_bad, 2),
     ]:
         fault = g.sel(cond, n, fault)
+    if tensor:
+        fault = g.sel(
+            g.any(g.both(isop(17), bad(d, 0, 6)), g.both(isop(16), bad(d, 0, 2))), 10, fault
+        )
     steps = g.add(s["Steps"], 1)
     status = g.sel(g.eq(steps, gas), 8)
     status = g.sel(isop(0), 1, status)
@@ -320,6 +334,18 @@ def cycle():
     valid = g.both(active, g.eq(fault, 0))
     write = g.both(valid, g.any(isop(1), isop(2), binary, isop(14)))
     new = [g.sel(g.both(write, g.eq(d, i)), value, reg) for i, reg in enumerate(regs)]
+    extra = {}
+    if tensor:
+        head = g.add(s["Count"], 4)
+        unit = g.call(
+            "BC Numeric Unit", {"Tape": s["Tape"], "Opcode": op, "Bank": d, "Position": head}
+        )
+        new[0] = g.sel(g.both(valid, isop(19)), unit.outputs["Winner"], new[0])
+        updated = g.switch(
+            "GEOMETRY", g.both(valid, between(15, 18)), s["Tape"], unit.outputs["Tape"]
+        )
+        put = g.store(s["Tape"], "id", rd, selection=g.eq(g.index, g.add(head, 1)))
+        extra["Tape"] = g.switch("GEOMETRY", g.both(valid, isop(11)), updated, put)
     branch = g.both(isop(12), g.cmp("NOT_EQUAL", rd, 0))
     # The instrumented execution path actually increments the PC through
     # the ripple adder. Ordinary boot uses native integer arithmetic.
@@ -341,6 +367,13 @@ def cycle():
 
     mem = record("RAM", store, rx, dict(word=rd))
     out = record("Output", emit, s["Count"], dict(token=rd, pc=pc, score=regs[10], step=steps))
+    if tensor:
+        logged = out
+        for j in range(11):
+            key = f"logit{j}"
+            z = g.sample(s["Tape"], g.attr(key, "FLOAT"), head, "FLOAT")
+            logged = g.store(logged, key, z, "FLOAT", selection=g.eq(g.index, s["Count"]))
+        out = g.switch("GEOMETRY", g.both(emit, g.i["Debug"]), out, logged)
     tr = record(
         "Trace",
         g.both(active, g.i["Debug"]),
@@ -362,41 +395,6 @@ def cycle():
             Count=g.add(s["Count"], g.sel(emit, 1)),
             Steps=g.sel(active, steps, s["Steps"]),
             **dict(zip(REG, new)),
+            **extra,
         )
     )
-
-
-def firmware():
-    from machine import FIRMWARE
-    import json
-    from src.nodes import ROOT
-
-    weights = json.loads((ROOT / "weights.json").read_text())
-    rom("BC Program ROM", FIRMWARE, weights)
-    keys = {"T": "token", "PC": "pc", "R": "score", "Step": "step"}
-    g = G(
-        "BC Firmware",
-        dict(Primitive="INT", Action="INT"),
-        dict(
-            Status="INT",
-            Count="INT",
-            Steps="INT",
-            **{f"{k}{i}": "INT" for i in range(4) for k in keys},
-        ),
-    )
-    cpu = g.call(
-        "BC CPU",
-        dict(
-            ROM=g.call("BC Program ROM").outputs[0],
-            P=g.i["Primitive"],
-            A=g.i["Action"],
-            Gas=GAS,
-            Debug=False,
-        ),
-    )
-    cpu.label = "Execute until HALT or budget"
-    out = {k: cpu.outputs[k] for k in ("Status", "Count", "Steps")}
-    for i in range(4):
-        for k, col in keys.items():
-            out[f"{k}{i}"] = g.read(cpu.outputs["Output"], col, i)
-    return g.finish(out)
