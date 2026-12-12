@@ -16,6 +16,11 @@ inspect = '{"op":"inspect","goal":"g1"}'
 def fake(seq):
     p = Planner("move Red up 1 m", [], obs)
     p.runtime = {"alias": "test"}
+    p.infer = lambda system, context, form, stage: (
+        dict(steps=[dict(op="move", target="Red", direction="+Z", metres=1)])
+        if stage == "plan"
+        else {"faithful": "yes"}
+    )
     p._http = lambda route, data: {"choices": [{"message": {"content": seq.pop(0)}}]}
     return p
 

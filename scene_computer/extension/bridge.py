@@ -7,7 +7,8 @@ from .contract import instruction, call, BRIDGE, MAX_PROGRAM
 from .wire import transaction, measurement, read
 from .revision import Revision, require, ok, failure, plain
 from .monitor import Screen
-from .intent import derive, Unresolved
+from .intent import Unresolved
+from .proposal import compile_plan
 
 EDIT = {"move", "scale", "prune", "weld", "split", "snap"}
 CREATE = {"duplicate", "box"}
@@ -186,7 +187,15 @@ class Session(Revision):
                     isinstance(p, (bpy.types.Collection, bpy.types.Scene)) for p in users.get(o, ())
                 )
             )
-            self.meta[k] = dict(handle=k, name=o.name, editable=edit, created=False, changed=False)
+            self.meta[k] = dict(
+                handle=k,
+                name=o.name,
+                editable=edit,
+                created=False,
+                changed=False,
+                input_matrix_world=[list(row) for row in m.matrix_world],
+                metres_per_unit=self.unit,
+            )
             self.shapes[k] = Shape.capture(m.data, Matrix.Scale(self.unit, 4) @ m.matrix_world)
         # No language decision is possible until the native sensor has run.
         self.initial = self.dispatch(call("list"), initial=True)
@@ -201,13 +210,31 @@ class Session(Revision):
             not self.program or self.accepted, "INCOMPLETE", "Finish or discard the current turn"
         )
         self._request = text
+        self.obs = {
+            k: {
+                key: v
+                for key, v in item.items()
+                if key not in ("off_reference", "shared_reference", "verified", "queried")
+            }
+            for k, item in self.obs.items()
+        }
         self.start_obs = self.obs
         self.start_shapes = self.shapes
-        self.intent = derive(text, self.start_obs)
-        self.annotate_repair(self.obs, self.shapes)
-        self.turns.append((len(self.program), text))
+        self.intent = None
         self.accepted = False
         self.seal = None
+
+    def bind(self, proposal):
+        import json
+
+        require(
+            self.request and self.intent is None and not self.control, "SCOPE", "Set a new request"
+        )
+        data = json.loads(json.dumps(proposal, allow_nan=False))
+        self.intent = compile_plan(self.request, self.start_obs, data)
+        self.obs = {k: dict(v) for k, v in self.start_obs.items()}
+        self.annotate_repair(self.obs, self.shapes)
+        self.turns.append((len(self.program), self.request, data))
 
     def annotate_repair(self, obs, shapes, c=None):
         if not self.intent:
@@ -324,6 +351,9 @@ class Session(Revision):
                     self.shapes[k].same(shape)
                 if record["changed"]:
                     verify(all(p.area > 1e-12 for p in m.polygons), "Degenerate faces")
+            for k, item in obs.items():
+                if self.obs.get(k, {}).get("queried") or (op in ("inspect", "measure") and k == t):
+                    item["queried"] = True
             self.annotate_repair(obs, shapes, c)
             if op == "accept":
                 if self.intent:
@@ -346,7 +376,13 @@ class Session(Revision):
         if op == "measure":
             a, d = obs[t], obs[b]
             gaps = [max(0, a["min"][i] - d["max"][i], d["min"][i] - a["max"][i]) for i in range(3)]
-            return ok(native=row, distance=math.hypot(*gaps), axis_gaps=gaps)
+            return ok(
+                native=row,
+                distance=math.hypot(*gaps),
+                axis_gaps=gaps,
+                bottom_minus_top=a["min"][2] - d["max"][2],
+                source="Host reduction of VM bounds",
+            )
         if handle:
             return ok(native=row, handle=handle, object=obs[handle])
         return (

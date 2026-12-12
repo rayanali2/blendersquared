@@ -24,7 +24,34 @@ def freeze():
     return {o.name: snapshot(o) for o in C.scene.objects}
 
 
+move = dict(op="move", target="Finch", direction="+Z", metres=0.35)
+box = dict(op="box", anchor="each", shape="cube", height=0.5, gap=2)
+plans = {
+    2: [move],
+    3: [dict(op="copy", target="Finch", direction=axis, metres=4) for axis in ("+X", "-X")],
+    4: [box],
+    6: [dict(op="ask", question="Unsupported operation")],
+}
 before = freeze()
+for i, wrong in [
+    (2, [move | dict(direction="+Y")]),
+    (2, [move | dict(target="Owl")]),
+    (2, [move, box]),
+    (3, [move]),
+    (6, [box]),
+    (3, plans[3][:1]),
+]:
+    s = Session(C)
+    s.request = FOCUSED[i].text
+    try:
+        s.bind(dict(steps=wrong))
+    except ValueError:
+        assert s.execute(call("accept"))["code"] == "NO_INTENT"
+        assert s.apply()["code"] != "OK" and before == freeze()
+    else:
+        raise AssertionError(wrong)
+    s.discard()
+print("PASS contradictory typed plans before execution")
 for i, c in [
     (2, call("move", 1, vector=[0, 0.35, 0])),
     (2, call("move", 2, vector=[0, 0, 0.35])),
@@ -34,12 +61,14 @@ for i, c in [
 ]:
     s = Session(C)
     s.request = FOCUSED[i].text
+    s.bind(dict(steps=plans[i]))
     assert s.execute(c)["code"] == "INTENT"
     assert s.execute(call("accept"))["code"] == "INTENT"
     assert s.apply()["code"] != "OK" and before == freeze()
     s.discard()
 s = Session(C)
 s.request = FOCUSED[2].text
+s.bind(dict(steps=plans[2]))
 assert not s.intent.reason
 assert s.execute(call("move", 1, vector=[0, 0, 0.35]))["code"] == "OK"
 assert s.execute(call("accept"))["code"] == "OK"
@@ -72,6 +101,7 @@ for i, program in [
 ]:
     s = Session(C)
     s.request = FOCUSED[i].text
+    s.bind(dict(steps=plans[i]))
     for c in program:
         assert s.execute(call("accept"))["code"] == "INTENT"
         result = s.execute(c)
@@ -83,6 +113,7 @@ for i, program in [
 print("PASS identical allocations, premature completion, count ceiling and measured anchor checks")
 s = Session(C)
 s.request = "Move Finch up 0.25 m and scale Owl by 2"
+s.bind(dict(steps=[move | dict(metres=0.25), dict(op="scale", target="Owl", factor=2)]))
 for c in (call("scale", 2, value=2), call("move", 1, vector=[0, 0, 0.25]), call("accept")):
     r = s.execute(c)
     assert r["code"] == "OK", r

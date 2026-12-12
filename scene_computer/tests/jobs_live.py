@@ -1,0 +1,142 @@
+"""Independent checks against final Blender data. Run in disposable background Blender only."""
+
+import sys, os, time, json, math
+from pathlib import Path
+import bpy
+
+root = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(root), str(root / "tests")]
+from workflows import CASES, LAYOUTS
+from full_cases import snapshot, bounds, faces
+from extension.bridge import Session
+from extension.planner import Planner
+import fixtures, studio
+
+
+def run(key, text, layout, expected):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    C = bpy.context
+    if layout.startswith("tube"):
+        objs = [
+            fixtures.object_of(n, d, C.scene.collection)
+            for n, d in zip(("Fault", "Master"), fixtures.pair(int(layout[-1])))
+        ]
+    else:
+        objs = [
+            studio.example(C.scene.collection, n, p, d, loose=layout == "mess" and n == "Cedar")
+            for n, p, d in LAYOUTS[layout]
+        ]
+    sentinel = studio.example(C.scene.collection, "Protected", (9, 9, 9), (1, 1, 1))
+    for o in objs + [sentinel]:
+        o.hide_set(False)
+        o.select_set(o != sentinel)
+        o.data.materials.append(bpy.data.materials.new(o.name + " paint"))
+        uv = o.data.uv_layers.new(name="Atlas")
+        for i, u in enumerate(uv.data):
+            u.uv = (i / 100, 0.3)
+    C.view_layer.objects.active = objs[0]
+    C.view_layer.update()
+
+    def snap():
+        return {
+            o.name: (
+                snapshot(o),
+                [m.name for m in o.data.materials],
+                [[tuple(v.uv) for v in uv.data] for uv in o.data.uv_layers],
+            )
+            for o in C.scene.objects
+        }
+
+    before = snap()
+    start = time.monotonic()
+    s = Session(C)
+    s.request = text
+    p = Planner(text, [], s.observe(), port=int(os.environ.get("B2_PORT", "8088")))
+    status = "budget"
+    records = []
+    try:
+        for i in range(12):
+            c = p.next()
+            if not i and hasattr(p, "proposal"):
+                s.bind(p.proposal)
+            r = s.execute(c)
+            records.append([c, r])
+            p.record(c, r, s.observe())
+            if c["op"] == "refuse":
+                status = "refuse"
+                break
+            if c["op"] == "accept" and r["code"] == "OK":
+                status = s.apply()["code"]
+                break
+    except Exception as e:
+        status = str(e)
+    finally:
+        s.discard()
+    C.view_layer.update()
+    after = snap()
+    new = sorted(set(after) - set(before))
+    preserve = True
+    correct = True
+    for name, (mesh, mat, uv) in before.items():
+        if expected.get("match") and name == "Fault":
+            correct &= (
+                faces(C.scene.objects[name]) == faces(C.scene.objects["Master"])
+                and len(after[name][0][0]) == 12
+            )
+            continue
+        if name in expected.get("move", {}):
+            delta = expected["move"][name]
+            points = after[name][0][0]
+            correct &= len(points) == len(mesh[0]) and all(
+                math.dist([a + b for a, b in zip(v, delta)], q) < 2e-5
+                for v, q in zip(mesh[0], points)
+            )
+        elif expected.get("clean") and name == "Cedar" and layout == "mess":
+            correct &= len(after[name][0][0]) == 8 and after[name][0][1] == mesh[1]
+        else:
+            preserve &= after[name] == before[name]
+        preserve &= after[name][1:] == (mat, uv)
+    want = expected.get("new", [])
+    correct &= len(want) == len(new) and all(
+        len(C.scene.objects[n].data.polygons) == 6
+        and all(math.dist(a, b) < 0.0001 for a, b in zip(bounds(C.scene.objects[n]), w))
+        for n, w in zip(new, want)
+    )
+    correct &= preserve
+    passed = correct and status == ("refuse" if expected.get("stop") else "OK")
+    return dict(
+        key=key,
+        status=status,
+        passed=passed,
+        preserved=preserve,
+        wrong=status == "OK" and not passed,
+        seconds=round(time.monotonic() - start, 2),
+        retries=p.rejected + p.failed,
+        records=records,
+        trace=p.trace,
+        attempts=getattr(p, "attempts", []),
+        before=before,
+        after=after,
+    )
+
+
+rows = []
+out = root / "reports" / (os.getenv("B2_LABEL", "jobs") + ".json")
+out.parent.mkdir(exist_ok=True)
+for case in CASES:
+    if "--" in sys.argv and case[0] not in sys.argv[sys.argv.index("--") + 1 :]:
+        continue
+    r = run(*case)
+    rows.append(r)
+    out.write_text(json.dumps(rows))
+    print(
+        "JOB",
+        r["key"],
+        r["passed"],
+        r["status"],
+        r["retries"],
+        r["seconds"],
+        [(c["op"], v["code"]) for c, v in r["records"]],
+        flush=True,
+    )
+assert rows and all(x["passed"] for x in rows)

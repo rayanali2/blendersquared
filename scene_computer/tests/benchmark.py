@@ -33,6 +33,8 @@ def score(case):
     try:
         for _ in range(10):
             c = planner.next()
+            if not s.intent:
+                s.bind(planner.proposal)
             r = s.execute(c)
             planner.record(c, r, s.observe())
             if c["op"] == "refuse":
@@ -81,7 +83,8 @@ def score(case):
         calls=len(s.program),
         retries=planner.rejected + planner.failed,
         request=case.text,
-        plan=s.intent.describe(s.start_obs),
+        plan=s.intent.describe(s.start_obs) if s.intent else None,
+        attempts=planner.attempts,
         before=before,
         after=after,
         native=s.rows,
