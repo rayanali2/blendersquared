@@ -43,6 +43,34 @@ class Shape:
             "Unexpected vertex position",
         )
 
+    def correspondence(self, reference):
+        from mathutils.kdtree import KDTree
+
+        tree = KDTree(len(reference.xyz))
+        for i, p in enumerate(reference.xyz):
+            tree.insert(p, i)
+        tree.balance()
+        return [tree.find(p)[1:] for p in self.xyz]
+
+    def matches(self, reference):
+        # AG Verify is also required. Cross-check connectivity on a bijection of
+        # measured world coordinates instead of trusting the node result flag.
+        pairs = self.correspondence(reference)
+        ids = [i for i, d in pairs if d <= 2e-6]
+        verify(
+            len(ids) == len(self.xyz) == len(set(ids)) == len(reference.xyz),
+            "Reference vertex mismatch",
+        )
+
+        def canon(parts, table):
+            return sorted(tuple(sorted(table[i] for i in part)) for part in parts)
+
+        for key in ("edges", "faces"):
+            verify(
+                canon(getattr(self, key), ids) == canon(getattr(reference, key), range(len(ids))),
+                "Reference connectivity mismatch",
+            )
+
     def bounds(self):
         return [Vector([f(p[i] for p in self.xyz) for i in range(3)]) for f in (min, max)]
 
@@ -176,9 +204,28 @@ class Session(Revision):
         self.start_obs = self.obs
         self.start_shapes = self.shapes
         self.intent = derive(text, self.start_obs)
+        self.annotate_repair(self.obs, self.shapes)
         self.turns.append((len(self.program), text))
         self.accepted = False
         self.seal = None
+
+    def annotate_repair(self, obs, shapes, c=None):
+        if not self.intent:
+            return
+        for goal in self.intent.goals:
+            if goal.effect != "match":
+                continue
+            k = goal.owner
+            pairs = shapes[k].correspondence(shapes[goal.reference])
+            obs[k]["shared_reference"] = len(pairs) - len({index for index, _ in pairs})
+            obs[k]["off_reference"] = sum(distance > 2e-6 for _, distance in pairs)
+            obs[k]["verified"] = bool(
+                c
+                and (
+                    (c["op"] == "verify" and c["target"] == k)
+                    or (self.obs[k].get("verified") and (c["op"] not in EDIT or c["target"] != k))
+                )
+            )
 
     def digest(self):
         from hashlib import sha256
@@ -277,6 +324,7 @@ class Session(Revision):
                     self.shapes[k].same(shape)
                 if record["changed"]:
                     verify(all(p.area > 1e-12 for p in m.polygons), "Degenerate faces")
+            self.annotate_repair(obs, shapes, c)
             if op == "accept":
                 if self.intent:
                     self.intent.check(self.start_obs, self.start_shapes, shapes)

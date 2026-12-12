@@ -546,6 +546,8 @@ if bpy:
                         panel.label(text=f"Top of {ids} + {g.gap:g} m"[:width])
                     elif g.effect in ("move", "duplicate"):
                         panel.label(text="Δ  " + ", ".join(f"{x:+g}" for x in g.offset) + " m")
+                    elif g.reference:
+                        panel.label(text=f"Match #{g.reference} · preserve reference")
                     elif g.effect == "scale":
                         panel.label(text=f"Factor {g.factor:g}")
                 if not plan.goals:

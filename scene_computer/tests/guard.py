@@ -81,3 +81,11 @@ for i, program in [
     assert before == freeze()
     s.discard()
 print("PASS identical allocations, premature completion, count ceiling and measured anchor checks")
+s = Session(C)
+s.request = "Move Finch up 0.25 m and scale Owl by 2"
+for c in (call("scale", 2, value=2), call("move", 1, vector=[0, 0, 0.25]), call("accept")):
+    r = s.execute(c)
+    assert r["code"] == "OK", r
+assert s.apply()["code"] == "OK"
+s.discard()
+print("PASS independent goals completed in reverse order")

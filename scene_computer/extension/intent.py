@@ -38,6 +38,7 @@ class Goal:
     factor: float = 1.0
     anchors: tuple = ()
     gap: float = 0.0
+    reference: int = 0
 
     def center(self, src):
         if self.anchors:
@@ -82,6 +83,19 @@ class Intent:
                 if not allocated:
                     tasks.append((alias, g.effect, g.owner, g.size, 0.0))
                     allocated = True
+            elif g.effect == "match":
+                state = obs[k]
+                if state["branch"]:
+                    tasks.append((alias, "split", k, ZERO, 0.0))
+                elif state["off_reference"]:
+                    tasks.append((alias, "snap", k, ZERO, 0.25))
+                elif state["shared_reference"] and state["vertices"] > obs[g.reference]["vertices"]:
+                    tasks.append((alias, "weld", k, ZERO, 0.00005))
+                elif not state["verified"]:
+                    tasks.append((alias, "verify", k, ZERO, 0.0))
+            elif g.effect == "weld":
+                if obs[k]["coincident"]:
+                    tasks.append((alias, "weld", k, ZERO, 0.00005))
             elif g.effect == "prune":
                 if obs[k]["loose"]:
                     tasks.append((alias, "prune", k, ZERO, 0.0))
@@ -96,6 +110,9 @@ class Intent:
                     tasks.append((alias, "move", k, diff, 0.0))
         return tasks
 
+    def other(self, alias, op):
+        return self.goals[int(alias[1:]) - 1].reference if op in ("snap", "verify") else 0
+
     def authorize(self, c, src, obs):
         if c["op"] in ("refuse", "inspect", "measure", "list"):
             return
@@ -108,9 +125,10 @@ class Intent:
             any(
                 c["op"] == op
                 and c["target"] == t
+                and c["other"] == self.other(alias, op)
                 and near(c["vector"], vector)
                 and abs(c["value"] - value) < 1e-7
-                for _, op, t, vector, value in tasks
+                for alias, op, t, vector, value in tasks
             ),
             "Operation, owner or parameters outside request",
         )
@@ -123,6 +141,15 @@ class Intent:
             demand(k in after, alias + " missing")
             actual = after[k]
             expected.pop(k, None)
+            if g.effect == "match":
+                actual.matches(prior[g.reference])
+                continue
+            if g.effect == "weld":
+                prior[k].surface(actual, EPS)
+                demand(
+                    len(set(map(tuple, actual.xyz))) == len(actual.xyz), "Duplicate vertices remain"
+                )
+                continue
             if g.effect == "prune":
                 prior[k].surface(actual, EPS)
                 demand(
@@ -318,6 +345,22 @@ def copies(body, src):
 
 def parse(text, src):
     text = normalize(text)
+    # Compose independent effects only. Reject conflicting writes and references.
+    parts = re.split(r"\s*;\s*| and (?:then )?(?=(?:move|lift|lower|scale|translate) )", text)
+    if len(parts) > 1:
+        demand(
+            len(parts) <= 4 and not re.search(r"\b(leave|keep)\b", text),
+            "Clarify independent targets",
+        )
+        goals = tuple(g for part in parts for g in parse(part, src).goals)
+        ids = [g.owner for g in goals]
+        demand(
+            0 not in ids
+            and len(ids) == len(set(ids))
+            and not any(g.reference in ids for g in goals),
+            "Conflicting targets",
+        )
+        return Intent(goals)
     demand(
         not re.search(
             r"\b(bevel|round|delete|join|rotate|extrude|color|without|don't|not|except|unless|instead|or|ignore)\b",
@@ -335,6 +378,18 @@ def parse(text, src):
             held = set(src)
         elif m[1] not in ("the other", "the rest", "everything else"):
             held = {subject(m[1], src)}
+    repair = re.fullmatch(r"(?:repair|match) (.+?) (?:against|to|using) (.+)", body)
+    if repair:
+        owner, reference = (subject(n, src) for n in repair.groups())
+        demand(owner != reference and owner not in held, "Conflicting reference")
+        return Intent((Goal("match", owner, reference=reference),))
+    cleanup = re.fullmatch(
+        r"(prune loose|weld (?:coincident|duplicate)) (?:points|vertices) (?:on|in|from) (.+)", body
+    )
+    if cleanup:
+        owner = subject(cleanup[2], src)
+        demand(owner not in held, "Protected cleanup target")
+        return Intent((Goal(cleanup[1].split()[0], owner),))
     if re.search(r"\b(duplicate|copies)\b", body):
         return copies(body, src)
     if re.search(r"\b(lid|cover|panel|cubes?)\b", body) and not body.startswith(

@@ -6,7 +6,7 @@ from hashlib import sha256
 
 root = Path(__file__).resolve().parent
 (root / "dist").mkdir(exist_ok=True)
-file = root / "dist/blender_squared_bridge-0.2.0.zip"
+file = root / "dist/blender_squared_bridge-0.3.0.zip"
 with ZipFile(file, "w") as z:
     for name in (
         "blender_manifest.toml",

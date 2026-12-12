@@ -83,7 +83,9 @@ class Planner:
     def actions(self):
         for alias, op, target, vector, value in self.plan.pending(self.source, self.observation):
             label = "place" if op == "move" and target > len(self.source) else op
-            yield (label, alias), call(op, target, vector=vector, value=value)
+            yield (label, alias), call(
+                op, target, other=self.plan.other(alias, op), vector=vector, value=value
+            )
             if target in self.observation:
                 yield ("inspect", alias), call("inspect", target)
         yield ("accept", "done"), call("accept")
