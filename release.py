@@ -32,6 +32,7 @@ with (reports / "SHA256SUMS").open("w") as out:
             *reports.glob("*.log"),
             *reports.glob("*.json"),
             *(reports / "gui").glob("*.png"),
+            *(reports / "studio-gui").glob("*.png"),
             *(root / "media").glob("*"),
         ]
     ):

@@ -1,0 +1,382 @@
+[
+  {
+    "shot": "tray",
+    "start": 0.0,
+    "duration": 3.0
+  },
+  {
+    "shot": "move-01",
+    "start": 3.0,
+    "duration": 0.08333333333333333
+  },
+  {
+    "shot": "move-02",
+    "start": 3.0833333333333335,
+    "duration": 0.08333333333333333
+  },
+  {
+    "shot": "move-03",
+    "start": 3.1666666666666665,
+    "duration": 0.08333333333333333
+  },
+  {
+    "shot": "move-04",
+    "start": 3.25,
+    "duration": 0.08333333333333333
+  },
+  {
+    "shot": "move-05",
+    "start": 3.3333333333333335,
+    "duration": 0.08333333333333333
+  },
+  {
+    "shot": "move-06",
+    "start": 3.4166666666666665,
+    "duration": 0.08333333333333333
+  },
+  {
+    "shot": "move-07",
+    "start": 3.5,
+    "duration": 0.08333333333333333
+  },
+  {
+    "shot": "move-08",
+    "start": 3.5833333333333335,
+    "duration": 0.08333333333333333
+  },
+  {
+    "shot": "move-09",
+    "start": 3.6666666666666665,
+    "duration": 0.08333333333333333
+  },
+  {
+    "shot": "move-10",
+    "start": 3.75,
+    "duration": 0.08333333333333333
+  },
+  {
+    "shot": "move-11",
+    "start": 3.8333333333333335,
+    "duration": 0.08333333333333333
+  },
+  {
+    "shot": "move-12",
+    "start": 3.9166666666666665,
+    "duration": 0.08333333333333333
+  },
+  {
+    "shot": "moved",
+    "start": 4.0,
+    "duration": 2.0
+  },
+  {
+    "shot": "typing-0",
+    "start": 6.0,
+    "duration": 0.5
+  },
+  {
+    "shot": "typing-1",
+    "start": 6.5,
+    "duration": 0.5
+  },
+  {
+    "shot": "typing-2",
+    "start": 7.0,
+    "duration": 0.5
+  },
+  {
+    "shot": "typing-3",
+    "start": 7.5,
+    "duration": 0.5
+  },
+  {
+    "shot": "shelf-entry",
+    "start": 8.0,
+    "duration": 1.0
+  },
+  {
+    "shot": "shelf",
+    "start": 9.0,
+    "duration": 3.0
+  },
+  {
+    "shot": "channel",
+    "start": 12.0,
+    "duration": 3.0
+  },
+  {
+    "shot": "cleanup",
+    "start": 15.0,
+    "duration": 3.0
+  },
+  {
+    "shot": "refuse",
+    "start": 18.0,
+    "duration": 3.0
+  },
+  {
+    "shot": "restored",
+    "start": 21.0,
+    "duration": 2.0
+  },
+  {
+    "shot": "orbit-00",
+    "start": 23.0,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-01",
+    "start": 23.041666666666668,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-02",
+    "start": 23.083333333333332,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-03",
+    "start": 23.125,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-04",
+    "start": 23.166666666666668,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-05",
+    "start": 23.208333333333332,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-06",
+    "start": 23.25,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-07",
+    "start": 23.291666666666668,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-08",
+    "start": 23.333333333333332,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-09",
+    "start": 23.375,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-10",
+    "start": 23.416666666666668,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-11",
+    "start": 23.458333333333332,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-12",
+    "start": 23.5,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-13",
+    "start": 23.541666666666668,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-14",
+    "start": 23.583333333333332,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-15",
+    "start": 23.625,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-16",
+    "start": 23.666666666666668,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-17",
+    "start": 23.708333333333332,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-18",
+    "start": 23.75,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-19",
+    "start": 23.791666666666668,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-20",
+    "start": 23.833333333333332,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-21",
+    "start": 23.875,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-22",
+    "start": 23.916666666666668,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-23",
+    "start": 23.958333333333332,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-24",
+    "start": 24.0,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-25",
+    "start": 24.041666666666668,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-26",
+    "start": 24.083333333333332,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-27",
+    "start": 24.125,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-28",
+    "start": 24.166666666666668,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-29",
+    "start": 24.208333333333332,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-30",
+    "start": 24.25,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-31",
+    "start": 24.291666666666668,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-32",
+    "start": 24.333333333333332,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-33",
+    "start": 24.375,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-34",
+    "start": 24.416666666666668,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-35",
+    "start": 24.458333333333332,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-36",
+    "start": 24.5,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-37",
+    "start": 24.541666666666668,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-38",
+    "start": 24.583333333333332,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-39",
+    "start": 24.625,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-40",
+    "start": 24.666666666666668,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-41",
+    "start": 24.708333333333332,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-42",
+    "start": 24.75,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-43",
+    "start": 24.791666666666668,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-44",
+    "start": 24.833333333333332,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-45",
+    "start": 24.875,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-46",
+    "start": 24.916666666666668,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "orbit-47",
+    "start": 24.958333333333332,
+    "duration": 0.041666666666666664
+  },
+  {
+    "shot": "reveal",
+    "start": 25.0,
+    "duration": 0.5
+  },
+  {
+    "shot": "raw",
+    "start": 25.5,
+    "duration": 2.5
+  },
+  {
+    "shot": "applied",
+    "start": 28.0,
+    "duration": 2.0
+  },
+  {
+    "shot": "editable",
+    "start": 30.0,
+    "duration": 2.0
+  }
+]

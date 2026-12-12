@@ -1,0 +1,35 @@
+4.5.17 LTS <isolated>/isolated.blend
+Checked tray 40 vertices 240 steps [1, 7, 8, 9, 5]
+Capture open
+Capture tray
+Checked moved 40 vertices 240 steps [1, 7, 8, 9, 5]
+Capture moved
+Warning: 3 × Draw window and swap: 25.1698 ms, average: 8.38994980 ms
+Capture typing-0
+Warning: 3 × Draw window and swap: 24.0610 ms, average: 8.02032153 ms
+Capture typing-1
+Warning: 3 × Draw window and swap: 25.8050 ms, average: 8.60166550 ms
+Capture typing-2
+Warning: 3 × Draw window and swap: 30.0210 ms, average: 10.00698407 ms
+Capture typing-3
+Checked shelf 8 vertices 144 steps [1, 7, 5, 0, 0]
+Capture shelf-entry
+Capture shelf
+Checked channel 24 vertices 192 steps [1, 7, 8, 5, 0]
+Capture channel
+Checked cleanup 16 vertices 192 steps [1, 10, 4, 5, 0]
+Capture cleanup
+Checked refuse 1 vertices 0 steps [0, 0, 0, 0, 0]
+Capture refuse
+Checked restored 40 vertices 240 steps [1, 7, 8, 9, 5]
+Capture restored
+Capture oblique
+Capture reveal
+Capture raw
+Capture applied
+Info: Saved as "applied.blend"
+STUDIO GUI PASS
+Read blend: "<isolated>/isolated.blend"
+Saved session recovery to "<scratch>/quit.blend"
+
+Blender quit

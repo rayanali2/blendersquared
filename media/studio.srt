@@ -1,0 +1,44 @@
+1
+00:00:00,060 --> 00:00:02,800
+This tray fits two real Blender objects.
+
+2
+00:00:03,050 --> 00:00:05,850
+Move one, and the tray grows with it.
+
+3
+00:00:06,050 --> 00:00:08,900
+Type a new request in the modifier.
+
+4
+00:00:09,060 --> 00:00:11,800
+For a shelf, the model stops at the base.
+
+5
+00:00:12,080 --> 00:00:14,800
+A channel adds two rails.
+
+6
+00:00:15,040 --> 00:00:17,950
+Cleanup removes loose points and welds a
+seam.
+
+7
+00:00:18,050 --> 00:00:20,850
+Unsupported requests leave the inputs alone.
+
+8
+00:00:21,060 --> 00:00:22,850
+Back to the tray.
+
+9
+00:00:23,050 --> 00:00:25,450
+The transformer runs in Geometry Nodes.
+
+10
+00:00:25,600 --> 00:00:27,900
+Switch views to isolate the mesh.
+
+11
+00:00:28,050 --> 00:00:31,780
+Apply the modifier. Save, reopen, and edit.
