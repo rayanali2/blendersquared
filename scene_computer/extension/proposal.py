@@ -236,6 +236,11 @@ EXTREME = re.compile(r"\b(?:furthest|farthest|far)(?:\s+to)?(?:\s+the)?\s+(left|
 
 def spatial_evidence(text, src):
     facts = {}
+    # Plain pairwise selectors already have a targeted rebinding step. Extra
+    # context can confuse displacement with the selector. Enrich a wider
+    # comparison or a multiword selector before the first proposal.
+    if len(src) <= 2 and not EXTREME.search(text):
+        return facts
     normalized = EXTREME.sub(lambda m: m[1] + "most", text.casefold())
     for selector in re.findall(r"\b(?:leftmost|rightmost)\b", normalized):
         try:
@@ -474,6 +479,7 @@ def evidence(text, src, intent):
     }.items():
         if words.intersection(terms.split()):
             dirs.add(axis)
+    lexical_directions = dirs.copy()
     for sign, axis in re.findall(r"(positive\s+|negative\s+|[+-])([xyz])\b", q):
         dirs.add(("-" if sign.startswith(("negative", "-")) else "+") + axis.upper())
     for sign, axis in re.findall(
@@ -489,7 +495,7 @@ def evidence(text, src, intent):
         actual = {
             ("+" if v > 0 else "-") + "XYZ"[i] for g in motion for i, v in enumerate(g.offset) if v
         }
-        if len(goals) == len(dirs) == 1 and actual != dirs:
+        if len(goals) == len(dirs) == 1 and actual != dirs and not lexical_directions:
             raise AxisConflict(next(iter(dirs)))
         demand(actual == dirs, "Direction conflicts with the requested world axis")
     if len(goals) == 1 and dirs and not creates and not goals[0].side:
@@ -523,11 +529,13 @@ def evidence(text, src, intent):
         demand(not writes and not creates, "Please clarify protected objects")
 
 
-def explain(plan, src):
+def explain(plan, src, request=""):
     """Decode effects for a fresh semantic check without the planner's chat history."""
 
     def length(x):
-        return f"{x:g} metres ({x*100:g} cm, {x*1000:g} mm)"
+        if re.search(r"mm\b", request.casefold()):
+            return f"{x:g} metres ({x*100:g} cm, {x*1000:g} mm)"
+        return f"{x:g} metres ({x*100:g} cm)"
 
     names = {k: v["name"] for k, v in src.items()}
     result = []

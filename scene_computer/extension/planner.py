@@ -143,7 +143,7 @@ class Planner:
                                 if k not in ("rejected", "reconsider")
                             },
                             "proposed_effects": (
-                                explain(plan, self.source) if attempt or facts else data
+                                explain(plan, self.source, self.request) if attempt or facts else data
                             ),
                         },
                         obj(faithful=choices(["yes", "no"])),

@@ -162,7 +162,7 @@ plan = compile_plan(
     src,
     {"steps": [move | dict(target="rightmost", direction="-Z", metres=0.289)]},
 )
-description = explain(plan, src)[0]
+description = explain(plan, src, "Lower the rightmost mesh by 289 mm")[0]
 assert "Frost" in description and "289 mm" in description and "-Z" in description
 print("PASS semantic check includes resolved name, sign and millimetres")
 
