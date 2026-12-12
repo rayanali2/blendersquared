@@ -165,3 +165,26 @@ plan = compile_plan(
 description = explain(plan, src)[0]
 assert "Frost" in description and "289 mm" in description and "-Z" in description
 print("PASS semantic check includes resolved name, sign and millimetres")
+
+for change, expected in [
+    ({"direction": "+Y"}, True),
+    ({"direction": "-Y"}, False),
+    ({"direction": "ask"}, False),
+    ({"direction": "+Y", "target": "Frost"}, False),
+]:
+    p = Planner("Move Spark 20 cm along positive Y", [], src)
+    def infer_signed(system, context, form, stage):
+        if stage == "plan":
+            return {"steps": [move | dict(direction="-Y")]}
+        if stage == "direction":
+            assert form["properties"]["direction"]["enum"] == ["+Y", "ask"]
+            return change
+        assert stage == "crosscheck"
+        return {"faithful": "yes"}
+
+    p.infer = infer_signed
+    p.propose()
+    assert bool(p.plan.goals) == expected
+    if expected:
+        assert p.plan.goals[0].offset == (0, 0.2, 0) and p.plan.goals[0].owner == 1
+print("PASS signed-axis retry cannot change ownership or bypass refusal")

@@ -5,6 +5,7 @@ import time, json, hashlib
 from .contract import VERSION, instruction, call
 from .proposal import (
     SelectorConflict,
+    AxisConflict,
     spatial_evidence,
     explain,
     ReadWriteConflict,
@@ -102,7 +103,17 @@ class Planner:
         protect_inputs = allow_each = False
         for attempt in range(2):
             try:
-                if conflict:
+                if isinstance(conflict, AxisConflict):
+                    correction = self.infer(
+                        "Read only the direction in the current request. Positive means + and negative means -. Up is +Z and down is -Z. Choose ask if missing or ambiguous.",
+                        {"request": self.request},
+                        obj(direction=choices([conflict.direction, "ask"])),
+                        "direction",
+                    )
+                    if correction != {"direction": conflict.direction}:
+                        raise Unresolved("Which direction should the object move?")
+                    data = {"steps": [data["steps"][0] | correction]}
+                elif conflict:
                     field = schema(self.source, conflict=conflict)
                     correction = self.infer(
                         "Rebind the disputed target only. Use the measured selector in the request. Choose ask on ambiguity.",
@@ -160,7 +171,9 @@ class Planner:
                             except Unresolved:
                                 continue
                             allow_each = True
-                if isinstance(e, SelectorConflict) and len(data["steps"]) == 1:
+                if isinstance(e, AxisConflict) and len(data["steps"]) == 1:
+                    conflict = e
+                elif isinstance(e, SelectorConflict) and len(data["steps"]) == 1:
                     conflict = e
                     context["measured_binding"] = e.fact
                 elif not protect_inputs:

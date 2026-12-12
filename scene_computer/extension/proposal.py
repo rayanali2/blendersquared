@@ -67,6 +67,14 @@ class SelectorConflict(Unresolved):
         )
 
 
+class AxisConflict(Unresolved):
+    """A single displacement has the wrong sign or world axis."""
+
+    def __init__(self, direction):
+        self.direction = direction
+        super().__init__(f"Requested direction is {direction}. Check the world axis and sign.")
+
+
 class ReadWriteConflict(Unresolved):
     """A requested allocation also edits an input it depends on."""
 
@@ -481,6 +489,8 @@ def evidence(text, src, intent):
         actual = {
             ("+" if v > 0 else "-") + "XYZ"[i] for g in motion for i, v in enumerate(g.offset) if v
         }
+        if len(goals) == len(dirs) == 1 and actual != dirs:
+            raise AxisConflict(next(iter(dirs)))
         demand(actual == dirs, "Direction conflicts with the requested world axis")
     if len(goals) == 1 and dirs and not creates and not goals[0].side:
         demand(motion, "Requested displacement missing")
