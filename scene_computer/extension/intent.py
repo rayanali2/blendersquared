@@ -227,20 +227,22 @@ def normalize(text):
 
 
 def subject(text, src):
+    literal = text
     text = re.sub(r"^(?:only |just )?(?:the )?", "", text)
+    names = {k for k, o in src.items() if o["name"].casefold() in (literal, text)}
     m = re.fullmatch(r"(leftmost|rightmost)(?: selected)?(?: object| mesh| part)?", text)
     if m:
         coord = {k: o["center"][0] for k, o in src.items()}
         edge = (min if m[1] == "leftmost" else max)(coord.values())
         ids = [k for k, v in coord.items() if abs(v - edge) < EPS]
         demand(len(ids) == 1, "World X tie. Specify an object name")
+        demand(names <= set(ids), "Object name conflicts with spatial selector")
         return ids[0]
     if text in ("it", "this", "object", "selection", "selected object", "selected mesh"):
         demand(len(src) == 1, "Specify one object")
         return next(iter(src))
-    ids = [k for k, o in src.items() if o["name"].casefold() == text]
-    demand(len(ids) == 1, "Specify one selected object by name")
-    return ids[0]
+    demand(len(names) == 1, "Specify one selected object by name")
+    return next(iter(names))
 
 
 def displacement(s):
@@ -345,6 +347,8 @@ def copies(body, src):
 
 def parse(text, src):
     text = normalize(text)
+    if re.search(r"\b(both|either|the other unchanged)\b", text):
+        demand(len(src) == 2, "Select exactly two objects or clarify the scope")
     # Compose independent effects only. Reject conflicting writes and references.
     parts = re.split(r"\s*;\s*| and (?:then )?(?=(?:move|lift|lower|scale|translate) )", text)
     if len(parts) > 1:

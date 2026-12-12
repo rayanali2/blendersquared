@@ -44,3 +44,15 @@ from extension.intent import displacement
 
 assert displacement("+3 m along y") == displacement("3 m along +y") == (0, 3, 0)
 assert displacement("-3 m along y") == displacement("3 m along -y") == (0, -3, 0)
+
+three = {**src, 3: mesh("Ibis", 7, 1)}
+assert derive(
+    "Fit a 1 m thick lid flush on top of both selected objects spanning their combined footprint",
+    three,
+).reason
+assert derive("If either part has loose points, prune only that part", three).reason
+assert derive("Move Finch up 1 m. Leave the other unchanged.", three).reason
+assert derive("Move the leftmost object up 1 m", {**src, 3: mesh("Leftmost Object", 7, 1)}).reason
+assert derive("Move the Finch up 1 m", {**src, 3: mesh("The Finch", 7, 1)}).reason
+assert derive("Move the rightmost object up 1 m", three).goals[0].owner == 3
+print("PASS pair scope and names that collide with selectors")
