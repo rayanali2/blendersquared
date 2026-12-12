@@ -61,7 +61,7 @@ class Intent:
         changed = {
             g.owner
             for g in self.goals
-            if g.effect not in ("duplicate", "box", "inspect", "measure")
+            if g.effect not in ("duplicate", "join", "box", "inspect", "measure")
             and (
                 g.effect not in ("prune", "weld")
                 or src[g.owner]["loose" if g.effect == "prune" else "coincident"]
@@ -70,14 +70,14 @@ class Intent:
         return dict(
             unsupported=self.reason,
             preserve=sorted(set(src) - changed),
-            create_count=sum(g.effect in ("duplicate", "box") for g in self.goals),
+            create_count=sum(g.effect in ("duplicate", "join", "box") for g in self.goals),
             goals=[dict(alias=f"g{i}", **asdict(g)) for i, g in enumerate(self.goals, 1)],
         )
 
     def bindings(self, src):
         next_id = len(src)
         for i, g in enumerate(self.goals, 1):
-            if g.effect in ("duplicate", "box"):
+            if g.effect in ("duplicate", "join", "box"):
                 next_id += 1
                 yield f"g{i}", g, next_id
             else:
@@ -92,6 +92,8 @@ class Intent:
                 if not allocated:
                     tasks.append((alias, g.effect, g.owner, g.size, 0.0))
                     allocated = True
+            elif g.effect == "join":
+                continue
             elif g.effect in ("inspect", "measure"):
                 if not obs[k].get("queried"):
                     tasks.append((alias, g.effect, k, ZERO, 0.0))
@@ -126,7 +128,9 @@ class Intent:
 
     def other(self, alias, op):
         return (
-            self.goals[int(alias[1:]) - 1].reference if op in ("snap", "verify", "measure") else 0
+            self.goals[int(alias[1:]) - 1].reference
+            if op in ("snap", "verify", "measure", "join")
+            else 0
         )
 
     def authorize(self, c, src, obs):
@@ -170,6 +174,9 @@ class Intent:
                 lo, hi = prior[g.reference].bounds()
                 gap = bottom[axis] - hi[axis] if g.side[0] == "+" else lo[axis] - top[axis]
                 demand(abs(gap - g.gap) < EPS, "Measured clearance differs")
+            if g.effect == "join":
+                actual.combined(prior[g.owner], prior[g.reference])
+                continue
             if g.effect == "match":
                 actual.matches(prior[g.reference])
                 continue

@@ -11,7 +11,7 @@ from .intent import Unresolved
 from .proposal import compile_plan
 
 EDIT = {"move", "scale", "prune", "weld", "split", "snap"}
-CREATE = {"duplicate", "box"}
+CREATE = {"duplicate", "box", "join"}
 
 
 def verify(test, reason):
@@ -72,6 +72,27 @@ class Shape:
                 "Reference connectivity mismatch",
             )
 
+    def combined(self, first, second):
+        # A node join may reorder its inputs. Require the same oriented faces,
+        # undirected edges and vertex multiplicities in world space.
+        from collections import Counter
+
+        def multisets(s):
+            xyz = [tuple(p) for p in s.xyz]
+
+            def face(indices):
+                ring = tuple(xyz[i] for i in indices)
+                return min(ring[i:] + ring[:i] for i in range(len(ring)))
+
+            return (
+                Counter(xyz),
+                Counter(tuple(sorted((xyz[i], xyz[j]))) for i, j in s.edges),
+                Counter(face(f) for f in s.faces),
+            )
+
+        for got, a, b in zip(multisets(self), multisets(first), multisets(second)):
+            verify(got == a + b, "Join changed geometry")
+
     def bounds(self):
         return [Vector([f(p[i] for p in self.xyz) for i in range(3)]) for f in (min, max)]
 
@@ -100,6 +121,33 @@ class Shape:
             )
 
 
+def local_layers(source, out):
+    """Undo slot union introduced by transporting unrelated meshes in one GN geometry."""
+    verify(len(source.polygons) == len(out.polygons), "Face mapping changed")
+    slots = list(source.materials)
+    assignments = [f.material_index for f in source.polygons]
+    # Only metadata is restored. Coordinates and connectivity remain the VM output.
+    if list(out.materials) != slots:
+        out.materials.clear()
+        for slot in slots:
+            out.materials.append(slot)
+    for f, idx in zip(out.polygons, assignments):
+        if f.material_index != idx:
+            f.material_index = idx
+    verify([f.material_index for f in out.polygons] == assignments, "Material assignment changed")
+    for attr in list(out.attributes):
+        if not attr.is_required and attr.name not in source.attributes:
+            out.attributes.remove(attr)
+    for layer in source.uv_layers:
+        actual = out.uv_layers.get(layer.name)
+        verify(
+            actual is not None
+            and len(actual.data) == len(layer.data)
+            and all((u.uv - v.uv).length <= 2e-6 for u, v in zip(actual.data, layer.data)),
+            "UV mapping changed",
+        )
+
+
 def check_edit(c, old, new, reference):
     op = c["op"]
     if op == "box":
@@ -110,6 +158,8 @@ def check_edit(c, old, new, reference):
             and all((Vector(list(map(abs, p))) - half).length < 1e-5 for p in new.xyz),
             "Box dimensions differ",
         )
+    elif op == "join":
+        new.combined(old, reference)
     elif op == "duplicate":
         old.same(new)
     elif op in ("move", "scale"):
@@ -299,7 +349,7 @@ class Session(Revision):
         if op in CREATE:
             handle = len(meta) + 1
             require(handle <= 16, "BUDGET", "Too many outputs")
-            name = "Box" if op == "box" else meta[t]["name"] + " copy"
+            name = {"box": "Box", "join": "Joined"}.get(op) or meta[t]["name"] + " copy"
             meta[handle] = dict(handle=handle, name=name, created=True, changed=True, editable=True)
         if op in EDIT:
             require(meta[t]["editable"], "READ_ONLY", "Duplicate the evaluated mesh before editing")
@@ -437,6 +487,7 @@ class Session(Revision):
                     ob = self.originals.get(k)
                     # Only a world metres -> object coordinates basis change is allowed.
                     if ob:
+                        local_layers(ob.data, out)
                         matrix = ob.matrix_world.copy()
                         for c in self.program:
                             if c["target"] == k and c["op"] == "move":

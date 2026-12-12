@@ -10,7 +10,7 @@ prune removes loose points only, weld merges coincident vertices, match repairs 
 JSON op signatures (all fields required):
 move(target,direction,metres), copy(target,direction,metres), scale(target,factor), align(target,reference,direction,gap) only for EXISTING objects.
 box(anchor,shape,height,gap) fully specifies both creation and final placement. Always use shape="footprint" for a rectangular extent including covers and lids, shape="cube" only for equal sides. Use anchor="all" for a combined footprint. Do not add an align step after box.
-match(target,reference), prune(target), weld(target), inspect(target), measure(target,reference), ask(question). Clean input uses prune anyway since it is conditional. Output the shortest complete plan."""
+match(target,reference), prune(target), weld(target), inspect(target), measure(target,reference), ask(question). Clean input uses prune anyway since it is conditional. join(target,reference) creates ONE NEW combined mesh preserving the two original meshes, only if the request asks to keep originals. Output the shortest complete plan. Do not emit preparatory moves, calculations, inspections or measurements. These are automatic. When the requested result relates two existing meshes by face clearance, emit a single align with two different names. If cleaning loose vertices, prune is conditional even when clean. Cube creation is box, never copy. The difference between match and align is crucial. To repair defects using a reference choose match. align is exclusively for requested positions such as a bottom above a top. To place identical cubes above several anchors use ONE box step with anchor each. Never compute geometry yourself."""
 AXES = ("+X", "-X", "+Y", "-Y", "+Z", "-Z")
 SPATIAL = {"leftmost": (0, min), "rightmost": (0, max), "highest": (2, max), "lowest": (2, min)}
 
@@ -41,6 +41,7 @@ def specs(src):
             gap=length,
         ),
         "match": dict(target=target, reference=target),
+        "join": dict(target=target, reference=target),
         "prune": dict(target=many),
         "weld": dict(target=many),
         "inspect": dict(target=many),
@@ -157,11 +158,13 @@ def compile_plan(text, src, proposal):
                 goals.append(Goal(op, k, factor=d["factor"]))
             else:
                 goals.append(Goal(op, k, reference=b))
-    writes = [g.owner for g in goals if g.effect not in ("duplicate", "box", "inspect", "measure")]
+    writes = [
+        g.owner for g in goals if g.effect not in ("duplicate", "join", "box", "inspect", "measure")
+    ]
     reads = (
         {g.reference for g in goals}
         | {k for g in goals for k in g.anchors}
-        | {g.owner for g in goals if g.effect == "duplicate"}
+        | {g.owner for g in goals if g.effect in ("duplicate", "join")}
     )
     demand(
         len(set(writes)) == len(writes) and not reads.intersection(writes),
@@ -180,7 +183,7 @@ def evidence(text, src, intent):
     words = set(re.findall(r"[\w]+", q))
     demand(
         not words.intersection(
-            "bevel chamfer rotate rotation round soften extrude delete color colour paint render modifier join smooth".split()
+            "bevel chamfer rotate rotation round soften extrude delete color colour paint render modifier smooth".split()
         ),
         "That operation is unavailable in this computer.",
     )
@@ -201,9 +204,54 @@ def evidence(text, src, intent):
             ),
             "Spatial target does not match",
         )
-    writes = {g.owner for g in goals if g.effect not in ("duplicate", "box", "measure", "inspect")}
-    creates = [g for g in goals if g.effect in ("box", "duplicate")]
+    writes = {
+        g.owner for g in goals if g.effect not in ("duplicate", "join", "box", "measure", "inspect")
+    }
+    creates = [g for g in goals if g.effect in ("box", "join", "duplicate")]
     motion = [g for g in goals if g.effect in ("move", "duplicate") and not g.side]
+    if any(g.side for g in goals):
+        demand(
+            words.intersection(
+                {
+                    "above",
+                    "over",
+                    "below",
+                    "under",
+                    "beneath",
+                    "top",
+                    "left",
+                    "right",
+                    "beside",
+                    "clearance",
+                    "gap",
+                    "flush",
+                    "against",
+                    "align",
+                    "higher",
+                    "lower",
+                    "east",
+                    "west",
+                    "north",
+                    "south",
+                }
+            ),
+            "No requested placement. Repair against a reference requires match.",
+        )
+        if "above" in words or "over" in words:
+            demand(all(not g.side or g.side == "+Z" for g in goals), "Wrong clearance direction")
+        if "below" in words or "under" in words:
+            demand(all(not g.side or g.side == "-Z" for g in goals), "Wrong clearance direction")
+    if "reference" in words and words.intersection(
+        {"repair", "restore", "fix", "match", "correct"}
+    ):
+        demand(
+            any(g.effect == "match" for g in goals),
+            "Reference repair requires verified mesh correspondence",
+        )
+    if words.intersection({"loose", "unconnected", "stray"}) and words.intersection(
+        {"points", "vertices"}
+    ):
+        demand(any(g.effect in ("prune", "inspect") for g in goals), "Check loose vertices")
     if len(src) > 1 and not named and not spatial:
         demand(
             not (
@@ -254,12 +302,14 @@ def evidence(text, src, intent):
         {"copy", "copies", "duplicate", "duplicates", "clone", "clones"}
     ) and not words.intersection({"weld", "vertices", "points"}):
         demand(
-            bool(creates) and all(g.effect == "duplicate" for g in creates) and not writes,
+            bool(creates)
+            and all(g.effect in ("duplicate", "join") for g in creates)
+            and not writes,
             "Do not move the original",
         )
         if "twice" in words or re.search(r"\b(two|2) (?:new )?copies", q):
             demand(len(creates) == 2, "Expected two copies")
-    if creates and not any(g.effect == "duplicate" for g in creates):
+    if creates and not any(g.effect in ("duplicate", "join") for g in creates):
         demand(
             not words.intersection(
                 {"move", "lift", "lower", "nudge", "slide", "translate", "raise"}
@@ -272,6 +322,24 @@ def evidence(text, src, intent):
             demand(
                 any(abs(float(n) - goals[0].factor) < 1e-6 for n in factors), "Wrong scale factor"
             )
+    if any(g.effect == "join" for g in goals):
+        demand(
+            words.intersection(
+                {
+                    "keep",
+                    "preserve",
+                    "intact",
+                    "unchanged",
+                    "leaving",
+                    "leaves",
+                    "retaining",
+                    "new",
+                    "copy",
+                    "separate",
+                }
+            ),
+            "Join creates a new mesh. Keep both originals?",
+        )
     if creates:
         demand(
             not (
@@ -329,6 +397,8 @@ def evidence(text, src, intent):
         + [g.size[2] for g in creates if g.effect == "box"]
         + [g.gap for g in goals if g.gap]
     )
+    if motion and not quantities:
+        demand(bool(re.search(r"\d", q)), "Specify the numerical displacement with units")
     if quantities:
         demand(
             all(any(abs(x - y) < 1e-6 for y in effects) for x in quantities)

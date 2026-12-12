@@ -556,6 +556,8 @@ if bpy:
                         panel.label(text="Δ  " + ", ".join(f"{x:+g}" for x in g.offset) + " m")
                     elif g.effect == "measure":
                         panel.label(text=f"Measure to #{g.reference}")
+                    elif g.effect == "join":
+                        panel.label(text=f"Sources #{g.owner} + #{g.reference} · preserve both")
                     elif g.reference:
                         panel.label(text=f"Match #{g.reference} · preserve reference")
                     elif g.effect == "scale":
