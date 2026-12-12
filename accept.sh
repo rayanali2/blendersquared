@@ -18,6 +18,11 @@ check gates bash run.sh tests/gates.py
 check eyes bash run.sh tests/eyes.py
 check probe bash run.sh tests/probe.py
 check core bash run.sh tests/core.py
+check requests bash run.sh tests/requests_gn.py
+check panels bash check.sh tests/panels.py
+check policy bash check.sh tests/policy.py
+check studio-jobs bash check.sh tests/studio_jobs.py
+check still bash run.sh tests/still.py
 check audit bash check.sh tests/audit.py
 check parity bash check.sh verify.py
 check field bash check.sh tests/field.py -- --report
