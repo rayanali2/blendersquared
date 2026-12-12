@@ -148,20 +148,19 @@ def setup():
 
 
 def faults():
-    r = yield from request("Invalid", "invalid", False)
+    r = yield from request("Move Cube up 7 m", "invalid", False)
     assert not r["calls"] and "Invalid" in state().status
     check()
-    r = yield from request("Recover", "recover")
-    assert [v["code"] for v in r["results"]] == ["BAD_HANDLE", "OK", "OK"]
+    r = yield from request("Move Cube up 9 m", "recover")
+    assert [v["code"] for v in r["results"]] == ["OK", "OK"]
+    assert r["planner"][0]["result"]["code"] == "REJECTED"
     assert "FINISHED" in bpy.ops.b2bridge.discard()
     check()
-    r = yield from request("Refusal", "refusal", False)
+    r = yield from request("Bevel Cube.", "refusal", False)
     assert r["results"][0]["code"] == "REFUSED"
-    r = yield from request("Repeat", "repeat", False)
+    r = yield from request("Move Cube up 8 m", "repeat", False)
     assert "NO_PROGRESS" in state().status
-    r = yield from request("Loop", "budget", False)
-    assert len(r["calls"]) == 10 and "BUDGET" in state().status
-    state().request = "Slow"
+    state().request = "Move Cube up 6 m"
     bpy.ops.b2bridge.run()
     yield 0.2
     yield from click(0.4, 222)
@@ -170,7 +169,7 @@ def faults():
     assert not agent()._job and not state().checkpoint and "Cancelled" in state().status
     check()
     yield from snap("cancelled")
-    yield from request("Stale", "before-stale")
+    yield from request("Move Cube up 4 m", "before-stale")
     cube().location.z = 1.0
     assert "CANCELLED" in bpy.ops.b2bridge.apply()
     assert "STALE" in state().status
@@ -179,7 +178,7 @@ def faults():
     bpy.ops.b2bridge.discard()
     cube().location.z = 0.0
     check()
-    yield from request("Selection changed", "before-deselect")
+    yield from request("Move Cube up 5 m", "before-deselect")
     cube().select_set(False)
     assert "CANCELLED" in bpy.ops.b2bridge.apply()
     assert "STALE" in state().status
@@ -187,7 +186,7 @@ def faults():
     cube().select_set(True)
     check()
     print(
-        "PASS malformed calls, recovery, refusal, budget, cancel, stale and protected object",
+        "PASS malformed calls, recovery, refusal, no-progress, cancel, stale and protected object",
         flush=True,
     )
     bpy.ops.b2bridge.reset_history()

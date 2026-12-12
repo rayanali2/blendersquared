@@ -155,7 +155,7 @@ def receive(job, reply):
     if result["code"] == "STALE":
         success(result)
     if call["op"] == "refuse":
-        stop("Refused · Try a supported mesh edit or clarify the target")
+        stop("Refused · " + (job.session.intent.reason or "Clarify the target or request"))
         return
     if result["code"] == "OK":
         job.program.append(call)
@@ -529,6 +529,27 @@ if bpy:
                 for line in textwrap.wrap(state.status, width)[:4]:
                     layout.label(text=line)
             trace = unpack(state.trace, {})
+            if preview:
+                # Use the current verified session, never a stored model response.
+                session = _job.session
+                plan = session.intent
+                info = plan.describe(session.start_obs)
+                panel = layout.box()
+                panel.label(
+                    text=f"World XYZ · {info['create_count']} new · {len(info['preserve'])} preserved"
+                )
+                for alias, g, k in plan.bindings(session.start_obs):
+                    subject = session.meta[k]["name"]
+                    panel.label(text=f"{alias}  {g.effect.title()}  #{k} {subject}"[:width])
+                    if g.anchors:
+                        ids = ", ".join(session.meta[i]["name"] for i in g.anchors)
+                        panel.label(text=f"Top of {ids} + {g.gap:g} m"[:width])
+                    elif g.effect in ("move", "duplicate"):
+                        panel.label(text="Δ  " + ", ".join(f"{x:+g}" for x in g.offset) + " m")
+                    elif g.effect == "scale":
+                        panel.label(text=f"Factor {g.factor:g}")
+                if not plan.goals:
+                    panel.label(text="No edit required")
             calls = trace.get("calls")
             results = trace.get("results")
             if isinstance(calls, list) and isinstance(results, list) and calls:

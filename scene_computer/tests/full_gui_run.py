@@ -19,10 +19,6 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def call(op, t=0, v=(0, 0, 0), value=0):
-    return dict(op=op, target=t, other=0, vector=list(v), value=value)
-
-
 class Fixture(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -53,35 +49,25 @@ class Fixture(BaseHTTPRequestHandler):
             if "this_turn" in user
             else sum(m["role"] == "assistant" for m in doc["messages"])
         )
-        result = call("accept")
-        if request == "Invalid":
+        result = dict(op="accept", goal="done")
+        if request == "Move Cube up 7 m":
             result = dict(op="out-of-contract")
-        elif request == "Loop":
-            result = call("move", 1, [1 + n, 0, 0])
-        elif request == "Repeat":
-            result = call("inspect", 1)
-        elif request == "Refusal":
-            result = call("refuse")
-        elif request == "Recover":
-            if not n:
-                result = call("move", 16, [1, 0, 0])
-            elif n == 1:
-                assert "BAD_HANDLE" in str(doc["messages"])
-                result = call("move", 1, [0, 0, 1])
+        elif request == "Move Cube up 8 m":
+            result = dict(op="inspect", goal="g1")
+        elif request == "Move Cube up 9 m" and not n:
+            result = dict(op="move", goal="g99")
+        elif request == "Move Cube up 9 m" and n == 1:
+            assert "Unavailable action or goal" in str(doc["messages"])
+            result = dict(op="move", goal="g1")
         elif not n:
-            if request == "Slow":
+            if request == "Move Cube up 6 m":
                 time.sleep(1.6)
             if request.startswith("Scale"):
                 assert "Cube" in user["previous_turns"][-1]["result"]
                 assert user["current_objects"]["1"]["center"][0] == 2.0
-                result = call("scale", 1, value=1.5)
-            elif request.endswith("positive Y"):
-                assert user["previous_turns"]
-                result = call("move", 1, [0, 1, 0])
-            elif request.endswith("positive Z"):
-                result = call("move", 1, [0, 0, 1])
+                result = dict(op="scale", goal="g1")
             else:
-                result = call("move", 1, [2, 0, 0])
+                result = dict(op="move", goal="g1")
         self.send(dict(choices=[dict(message=dict(content=json.dumps(result)))]))
 
 
