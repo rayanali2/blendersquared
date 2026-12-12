@@ -89,11 +89,16 @@ def score(case):
     )
 
 
-reserved = "--reserved" in sys.argv
-path = ROOT / "reports" / ("reserved.json" if reserved else "focused.json")
+name, cases = ("reserved", RESERVED) if "--reserved" in sys.argv else ("focused", FOCUSED)
+if "--layout-seed" in sys.argv:
+    from new_layouts import generate
+
+    seed = int(sys.argv[sys.argv.index("--layout-seed") + 1])
+    name, cases = f"layouts-{seed}", list(generate(seed))
+path = ROOT / "reports" / (name + ".json")
 path.parent.mkdir(exist_ok=True)
 rows = []
-for case in (RESERVED if reserved else FOCUSED):
+for case in cases:
     r = score(case)
     rows.append(r)
     path.write_text(json.dumps(rows, indent=2))
