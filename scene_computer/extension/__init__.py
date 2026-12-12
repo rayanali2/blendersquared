@@ -359,6 +359,7 @@ if bpy:
         )
         request: StringProperty(name="Request", maxlen=1000, options=set())
         history: StringProperty(default="[]", options=set())
+        last_result: StringProperty(default="", options=set())
         trace: StringProperty(default="{}", options=set())
         checkpoint: StringProperty(options=set())
         status: StringProperty(options={"SKIP_SAVE"})
@@ -416,6 +417,7 @@ if bpy:
                 stop(str(exc))
                 self.report({"WARNING"}, str(exc))
                 return {"CANCELLED"}
+            state.last_result = result["last_result"]
             names = result.get("names", [])
             conclude(
                 state, "Applied · " + (", ".join(names) if names else "No changes"), _job.turns
@@ -476,7 +478,7 @@ if bpy:
 
         def execute(self, context):
             state = context.scene.b2_bridge
-            for key in ("history", "trace", "request", "status"):
+            for key in ("history", "trace", "request", "status", "last_result"):
                 state.property_unset(key)
             refresh()
             return {"FINISHED"}

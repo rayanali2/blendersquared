@@ -77,6 +77,10 @@ class Planner:
         context = dict(
             request=self.request, previous_turns=self.history, current_objects=self.source
         )
+        if any(o.get("last_applied") for o in self.source.values()):
+            context["pronoun_hint"] = (
+                "A singular follow-up like it refers to last_applied unless a different subject is specified."
+            )
         for attempt in range(2):
             try:
                 data = self.infer(DIRECTIVES, context, schema(self.source), "plan")

@@ -252,6 +252,18 @@ def evidence(text, src, intent):
         {"points", "vertices"}
     ):
         demand(any(g.effect in ("prune", "inspect") for g in goals), "Check loose vertices")
+    if (
+        len(src) > 1
+        and not named
+        and not spatial
+        and words.intersection({"it", "that", "previous", "last", "result"})
+    ):
+        recent = {k for k, o in src.items() if o.get("last_applied")}
+        demand(
+            len(recent) == 1 and writes == recent,
+            "Which selected object? No unique unchanged result from the last Apply.",
+        )
+        named = {next(iter(recent)): 0}
     if len(src) > 1 and not named and not spatial:
         demand(
             not (

@@ -1,0 +1,86 @@
+"""Host-only adversarial and contextual checks. None of these tests count as inference."""
+
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from extension.proposal import compile_plan, schema
+from extension.intent import Unresolved
+from extension.planner import Planner
+
+
+def sample(name, x):
+    return dict(
+        name=name,
+        min=[x, 0, 0],
+        max=[x + 2, 2, 2],
+        center=[x + 1, 1, 1],
+        dimensions=[2, 2, 2],
+        loose=0,
+        coincident=0,
+    )
+
+
+src = {1: sample("Spark", -2), 2: sample("Frost", 3)}
+move = dict(op="move", target="Spark", direction="+Z", metres=0.2)
+box = dict(op="box", anchor="all", shape="footprint", height=0.2, gap=0)
+match = dict(op="match", target="Spark", reference="Frost")
+for q, steps in [
+    ("Move Spark up 20 cm", [move | {"direction": "+X"}]),
+    ("Raise Spark by 20 cm", [move | {"target": "Frost"}]),
+    ("Raise Spark by 20 cm", [move, box]),
+    ("Move Spark up 20 cm", [move | {"metres": 2}]),
+    ("Move Spark up 20 cm", [move | {"metres": float("nan")}]),
+    ("Move Spark up 20 cm", [move | {"metres": True}]),
+    ("Raise Spark by 20 cm", [move | {"target": "Unknown"}]),
+    ("Lift it by 20 cm", [move]),
+    (
+        "Fix Spark using Frost as a reference",
+        [dict(op="align", target="Spark", reference="Frost", direction="+Z", gap=0)],
+    ),
+    (
+        "Move Spark above Frost by 20 cm",
+        [dict(op="align", target="Spark", reference="Frost", direction="-Z", gap=0.2)],
+    ),
+    ("Bevel Spark by 20 cm", [box]),
+    ("Add a 20 cm cube", [box | {"operator": "eval"}]),
+    ("Measure the selection", [dict(op="unknown")]),
+    ("Clean up Spark", [dict(op="ask", question="Which object?"), move]),
+]:
+    try:
+        compile_plan(q, src, dict(steps=steps))
+    except Unresolved:
+        pass
+    else:
+        raise AssertionError((q, steps))
+src[1]["last_applied"] = True
+assert compile_plan("Lift it by 20 cm", src, dict(steps=[move])).goals[0].owner == 1
+try:
+    compile_plan("Lift it by 20 cm", src, dict(steps=[move | dict(target="Frost")]))
+except Unresolved:
+    pass
+else:
+    raise AssertionError("stale owner")
+assert compile_plan("Repair Spark against Frost", src, dict(steps=[match])).goals[0].reference == 2
+p = Planner("Unusual words from an artist", [], src)
+received = []
+
+
+def intercept(route, payload):
+    received.append(payload)
+    return dict(
+        choices=[
+            dict(message=dict(content='{"steps":[{"op":"ask","question":"Which operation?"}]}'))
+        ]
+    )
+
+
+p._http = intercept
+p.runtime = {}
+assert p.next()["op"] == "refuse" and len(received) == 1
+assert (
+    p.request in received[0]["messages"][1]["content"]
+    and "Frost" in received[0]["messages"][1]["content"]
+)
+assert received[0]["response_format"]["json_schema"]["schema"] == schema(src)
+print("PASS raw-text dispatch, tampered proposals, unit and owner vetoes and contextual binding")

@@ -41,7 +41,7 @@ def run(key, text, layout, expected):
         return {
             o.name: (
                 snapshot(o),
-                [m.name for m in o.data.materials],
+                [m.name if m else None for m in o.data.materials],
                 [[tuple(v.uv) for v in uv.data] for uv in o.data.uv_layers],
             )
             for o in C.scene.objects
@@ -84,7 +84,15 @@ def run(key, text, layout, expected):
                 and len(after[name][0][0]) == 12
             )
             continue
-        if name in expected.get("move", {}):
+        if name in expected.get("scale", {}):
+            points = after[name][0][0]
+            center = [(min(c) + max(c)) / 2 for c in zip(*mesh[0])]
+            correct &= len(points) == len(mesh[0]) and all(
+                math.dist([b + expected["scale"][name] * (a - b) for a, b in zip(v, center)], q)
+                < 2e-5
+                for v, q in zip(mesh[0], points)
+            )
+        elif name in expected.get("move", {}):
             delta = expected["move"][name]
             points = after[name][0][0]
             correct &= len(points) == len(mesh[0]) and all(
@@ -102,10 +110,22 @@ def run(key, text, layout, expected):
         and all(math.dist(a, b) < 0.0001 for a, b in zip(bounds(C.scene.objects[n]), w))
         for n, w in zip(new, want)
     )
+    if expected.get("join"):
+        correct = (
+            len(new) == 1
+            and faces(C.scene.objects[new[0]]) == sorted(faces(objs[0]) + faces(objs[1]))
+            and len(after[new[0]][0][0]) == 16
+        )
+    if expected.get("measure"):
+        correct &= any(
+            c["op"] == "measure" and r["code"] == "OK" and abs(r["distance"] - 3) < 1e-5
+            for c, r in records
+        )
     correct &= preserve
     passed = correct and status == ("refuse" if expected.get("stop") else "OK")
     return dict(
         key=key,
+        request=text,
         status=status,
         passed=passed,
         preserved=preserve,
@@ -120,6 +140,32 @@ def run(key, text, layout, expected):
     )
 
 
+if os.getenv("B2_MIX"):
+    from random import Random
+
+    # Draw a composition after the implementation freeze. The oracle knows
+    # the requested end state but never supplies a native program or order.
+    rng = Random(int(os.environ["B2_MIX"]))
+    size = rng.choice([1.25, 1.5, 2])
+    n = rng.randint(11, 94)
+    a, b = rng.sample(["Birch", "Larch"], 2)
+    bits = [f"scale {a} by {size}", f"raise {b} by {n} cm", "remove loose vertices from Cedar"]
+    rng.shuffle(bits)
+    CASES = [
+        (
+            "draw",
+            "Please " + ", ".join(bits[:2]) + " and " + bits[2] + ".",
+            "mess",
+            dict(clean=True, move={b: (0, 0, n / 100)}, scale={a: size}),
+        ),
+        (
+            "combine",
+            "Create a new mesh joining Cedar and Birch. Preserve both originals.",
+            "blocks",
+            dict(join=True),
+        ),
+        ("read", "Measure the distance between Birch and Cedar.", "blocks", dict(measure=True)),
+    ]
 rows = []
 out = root / "reports" / (os.getenv("B2_LABEL", "jobs") + ".json")
 out.parent.mkdir(exist_ok=True)

@@ -193,6 +193,20 @@ def check_edit(c, old, new, reference):
         )
 
 
+def stamp(obj):
+    """Only use a previous turn when its named result and geometry are still in scope."""
+    from .revision import fingerprint
+    from hashlib import sha256
+
+    record = (
+        obj.name_full,
+        obj.data.name_full,
+        tuple(tuple(r) for r in obj.matrix_world),
+        fingerprint(obj.data),
+    )
+    return sha256(repr(record).encode()).hexdigest()
+
+
 class Session(Revision):
     def __init__(self, context, *, control=False):
         self.scene = context.scene
@@ -205,6 +219,8 @@ class Session(Revision):
         require(1 <= len(self.originals) <= 4, "SCOPE", "Select one to four meshes")
         dg = context.evaluated_depsgraph_get()
         users = bpy.data.user_map(subset=set(self.originals.values()))
+        state = getattr(self.scene, "b2_bridge", None)
+        recent = getattr(state, "last_result", "")
         self.meta = {}
         self.shapes = {}
         self.program = []
@@ -246,6 +262,8 @@ class Session(Revision):
                 input_matrix_world=[list(row) for row in m.matrix_world],
                 metres_per_unit=self.unit,
             )
+            if recent and stamp(o) == recent:
+                self.meta[k]["last_applied"] = True
             self.shapes[k] = Shape.capture(m.data, Matrix.Scale(self.unit, 4) @ m.matrix_world)
         # No language decision is possible until the native sensor has run.
         self.initial = self.dispatch(call("list"), initial=True)
@@ -493,6 +511,20 @@ class Session(Revision):
                             if c["target"] == k and c["op"] == "move":
                                 matrix.translation += Vector(c["vector"]) / self.unit
                     else:
+                        creator = next(
+                            c
+                            for c, row in zip(self.program, self.rows)
+                            if row["output"] == k and c["op"] in CREATE
+                        )
+                        if creator["op"] == "box":
+                            out.materials.clear()
+                            for attr in list(out.attributes):
+                                if not attr.is_required and attr.name != "UVMap":
+                                    out.attributes.remove(attr)
+                        elif creator["op"] == "duplicate" and creator["target"] in self.originals:
+                            src = self.originals[creator["target"]]
+                            if not src.modifiers:
+                                local_layers(src.data, out)
                         matrix = Matrix.Translation(Vector(self.obs[k]["center"]) / self.unit)
                     out.transform(matrix.inverted() @ Matrix.Scale(1 / self.unit, 4))
                     out.update()
@@ -523,6 +555,7 @@ class Session(Revision):
             self.accepted = False
             return ok(
                 names=[o.name for o in targets.values()],
+                last_result=stamp(next(iter(targets.values()))) if len(targets) == 1 else "",
                 cycles=sum(s["cycles"] for s in self.rows),
                 source="Geometry Nodes evaluated mesh",
             )
