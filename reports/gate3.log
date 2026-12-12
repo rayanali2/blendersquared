@@ -8,6 +8,6 @@ Target 2.74 0.93 attributes [('mx', 2.741344451904297), ('my', 0.931314766407012
 Target 1.26 -0.93 attributes [('mx', 1.2615585327148438), ('my', -0.9313145875930786), ('counter', 2)]
 Target 3.1 1.2 attributes [('mx', 3.1029772758483887), ('my', 1.2015622854232788), ('counter', 2)]
 G3 PASS
-Saved session recovery to "/var/folders/ck/2fq8hbz56hn0pqxqz0h8tw_c0000gn/T/quit.blend"
+Saved session recovery to "<temp>/quit.blend"
 
 Blender quit

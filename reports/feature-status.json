@@ -1,0 +1,272 @@
+[
+  {
+    "feature": "Projection gate",
+    "status": "pass",
+    "evidence": "reports/gates.log • G1 PASS",
+    "tier": "A1"
+  },
+  {
+    "feature": "Tool commit gate",
+    "status": "pass",
+    "evidence": "reports/gates.log • G2 PASS",
+    "tier": "A1"
+  },
+  {
+    "feature": "Pointer gate",
+    "status": "pass",
+    "evidence": "reports/gate3.log • G3 PASS",
+    "tier": "A1"
+  },
+  {
+    "feature": "Native suite on fresh build",
+    "status": "pass",
+    "evidence": "reports/fresh-test.log • PASS 20/20",
+    "tier": "A1"
+  },
+  {
+    "feature": "Native suite on distributed file",
+    "status": "pass",
+    "evidence": "reports/native.log • PASS 20/20",
+    "tier": "A1"
+  },
+  {
+    "feature": "Initial carrier",
+    "status": "pass",
+    "evidence": "reports/test-results.json T01 • Reset from empty mesh gives 8 V / 12 E / 6 quads, plus one metadata point.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Add cubes",
+    "status": "pass",
+    "evidence": "reports/test-results.json T02 • Added cubes 2 and 3. ID 1 coordinates unchanged.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Move",
+    "status": "pass",
+    "evidence": "reports/test-results.json T03 • Selected ID 2 translates by +0.5 X. Other vertices and metadata unchanged.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Rotate",
+    "status": "pass",
+    "evidence": "reports/test-results.json T04 • 15 degree Z turn around nonzero mean pivot matches matrix oracle within 1e-5.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Scale",
+    "status": "pass",
+    "evidence": "reports/test-results.json T05 • Pivot scale by 1.2 and inverse scale agree with vector oracle. Other IDs fixed.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Face selection",
+    "status": "pass",
+    "evidence": "reports/test-results.json T06 • Current global face index selects its owner. Invalid face and object IDs are inert.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Extrude",
+    "status": "pass",
+    "evidence": "reports/test-results.json T07 • Single face region extruded +0.6 normal. 12 V / 20 E / 10 quads.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Extrude again",
+    "status": "pass",
+    "evidence": "reports/test-results.json T08 • Second extrusion retains top selection and owner. 16 V / 28 E / 14 quads rotate about their mean.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Subdivide",
+    "status": "pass",
+    "evidence": "reports/test-results.json T09 • One all-edge subdivision gives 26 V / 48 E / 24 quads.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Delete",
+    "status": "pass",
+    "evidence": "reports/test-results.json T10 • Delete keeps subdivided neighbor. Last delete leaves sentinel. Add after empty uses fresh ID.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Reset",
+    "status": "pass",
+    "evidence": "reports/test-results.json T11 • Reset restores camera, initial geometry, ID allocator, count and active selection.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Independent camera",
+    "status": "pass",
+    "evidence": "reports/test-results.json T12 • Orbit and zoom move projected polygons independently. Input vertices and host camera unchanged.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Projection oracle",
+    "status": "pass",
+    "evidence": "reports/test-results.json T13 • Three camera poses, 54 triangle corners, max XYZ error 6.95e-07.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Clipping",
+    "status": "pass",
+    "evidence": "reports/test-results.json T14 • Finite bounded strokes and faces at zoom extremes. Near-plane intersections and all four screen corners verified.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Frontmost ray pick",
+    "status": "pass",
+    "evidence": "reports/test-results.json T15 • Two overlapping cubes from opposite views, three face centers, miss, out of bounds and empty scene.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Dynamic statistics",
+    "status": "pass",
+    "evidence": "reports/test-results.json T16 • All six readouts match source after eight native commands including empty scene and reset.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Persistent edits",
+    "status": "pass",
+    "evidence": "reports/test-results.json T17 • Node tool extrusion survived save/reload, second extrusion produced 16 V / 28 E / 14 F.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Budgets and empty selections",
+    "status": "pass",
+    "evidence": "reports/test-results.json T18 • No-face extrude inert. Zoom bounded 4–24, subdivision stops at 1538 vertices, object cap enforced.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Native runtime audit",
+    "status": "pass",
+    "evidence": "reports/test-results.json T19 • No libraries, drivers, file paths or auto-run texts. Native emission shaders, 25 tool assets.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Reproducibility",
+    "status": "pass",
+    "evidence": "reports/test-results.json T20 • Fresh file opened and evaluated with auto-execution disabled. All group links valid.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Stress",
+    "status": "pass",
+    "evidence": "reports/engine.log • PASS stress: 1000 transitions",
+    "tier": "A1"
+  },
+  {
+    "feature": "Sphere and duplicate",
+    "status": "pass",
+    "evidence": "reports/engine.log • PASS extra: Icosphere",
+    "tier": "A1"
+  },
+  {
+    "feature": "Plane, XYZ, pixel switch and model-only export",
+    "status": "pass",
+    "evidence": "reports/native.log • PASS extra: Plane",
+    "tier": "A1"
+  },
+  {
+    "feature": "Toolbar, outliner and viewport coordinates",
+    "status": "pass",
+    "evidence": "reports/native.log • PASS dispatch 110",
+    "tier": "A1"
+  },
+  {
+    "feature": "Native F3 cursor tool in Blender GUI",
+    "status": "pass",
+    "evidence": "reports/gui.log • GUI PASS",
+    "tier": "A1"
+  },
+  {
+    "feature": "F3 previous item shortcut",
+    "status": "pass",
+    "evidence": "reports/gui.log • F3 REPEAT 1",
+    "tier": "A1"
+  },
+  {
+    "feature": "Outer perspective clicks",
+    "status": "pass",
+    "evidence": "reports/gui.log • PERSPECTIVE PASS",
+    "tier": "A1"
+  },
+  {
+    "feature": "Host undo",
+    "status": "pass",
+    "evidence": "reports/gui.log • UNDO PASS",
+    "tier": "A1"
+  },
+  {
+    "feature": "Edit after reopening saved GUI file",
+    "status": "pass",
+    "evidence": "reports/resume.log • GUI REOPEN PASS",
+    "tier": "A1"
+  },
+  {
+    "feature": "Click to evaluated mesh",
+    "status": "pass",
+    "evidence": "reports/resume.log • TIMING PASS",
+    "tier": "A1"
+  },
+  {
+    "feature": "Headless command and display timings",
+    "status": "pass",
+    "evidence": "reports/benchmark.md • 7 mixed levels",
+    "tier": "A1"
+  },
+  {
+    "feature": "Pixel triangle coverage",
+    "status": "pass",
+    "evidence": "reports/pixels.log • PASS square",
+    "tier": "A1"
+  },
+  {
+    "feature": "Pixel depth resolution",
+    "status": "pass",
+    "evidence": "reports/pixels.log • PASS crossing planes",
+    "tier": "A1"
+  },
+  {
+    "feature": "Fragment guard",
+    "status": "pass",
+    "evidence": "reports/pixels.log • PASS vector fallback",
+    "tier": "A1"
+  },
+  {
+    "feature": "Still renders",
+    "status": "pass",
+    "evidence": "reports/preview.log • pixels.png",
+    "tier": "A1"
+  },
+  {
+    "feature": "Blender window demo frames",
+    "status": "pass",
+    "evidence": "reports/capture.log • CAPTURE PASS",
+    "tier": "A1"
+  },
+  {
+    "feature": "Physical input by a person",
+    "status": "unverified",
+    "evidence": "Real GUI with Blender event simulation. No manual participant.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Versions other than 4.5.17 and other platforms",
+    "status": "unverified",
+    "evidence": "Tested on macOS arm64 only.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Continuous drag or gizmo editing",
+    "status": "not_implemented",
+    "evidence": "One click per native tool invocation.",
+    "tier": "A1"
+  },
+  {
+    "feature": "Nested node editor and recursive monitor",
+    "status": "not_implemented",
+    "evidence": "The renderer models a single inner scene.",
+    "tier": "A1"
+  }
+]

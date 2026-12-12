@@ -10,32 +10,32 @@ Mesh (8, 12, 6) Active 1 Face [] Yaw 0.6200000047683716
   "metric": "Simulated mouse press through native B2 Click orbit commit and evaluated B2_Display read. Includes host event queue and timer polling. Excludes prior search, aiming and final GPU presentation.",
   "warmup": 3,
   "samples_ms": [
-    11.446,
-    12.446,
-    11.721,
-    9.438,
-    12.379,
-    9.421,
-    11.553,
-    11.926,
-    11.824,
-    9.082,
-    12.504,
-    10.816,
-    8.961,
-    9.445,
-    10.413,
-    9.326,
-    10.769,
-    9.271,
-    9.984,
-    9.172
+    10.062,
+    11.352,
+    11.154,
+    9.103,
+    10.716,
+    9.484,
+    11.453,
+    11.121,
+    12.554,
+    8.965,
+    10.88,
+    10.832,
+    12.306,
+    9.812,
+    9.247,
+    9.291,
+    8.793,
+    8.212,
+    11.301,
+    9.19
   ],
-  "median_ms": 10.591000000000001,
-  "p95_ms": 12.446
+  "median_ms": 10.389,
+  "p95_ms": 12.306
 }
 TIMING PASS
-Read blend: "/Users/hamzah_ali/Documents/Codex/2026-12-12/github-is-https-github-com-rayanali2/outputs/blendersquared/tests/fixtures/gui-edit.blend"
-Saved session recovery to "/var/folders/ck/2fq8hbz56hn0pqxqz0h8tw_c0000gn/T/quit.blend"
+Read blend: "<repo>/tests/fixtures/gui-edit.blend"
+Saved session recovery to "<temp>/quit.blend"
 
 Blender quit

@@ -39,7 +39,7 @@ Info: Saved as "saved.blend"
 Live statistics [1, 16, 28, 14, 0, 1]
 PASS 20/20 native checks
 Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
-Read blend: "/var/folders/ck/2fq8hbz56hn0pqxqz0h8tw_c0000gn/T/tmp_qj2ezka/fresh.blend"
-Read blend: "/var/folders/ck/2fq8hbz56hn0pqxqz0h8tw_c0000gn/T/tmp5lj9zxqz/saved.blend"
+Read blend: "<temp>/fresh.blend"
+Read blend: "<temp>/saved.blend"
 
 Blender quit

@@ -70,3 +70,5 @@ Use a Geometry Nodes editor with B2_State active. Start at **B2_Display**, press
 - **B2_UI** builds real text geometry from statistics before projection. The physical monitor, fixed labels and buttons are static meshes. No external font, image, second scene, custom shader code, runtime Python or add-on is required.
 
 [Feasibility](reports/feasibility.md) · [Feature status](reports/feature-status.json) · [Audit](reports/runtime-audit.md) · [Background performance](reports/benchmark.md) · [GUI measurements](reports/gui-benchmark.json) · [Original brief](SPEC.md)
+
+[Command IDs, attributes and projection conventions](reports/commands.md)

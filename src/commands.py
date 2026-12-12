@@ -187,9 +187,13 @@ def build():
     mesh, active = state["Geometry"],state["Active"]
 
     def match(*codes):
-        yes = g.cmp("EQUAL",cmd,codes[0])
+        def is_command(code):
+            test=g.cmp("EQUAL",cmd,code)
+            test.node.label=f"Command = {code}"
+            return test
+        yes = is_command(codes[0])
         for c in codes[1:]:
-            yes = g.bool("OR",yes,g.cmp("EQUAL",cmd,c))
+            yes = g.bool("OR",yes,is_command(c))
         return yes
 
     args = {"Geometry":mesh, "Active":active}

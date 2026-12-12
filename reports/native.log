@@ -39,7 +39,7 @@ Info: Saved as "saved.blend"
 Live statistics [1, 16, 28, 14, 0, 1]
 PASS 20/20 native checks
 Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
-Read blend: "/Users/hamzah_ali/Documents/Codex/2026-12-12/github-is-https-github-com-rayanali2/outputs/blendersquared/dist/Blender2.blend"
-Read blend: "/var/folders/ck/2fq8hbz56hn0pqxqz0h8tw_c0000gn/T/tmpftq09s7u/saved.blend"
+Read blend: "<repo>/dist/Blender2.blend"
+Read blend: "<temp>/saved.blend"
 
 Blender quit

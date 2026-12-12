@@ -58,20 +58,31 @@ class Graph:
             if n not in levels:
                 levels[n]=1+max((visit(d) for d in deps[n]),default=-1)
             return levels[n]
-        visit(self.out)
-        rows={}
-        for n in self.tree.nodes:
-            x=visit(n)
-            n.location=(x*245,rows.get(x,0))
-            n.width=190
-            rows[x]=n.location.y-185-25*sum(s.enabled for s in [*n.inputs,*n.outputs])
-            n.select=False
-        # Open the graph around its center even before the editor fits the view.
-        cx=(245*max(rows)+190)/2
-        cy=min(rows.values())/2
-        for n in self.tree.nodes:
-            n.location.x-=cx
-            n.location.y-=cy
+        # Work back from the output so each comparison/constant stays near
+        # its first consumer. Balance the columns about the editor origin.
+        width=visit(self.out)
+        uses={n:[] for n in deps}
+        for node,parents in deps.items():
+            for parent in parents:uses[parent].append(node)
+        rank={}
+        for n in sorted(deps,key=visit,reverse=True):
+            last=min((rank[q]-1 for q in uses[n]),default=levels[n])
+            rank[n]=0 if n.type=='GROUP_INPUT' else last
+        columns={}
+        for n in deps:
+            columns.setdefault(rank[n],[]).append(n)
+        for col in sorted(columns,reverse=True):
+            nodes=columns[col]
+            def order(n):
+                return min((-q.location.y for q in uses[n] if rank[q]==col+1),default=0.)
+            nodes.sort(key=order)
+            heights=[182+25*sum(s.enabled for s in [*n.inputs,*n.outputs]) for n in nodes]
+            y=sum(heights)/2-38
+            for n,h in zip(nodes,heights):
+                n.width=195
+                n.location=((col-width/2)*273-97,y)
+                y-=h
+                n.select=False
         return self.tree
     @cached_property
     def pos(self):return self.node('GeometryNodeInputPosition').outputs[0]

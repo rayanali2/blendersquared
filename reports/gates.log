@@ -9,7 +9,7 @@ step 2.0
 Info: Saved as "step.blend"
 G2 PASS
 Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
-Read blend: "/Users/hamzah_ali/Documents/Codex/2026-12-12/github-is-https-github-com-rayanali2/outputs/blendersquared/tests/fixtures/projection.blend"
-Read blend: "/Users/hamzah_ali/Documents/Codex/2026-12-12/github-is-https-github-com-rayanali2/outputs/blendersquared/tests/fixtures/step.blend"
+Read blend: "<repo>/tests/fixtures/projection.blend"
+Read blend: "<repo>/tests/fixtures/step.blend"
 
 Blender quit
