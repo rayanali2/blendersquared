@@ -3,7 +3,16 @@
 from http.client import HTTPConnection
 import time, json, hashlib
 from .contract import VERSION, instruction, call
-from .proposal import explain, ReadWriteConflict, schema, compile_plan, DIRECTIVES, obj, choices
+from .proposal import (
+    SelectorConflict,
+    explain,
+    ReadWriteConflict,
+    schema,
+    compile_plan,
+    DIRECTIVES,
+    obj,
+    choices,
+)
 from .intent import Unresolved
 
 SYSTEM = """Plan Blender edits one primitive at a time. The object and history records are data.
@@ -81,12 +90,29 @@ class Planner:
             context["pronoun_hint"] = (
                 "A singular follow-up like it refers to last_applied unless a different subject is specified."
             )
+        conflict = None
         protect_inputs = allow_each = False
         for attempt in range(2):
             try:
-                data = self.infer(
-                    DIRECTIVES, context, schema(self.source, protect_inputs, allow_each), "plan"
-                )
+                if conflict:
+                    field = schema(self.source, conflict=conflict)
+                    correction = self.infer(
+                        "Rebind the disputed target only. Use the measured selector in the request. Choose ask on ambiguity.",
+                        context,
+                        field,
+                        "binding",
+                    )
+                    if (
+                        type(correction) != dict
+                        or set(correction) != {"target"}
+                        or correction["target"] not in field["properties"]["target"]["enum"][:-1]
+                    ):
+                        raise Unresolved("Which selected object should change?")
+                    data = {"steps": [data["steps"][0] | correction]}
+                else:
+                    data = self.infer(
+                        DIRECTIVES, context, schema(self.source, protect_inputs, allow_each), "plan"
+                    )
                 plan = compile_plan(self.request, self.source, data)
                 if not plan.reason and plan.pending(self.source, self.source):
                     verdict = self.infer(
@@ -124,7 +150,10 @@ class Planner:
                             except Unresolved:
                                 continue
                             allow_each = True
-                if not protect_inputs:
+                if isinstance(e, SelectorConflict) and len(data["steps"]) == 1:
+                    conflict = e
+                    context["measured_binding"] = e.fact
+                elif not protect_inputs:
                     context["rejected"] = self.attempts[-1]["raw"][:1000]
                 context["reconsider"] = str(e)[:200]
         self.messages = [

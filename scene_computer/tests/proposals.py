@@ -100,3 +100,31 @@ except ReadWriteConflict:
 else:
     raise AssertionError("Allocation wrote its own input")
 print("PASS conflicting allocation reduces retry permissions")
+# Symbolic references should survive a misleading first model choice.
+from extension.proposal import SelectorConflict
+
+for selector, correct, wrong in [("leftmost", "Spark", "Frost"), ("rightmost", "Frost", "Spark")]:
+    try:
+        compile_plan(
+            f"Raise the {selector} object by 20 cm", src, {"steps": [move | dict(target=wrong)]}
+        )
+    except SelectorConflict as conflict:
+        assert conflict.fact["name"] == correct
+        assert set(schema(src, conflict=conflict)["properties"]["target"]["enum"]) == {
+            selector,
+            correct,
+            "ask",
+        }
+        assert (
+            compile_plan(
+                f"Raise the {selector} object by 20 cm",
+                src,
+                {"steps": [move | dict(target=selector)]},
+            )
+            .goals[0]
+            .owner
+            == conflict.fact["handle"]
+        )
+    else:
+        raise AssertionError("Wrong spatial binding")
+print("PASS measured selector feedback and binding limits")

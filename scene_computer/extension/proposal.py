@@ -50,12 +50,33 @@ def specs(src):
     }
 
 
+class SelectorConflict(Unresolved):
+    def __init__(self, selector, handle, src):
+        self.selector = selector
+        self.name = src[handle]["name"]
+        axis = SPATIAL[selector][0]
+        self.fact = dict(
+            selector=selector,
+            handle=handle,
+            name=self.name,
+            axis="XYZ"[axis],
+            center=src[handle]["center"][axis],
+        )
+        super().__init__(
+            f"Measured {selector} is {self.name}. Use the symbolic selector and retain the requested effect."
+        )
+
+
 class ReadWriteConflict(Unresolved):
     """A requested allocation also edits an input it depends on."""
 
 
-def schema(src, protect_inputs=False, allow_each=False):
+def schema(src, protect_inputs=False, allow_each=False, conflict=None):
     rules = specs(src)
+    if conflict:
+        # Only the disputed field can change. A fresh validation of the entire
+        # plan still rejects any other contradiction after the binding repair.
+        return obj(target=choices([conflict.selector, conflict.name, "ask"]))
     if protect_inputs:
         rules = {k: v for k, v in rules.items() if k in {"box", "copy", "join", "ask"}}
         # On a conflicting write retry only a single allocation can be proposed.
@@ -222,6 +243,15 @@ def evidence(text, src, intent):
     spatial = [s for s in SPATIAL if s in words]
     for s in spatial:
         required = resolve(s, src)
+        if (
+            len(spatial) == 1
+            and not named
+            and len(goals) == 1
+            and goals[0].owner
+            and not goals[0].reference
+            and goals[0].owner != required
+        ):
+            raise SelectorConflict(s, required, src)
         demand(
             any(
                 g.owner == required or g.reference == required or required in g.anchors
