@@ -1,0 +1,46 @@
+Blender 4.5.17 LTS 2f5ec98689b8
+Checking fresh build
+PASS tetrahedron intent 2 gap 0.1 valid 1 verified 1 V/F 8 6
+PASS moved-and-rotated intent 2 gap 0.075 valid 1 verified 1 V/F 8 6
+PASS heptagon intent 2 gap 0.5 valid 1 verified 1 V/F 8 6
+PASS thin-nine-sided intent 2 gap 0.01 valid 1 verified 1 V/F 8 6
+PASS tetrahedron intent 3 gap 0.1 valid 1 verified 1 V/F 40 30
+PASS moved-and-rotated intent 3 gap 0.075 valid 1 verified 1 V/F 40 30
+PASS heptagon intent 3 gap 0.5 valid 1 verified 1 V/F 40 30
+PASS thin-nine-sided intent 3 gap 0.01 valid 1 verified 1 V/F 40 30
+PASS tetrahedron intent 5 gap 0.1 valid 1 verified 1 V/F 24 18
+PASS moved-and-rotated intent 5 gap 0.075 valid 1 verified 1 V/F 24 18
+PASS heptagon intent 5 gap 0.5 valid 1 verified 1 V/F 24 18
+PASS thin-nine-sided intent 5 gap 0.01 valid 1 verified 1 V/F 24 18
+PASS reverse-pairs intent 3 gap 0.1 valid 1 verified 1 V/F 40 30
+PASS workpiece-limit intent 3 gap 0.1 valid 1 verified 1 V/F 40 30
+PASS non-panel-opcodes intent 2 gap 0.1 valid 1 verified 1 V/F 8 6
+PASS low-clearance intent 3 gap 0.009 valid 0 verified 0 V/F 0 0
+PASS high-clearance intent 3 gap 0.501 valid 0 verified 0 V/F 0 0
+PASS negative-clearance intent 3 gap -0.1 valid 0 verified 0 V/F 0 0
+PASS empty intent 3 gap 0.1 valid 0 verified 0 V/F 0 0
+PASS no-faces intent 3 gap 0.1 valid 0 verified 0 V/F 0 0
+PASS flat intent 3 gap 0.1 valid 0 verified 0 V/F 0 0
+PASS loose intent 3 gap 0.1 valid 0 verified 0 V/F 0 0
+PASS over-budget intent 3 gap 0.1 valid 0 verified 0 V/F 0 0
+PASS out-of-domain intent 3 gap 0.1 valid 0 verified 0 V/F 0 0
+PASS too-small intent 3 gap 0.1 valid 0 verified 0 V/F 0 0
+PASS empty-output intent 3 gap 0.1 valid 1 verified 0 V/F 0 0
+PASS missing-ends intent 3 gap 0.1 valid 1 verified 0 V/F 24 18
+PASS missing-base intent 3 gap 0.1 valid 1 verified 0 V/F 32 24
+PASS duplicate-pair intent 3 gap 0.1 valid 1 verified 0 V/F 40 30
+PASS duplicated-base intent 3 gap 0.1 valid 1 verified 0 V/F 16 12
+PASS wrong-intent intent 7 gap 0.1 valid 1 verified 0 V/F 8 6
+PASS moved-corner intent 3 gap 0.1 valid 1 verified 0 V/F 40 30
+PASS wrong-tags intent 3 gap 0.1 valid 1 verified 0 V/F 40 30
+PASS inverted-faces intent 3 gap 0.1 valid 1 verified 0 V/F 40 30
+PASS rail-clearance intent 3 gap 0.1 valid 1 verified 0 V/F 40 30
+PASS floating-end intent 3 gap 0.1 valid 1 verified 0 V/F 40 30
+PASS stale-clearance intent 3 gap 0.1 valid 1 verified 0 V/F 40 30
+PASS stale-scope intent 3 gap 0.1 valid 1 verified 0 V/F 40 30
+PASS 38 independent geometry and refusal checks
+Tray with transformed Object Info, dispatch and validation. 5 warmups, 20 trials.
+Median/p95 ms 2.903 3.692 series [2.824, 2.374, 2.908, 2.85, 3.077, 2.541, 3.692, 3.207, 3.214, 3.358, 2.434, 2.753, 4.611, 3.603, 3.102, 2.923, 2.885, 2.899, 2.821, 2.621]
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+
+Blender quit
