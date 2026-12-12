@@ -3,7 +3,7 @@ import sys, bpy
 
 root = Path(__file__).resolve().parent
 sys.path.insert(0, str(root))
-import fixtures, eyes, sensor, operations, agent, session, agent_screen, abi
+import studio, fixtures, eyes, sensor, operations, agent, session, agent_screen, abi
 
 
 def build():
@@ -11,7 +11,7 @@ def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version = 0
     scene = bpy.context.scene
-    scene.name = "Agent   /   Reference repair"
+    scene.name = "01   Reference repair"
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.scale_length = 1.0
     pairs = fixtures.install()
@@ -43,6 +43,7 @@ def build():
     bpy.data.texts.new("Firmware.asm").write(
         "# Typed measurement ROM\n" + abi.DIAGNOSTIC + "\n# Transformer policy ROM\n" + abi.POLICY
     )
+    o = studio.build()
     for g in bpy.data.node_groups:
         assert all(l.is_valid for l in g.links), g.name
     print(
@@ -54,7 +55,19 @@ def build():
     ev = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
     print("view", len(ev.vertices))
     assert len(ev.vertices) > 100
-    bpy.ops.wm.save_as_mainfile(filepath=str(root / "dist/BlenderAgent.blend"), compress=True)
+    print(
+        "Studio",
+        {
+            k.name: k.data[0].value
+            for k in ev.attributes
+            if k.name.startswith("ag_") and k.data_type == "INT"
+        },
+        flush=True,
+    )
+    assert ev.attributes["ag_status"].data[0].value == 1
+    bpy.ops.wm.save_as_mainfile(
+        filepath=str(root / "dist/BlenderAgent-Studio.blend"), compress=True
+    )
 
 
 if __name__ == "__main__":

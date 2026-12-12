@@ -1,58 +1,58 @@
 Blender 4.5.17 LTS 2f5ec98689b8 saved file
 Status codes: 1 verified edit, 2 refusal, 3 failed verification, 4 already clean.
 Single-run times include dependency graph work and are not isolated benchmarks.
-historic snap-only status 3 calls [3] target False original True ok False ms 3.537
-historic rules status 1 calls [2, 3, 4] target True original False ok True ms 3.497
-historic learned status 1 calls [1, 2, 3, 4, 5] target True original False ok True ms 108.607
-inset snap-only status 1 calls [3] target True original False ok True ms 20.598
-inset rules status 1 calls [3, 1, 1] target True original False ok True ms 3.415
-inset learned status 1 calls [1, 3, 5, 0, 0] target True original False ok True ms 99.455
-clean snap-only status 4 calls [3] target True original True ok True ms 19.202
-clean rules status 4 calls [1, 1, 1] target True original True ok True ms 3.251
-clean learned status 4 calls [1, 5, 0, 0, 0] target True original True ok True ms 60.81
-detached snap-only status 3 calls [3] target False original True ok False ms 24.697
-detached rules status 1 calls [3, 4, 1] target True original False ok True ms 3.787
-detached learned status 1 calls [1, 3, 4, 5, 0] target True original False ok True ms 110.514
-overlap snap-only status 2 calls [0] target False original True ok True ms 17.451
-overlap rules status 2 calls [0, 0, 0] target False original True ok True ms 2.289
-overlap learned status 2 calls [1, 6, 0, 0, 0] target False original True ok True ms 45.475
-translated snap-only status 3 calls [3] target False original True ok False ms 18.172
-translated rules status 1 calls [2, 3, 4] target True original False ok True ms 2.916
-translated learned status 1 calls [1, 2, 3, 4, 5] target True original False ok True ms 101.237
-rotated snap-only status 3 calls [3] target False original True ok False ms 18.648
-rotated rules status 1 calls [2, 3, 4] target True original False ok True ms 3.613
-rotated learned status 1 calls [1, 2, 3, 4, 5] target True original False ok True ms 121.85
-permuted snap-only status 3 calls [3] target False original True ok False ms 18.472
-permuted rules status 1 calls [2, 3, 4] target True original False ok True ms 3.187
-permuted learned status 1 calls [1, 2, 3, 4, 5] target True original False ok True ms 101.319
-independent-open-triangle snap-only status 3 calls [3] target False original True ok False ms 18.044
-independent-open-triangle rules status 1 calls [2, 3, 4] target True original False ok True ms 3.013
-independent-open-triangle learned status 1 calls [1, 2, 3, 4, 5] target True original False ok True ms 101.849
-relocated-inset snap-only status 1 calls [3] target True original False ok True ms 18.435
-relocated-inset rules status 1 calls [3, 1, 1] target True original False ok True ms 3.208
-relocated-inset learned status 1 calls [1, 3, 5, 0, 0] target True original False ok True ms 124.853
-pentagon-junction snap-only status 3 calls [3] target False original True ok False ms 21.344
-pentagon-junction rules status 1 calls [2, 3, 4] target True original False ok True ms 4.471
-pentagon-junction learned status 1 calls [1, 2, 3, 4, 5] target True original False ok True ms 104.114
-pentagon-detached snap-only status 3 calls [3] target False original True ok False ms 18.167
-pentagon-detached rules status 1 calls [3, 4, 1] target True original False ok True ms 3.406
-pentagon-detached learned status 1 calls [1, 3, 4, 5, 0] target True original False ok True ms 113.641
-pentagon-clean snap-only status 4 calls [3] target True original True ok True ms 19.559
-pentagon-clean rules status 4 calls [1, 1, 1] target True original True ok True ms 3.031
-pentagon-clean learned status 4 calls [1, 5, 0, 0, 0] target True original True ok True ms 47.64
-outside-snap-radius snap-only status 3 calls [3] target False original True ok False ms 19.508
-outside-snap-radius rules status 2 calls [0, 0, 0] target False original True ok True ms 2.205
-outside-snap-radius learned status 2 calls [1, 6, 0, 0, 0] target False original True ok True ms 53.638
-outside-domain snap-only status 2 calls [0] target False original True ok True ms 162.343
-outside-domain rules status 2 calls [0, 0, 0] target False original True ok True ms 11.476
-outside-domain learned status 2 calls [1, 6, 0, 0, 0] target False original True ok True ms 88.539
-miswired-face snap-only status 3 calls [3] target False original True ok True ms 22.967
-miswired-face rules status 3 calls [1, 1, 1] target False original True ok True ms 3.789
-miswired-face learned status 3 calls [1, 5, 0, 0, 0] target False original True ok True ms 51.796
+historic snap-only status 3 calls [3] target False original True ok False ms 5.852
+historic rules status 1 calls [2, 3, 4] target True original False ok True ms 5.334
+historic learned status 1 calls [1, 2, 3, 4, 5] target True original False ok True ms 116.029
+inset snap-only status 1 calls [3] target True original False ok True ms 7.268
+inset rules status 1 calls [3, 1, 1] target True original False ok True ms 6.364
+inset learned status 1 calls [1, 3, 5, 0, 0] target True original False ok True ms 110.063
+clean snap-only status 4 calls [3] target True original True ok True ms 5.914
+clean rules status 4 calls [1, 1, 1] target True original True ok True ms 6.888
+clean learned status 4 calls [1, 5, 0, 0, 0] target True original True ok True ms 49.844
+detached snap-only status 3 calls [3] target False original True ok False ms 8.057
+detached rules status 1 calls [3, 4, 1] target True original False ok True ms 7.838
+detached learned status 1 calls [1, 3, 4, 5, 0] target True original False ok True ms 121.857
+overlap snap-only status 2 calls [0] target False original True ok True ms 5.567
+overlap rules status 2 calls [0, 0, 0] target False original True ok True ms 4.603
+overlap learned status 2 calls [1, 6, 0, 0, 0] target False original True ok True ms 49.659
+translated snap-only status 3 calls [3] target False original True ok False ms 6.159
+translated rules status 1 calls [2, 3, 4] target True original False ok True ms 6.41
+translated learned status 1 calls [1, 2, 3, 4, 5] target True original False ok True ms 109.765
+rotated snap-only status 3 calls [3] target False original True ok False ms 5.772
+rotated rules status 1 calls [2, 3, 4] target True original False ok True ms 5.324
+rotated learned status 1 calls [1, 2, 3, 4, 5] target True original False ok True ms 112.682
+permuted snap-only status 3 calls [3] target False original True ok False ms 6.785
+permuted rules status 1 calls [2, 3, 4] target True original False ok True ms 8.212
+permuted learned status 1 calls [1, 2, 3, 4, 5] target True original False ok True ms 114.121
+independent-open-triangle snap-only status 3 calls [3] target False original True ok False ms 5.993
+independent-open-triangle rules status 1 calls [2, 3, 4] target True original False ok True ms 5.74
+independent-open-triangle learned status 1 calls [1, 2, 3, 4, 5] target True original False ok True ms 112.443
+relocated-inset snap-only status 1 calls [3] target True original False ok True ms 6.167
+relocated-inset rules status 1 calls [3, 1, 1] target True original False ok True ms 6.619
+relocated-inset learned status 1 calls [1, 3, 5, 0, 0] target True original False ok True ms 112.907
+pentagon-junction snap-only status 3 calls [3] target False original True ok False ms 6.859
+pentagon-junction rules status 1 calls [2, 3, 4] target True original False ok True ms 6.21
+pentagon-junction learned status 1 calls [1, 2, 3, 4, 5] target True original False ok True ms 120.587
+pentagon-detached snap-only status 3 calls [3] target False original True ok False ms 6.258
+pentagon-detached rules status 1 calls [3, 4, 1] target True original False ok True ms 6.917
+pentagon-detached learned status 1 calls [1, 3, 4, 5, 0] target True original False ok True ms 114.953
+pentagon-clean snap-only status 4 calls [3] target True original True ok True ms 6.222
+pentagon-clean rules status 4 calls [1, 1, 1] target True original True ok True ms 6.747
+pentagon-clean learned status 4 calls [1, 5, 0, 0, 0] target True original True ok True ms 61.455
+outside-snap-radius snap-only status 3 calls [3] target False original True ok False ms 7.29
+outside-snap-radius rules status 2 calls [0, 0, 0] target False original True ok True ms 5.693
+outside-snap-radius learned status 2 calls [1, 6, 0, 0, 0] target False original True ok True ms 59.975
+outside-domain snap-only status 2 calls [0] target False original True ok True ms 12.256
+outside-domain rules status 2 calls [0, 0, 0] target False original True ok True ms 8.043
+outside-domain learned status 2 calls [1, 6, 0, 0, 0] target False original True ok True ms 94.496
+miswired-face snap-only status 3 calls [3] target False original True ok True ms 20.276
+miswired-face rules status 3 calls [1, 1, 1] target False original True ok True ms 21.726
+miswired-face learned status 3 calls [1, 5, 0, 0, 0] target False original True ok True ms 82.109
 snap-only 7 / 16 overall 2 / 10 repairs
 rules 16 / 16 overall 10 / 10 repairs
 learned 16 / 16 overall 10 / 10 repairs
 Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
-Read blend: "<project>/dist/BlenderAgent.blend"
+Read blend: "<project>/dist/BlenderAgent-Studio.blend"
 
 Blender quit

@@ -1,5 +1,5 @@
 Blender 4.5.17 LTS 2f5ec98689b8
-Checking fresh build
+Checking saved groups BlenderAgent-Studio.blend
 PASS tetrahedron intent 2 gap 0.1 valid 1 verified 1 V/F 8 6
 PASS moved-and-rotated intent 2 gap 0.075 valid 1 verified 1 V/F 8 6
 PASS heptagon intent 2 gap 0.5 valid 1 verified 1 V/F 8 6
@@ -40,7 +40,8 @@ PASS stale-clearance intent 3 gap 0.1 valid 1 verified 0 V/F 40 30
 PASS stale-scope intent 3 gap 0.1 valid 1 verified 0 V/F 40 30
 PASS 38 independent geometry and refusal checks
 Tray with transformed Object Info, dispatch and validation. 5 warmups, 20 trials.
-Median/p95 ms 2.903 3.692 series [2.824, 2.374, 2.908, 2.85, 3.077, 2.541, 3.692, 3.207, 3.214, 3.358, 2.434, 2.753, 4.611, 3.603, 3.102, 2.923, 2.885, 2.899, 2.821, 2.621]
+Median/p95 ms 1.331 1.593 series [1.536, 1.458, 1.493, 1.548, 1.431, 1.593, 1.319, 1.283, 1.274, 1.26, 1.267, 1.225, 1.224, 1.237, 1.246, 1.595, 1.245, 1.555, 1.443, 1.343]
 Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+Read blend: "<project>/dist/BlenderAgent-Studio.blend"
 
 Blender quit

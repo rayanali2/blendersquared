@@ -251,6 +251,8 @@ def validate_host():
 
 
 def actions():
+    if "01   Reference repair" in bpy.data.scenes:
+        bpy.context.window.scene = bpy.data.scenes["01   Reference repair"]
     yield 1.0
     validate_host()
     initial = inspect()

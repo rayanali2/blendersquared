@@ -1,6 +1,7 @@
-graphs 53 nodes 5021
-view 4508
-Info: Saved as "BlenderAgent.blend"
+graphs 71 nodes 6377
+view 10942
+Studio {'ag_asset': 0, 'ag_loose': 0, 'ag_rim': 0, 'ag_intent': 3, 'ag_part': 0, 'ag_status': 1, 'ag_steps': 240, 'ag_reason': 0, 'ag_call1': 1, 'ag_call2': 7, 'ag_call3': 8, 'ag_call4': 9, 'ag_call5': 5}
+Info: Saved as "BlenderAgent-Studio.blend"
 Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
 
 Blender quit

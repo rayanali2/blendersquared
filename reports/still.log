@@ -1,0 +1,13 @@
+Make a shelf {'Call5': 0, 'Call4': 0, 'Call3': 5, 'Call2': 7, 'Call1': 1, 'Measure B': 1, 'Measure A': 120, 'Preview V': 8, 'Scope V': 20, 'Status': 1, 'Steps': 144, 'Intent': 2}
+Make a channel {'Call5': 0, 'Call4': 5, 'Call3': 8, 'Call2': 7, 'Call1': 1, 'Measure B': 3, 'Measure A': 120, 'Preview V': 24, 'Scope V': 20, 'Status': 1, 'Steps': 192, 'Intent': 5}
+Clean up these meshes {'Call5': 0, 'Call4': 5, 'Call3': 4, 'Call2': 10, 'Call1': 1, 'Measure B': 8, 'Measure A': 3, 'Preview V': 16, 'Scope V': 23, 'Status': 1, 'Steps': 192, 'Intent': 4}
+Please sing a song {'Call5': 0, 'Call4': 0, 'Call3': 0, 'Call2': 0, 'Call1': 0, 'Measure B': 0, 'Measure A': 120, 'Preview V': 20, 'Scope V': 20, 'Status': 2, 'Steps': 0, 'Intent': 0}
+Fit a tray around these objects {'Call5': 5, 'Call4': 9, 'Call3': 8, 'Call2': 7, 'Call1': 1, 'Measure B': 5, 'Measure A': 120, 'Preview V': 40, 'Scope V': 20, 'Status': 1, 'Steps': 240, 'Intent': 3}
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+Read blend: "<project>/dist/BlenderAgent-Studio.blend"
+Saved: '<project>/dist/studio.png'
+Time: 00:00.58 (Saving: 00:00.29)
+
+PASS Studio monitor labels, actual meshes and saved scene render
+
+Blender quit

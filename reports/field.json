@@ -10,7 +10,7 @@
     "matched": false,
     "unchanged": true,
     "correct": false,
-    "ms": 3.537
+    "ms": 5.852
   },
   {
     "case": "historic",
@@ -25,7 +25,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 3.497
+    "ms": 5.334
   },
   {
     "case": "historic",
@@ -42,7 +42,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 108.607
+    "ms": 116.029
   },
   {
     "case": "inset",
@@ -55,7 +55,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 20.598
+    "ms": 7.268
   },
   {
     "case": "inset",
@@ -70,7 +70,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 3.415
+    "ms": 6.364
   },
   {
     "case": "inset",
@@ -87,7 +87,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 99.455
+    "ms": 110.063
   },
   {
     "case": "clean",
@@ -100,7 +100,7 @@
     "matched": true,
     "unchanged": true,
     "correct": true,
-    "ms": 19.202
+    "ms": 5.914
   },
   {
     "case": "clean",
@@ -115,7 +115,7 @@
     "matched": true,
     "unchanged": true,
     "correct": true,
-    "ms": 3.251
+    "ms": 6.888
   },
   {
     "case": "clean",
@@ -132,7 +132,7 @@
     "matched": true,
     "unchanged": true,
     "correct": true,
-    "ms": 60.81
+    "ms": 49.844
   },
   {
     "case": "detached",
@@ -145,7 +145,7 @@
     "matched": false,
     "unchanged": true,
     "correct": false,
-    "ms": 24.697
+    "ms": 8.057
   },
   {
     "case": "detached",
@@ -160,7 +160,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 3.787
+    "ms": 7.838
   },
   {
     "case": "detached",
@@ -177,7 +177,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 110.514
+    "ms": 121.857
   },
   {
     "case": "overlap",
@@ -190,7 +190,7 @@
     "matched": false,
     "unchanged": true,
     "correct": true,
-    "ms": 17.451
+    "ms": 5.567
   },
   {
     "case": "overlap",
@@ -205,7 +205,7 @@
     "matched": false,
     "unchanged": true,
     "correct": true,
-    "ms": 2.289
+    "ms": 4.603
   },
   {
     "case": "overlap",
@@ -222,7 +222,7 @@
     "matched": false,
     "unchanged": true,
     "correct": true,
-    "ms": 45.475
+    "ms": 49.659
   },
   {
     "case": "translated",
@@ -235,7 +235,7 @@
     "matched": false,
     "unchanged": true,
     "correct": false,
-    "ms": 18.172
+    "ms": 6.159
   },
   {
     "case": "translated",
@@ -250,7 +250,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 2.916
+    "ms": 6.41
   },
   {
     "case": "translated",
@@ -267,7 +267,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 101.237
+    "ms": 109.765
   },
   {
     "case": "rotated",
@@ -280,7 +280,7 @@
     "matched": false,
     "unchanged": true,
     "correct": false,
-    "ms": 18.648
+    "ms": 5.772
   },
   {
     "case": "rotated",
@@ -295,7 +295,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 3.613
+    "ms": 5.324
   },
   {
     "case": "rotated",
@@ -312,7 +312,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 121.85
+    "ms": 112.682
   },
   {
     "case": "permuted",
@@ -325,7 +325,7 @@
     "matched": false,
     "unchanged": true,
     "correct": false,
-    "ms": 18.472
+    "ms": 6.785
   },
   {
     "case": "permuted",
@@ -340,7 +340,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 3.187
+    "ms": 8.212
   },
   {
     "case": "permuted",
@@ -357,7 +357,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 101.319
+    "ms": 114.121
   },
   {
     "case": "independent-open-triangle",
@@ -370,7 +370,7 @@
     "matched": false,
     "unchanged": true,
     "correct": false,
-    "ms": 18.044
+    "ms": 5.993
   },
   {
     "case": "independent-open-triangle",
@@ -385,7 +385,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 3.013
+    "ms": 5.74
   },
   {
     "case": "independent-open-triangle",
@@ -402,7 +402,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 101.849
+    "ms": 112.443
   },
   {
     "case": "relocated-inset",
@@ -415,7 +415,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 18.435
+    "ms": 6.167
   },
   {
     "case": "relocated-inset",
@@ -430,7 +430,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 3.208
+    "ms": 6.619
   },
   {
     "case": "relocated-inset",
@@ -447,7 +447,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 124.853
+    "ms": 112.907
   },
   {
     "case": "pentagon-junction",
@@ -460,7 +460,7 @@
     "matched": false,
     "unchanged": true,
     "correct": false,
-    "ms": 21.344
+    "ms": 6.859
   },
   {
     "case": "pentagon-junction",
@@ -475,7 +475,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 4.471
+    "ms": 6.21
   },
   {
     "case": "pentagon-junction",
@@ -492,7 +492,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 104.114
+    "ms": 120.587
   },
   {
     "case": "pentagon-detached",
@@ -505,7 +505,7 @@
     "matched": false,
     "unchanged": true,
     "correct": false,
-    "ms": 18.167
+    "ms": 6.258
   },
   {
     "case": "pentagon-detached",
@@ -520,7 +520,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 3.406
+    "ms": 6.917
   },
   {
     "case": "pentagon-detached",
@@ -537,7 +537,7 @@
     "matched": true,
     "unchanged": false,
     "correct": true,
-    "ms": 113.641
+    "ms": 114.953
   },
   {
     "case": "pentagon-clean",
@@ -550,7 +550,7 @@
     "matched": true,
     "unchanged": true,
     "correct": true,
-    "ms": 19.559
+    "ms": 6.222
   },
   {
     "case": "pentagon-clean",
@@ -565,7 +565,7 @@
     "matched": true,
     "unchanged": true,
     "correct": true,
-    "ms": 3.031
+    "ms": 6.747
   },
   {
     "case": "pentagon-clean",
@@ -582,7 +582,7 @@
     "matched": true,
     "unchanged": true,
     "correct": true,
-    "ms": 47.64
+    "ms": 61.455
   },
   {
     "case": "outside-snap-radius",
@@ -595,7 +595,7 @@
     "matched": false,
     "unchanged": true,
     "correct": false,
-    "ms": 19.508
+    "ms": 7.29
   },
   {
     "case": "outside-snap-radius",
@@ -610,7 +610,7 @@
     "matched": false,
     "unchanged": true,
     "correct": true,
-    "ms": 2.205
+    "ms": 5.693
   },
   {
     "case": "outside-snap-radius",
@@ -627,7 +627,7 @@
     "matched": false,
     "unchanged": true,
     "correct": true,
-    "ms": 53.638
+    "ms": 59.975
   },
   {
     "case": "outside-domain",
@@ -640,7 +640,7 @@
     "matched": false,
     "unchanged": true,
     "correct": true,
-    "ms": 162.343
+    "ms": 12.256
   },
   {
     "case": "outside-domain",
@@ -655,7 +655,7 @@
     "matched": false,
     "unchanged": true,
     "correct": true,
-    "ms": 11.476
+    "ms": 8.043
   },
   {
     "case": "outside-domain",
@@ -672,7 +672,7 @@
     "matched": false,
     "unchanged": true,
     "correct": true,
-    "ms": 88.539
+    "ms": 94.496
   },
   {
     "case": "miswired-face",
@@ -685,7 +685,7 @@
     "matched": false,
     "unchanged": true,
     "correct": true,
-    "ms": 22.967
+    "ms": 20.276
   },
   {
     "case": "miswired-face",
@@ -700,7 +700,7 @@
     "matched": false,
     "unchanged": true,
     "correct": true,
-    "ms": 3.789
+    "ms": 21.726
   },
   {
     "case": "miswired-face",
@@ -717,6 +717,6 @@
     "matched": false,
     "unchanged": true,
     "correct": true,
-    "ms": 51.796
+    "ms": 82.109
   }
 ]

@@ -88,6 +88,8 @@ def trans(obj, cmd):
 
 
 def run():
+    if "01   Reference repair" in bpy.data.scenes:
+        bpy.context.window.scene = bpy.data.scenes["01   Reference repair"]
     obj = bpy.data.objects["B2_State"]
     pairs = [bpy.data.objects["Historic tube  •  " + k] for k in ["Input", "Reference"]]
     assert trans(obj, 6) == [0, 3, 1]

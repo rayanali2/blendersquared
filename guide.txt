@@ -1,3 +1,12 @@
+BLENDER² AGENT   /   STUDIO
+02 Studio opens on a checked tray. Select Agent Studio in Object Mode.
+In Modifiers, edit Request. Try "Make a channel", "Build a shelf under the selection"
+or "Clean up these meshes". Edit Clearance in meters. Unhide Object A or B to move it.
+The model chooses a tool after each observation. Only supported English forms work.
+View 0 shows the monitor, 1 the verified working mesh, 2 the call log and 3 the inputs.
+Only apply the modifier in View 1 on a verified result. Use a copy. Inputs stay untouched.
+For comparison and repair choose 01 Reference repair in the scene selector.
+
 BLENDER²   AGENT   /   REFERENCE REPAIR
 Leave B2_State selected alone in Object Mode. Move the pointer over the 3D View.
 For every press use F3, AG Click, Return, then click the monitor.

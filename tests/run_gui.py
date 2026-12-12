@@ -189,7 +189,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--video", action="store_true", help="Also encode the screenshots with ffmpeg"
     )
-    parser.add_argument("--scene", type=Path, default=DIST / "BlenderAgent.blend")
+    parser.add_argument("--scene", type=Path, default=DIST / "BlenderAgent-Studio.blend")
     args = parser.parse_args()
     if not BIN:
         raise SystemExit("Set BLENDER to the executable for Blender 4.5.17 LTS")

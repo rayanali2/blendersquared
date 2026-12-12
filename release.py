@@ -15,7 +15,7 @@ for log in reports.glob("*.log"):
         s,
     )
     s = re.sub(r'/var/folders/[^"\n\']*/', "<temporary>/", s)
-    s = s.replace(str(root.parent.parent / "work/t3"), "<scratch>").replace(
+    s = s.replace(str(root.parent.parent / "work/t4"), "<scratch>").replace(
         str(root.parent), "<outputs>"
     )
     log.write_text(s)
