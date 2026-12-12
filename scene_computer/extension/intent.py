@@ -40,6 +40,13 @@ class Goal:
     gap: float = 0.0
 
     def center(self, src):
+        if self.anchors:
+            low, high = envelope(src, self.anchors)
+            return (
+                (low[0] + high[0]) / 2,
+                (low[1] + high[1]) / 2,
+                high[2] + self.gap + self.size[2] / 2,
+            )
         return plus(src[self.owner]["center"], self.offset)
 
 
@@ -123,6 +130,26 @@ class Intent:
                     "Loose points remain",
                 )
                 continue
+            if g.effect == "box":
+                # Read the actual input vertices, independently of the placement calculation.
+                points = [v for h in g.anchors for v in prior[h].xyz]
+                low, high = actual.bounds()
+                demand(
+                    len(actual.xyz) == 8
+                    and len(actual.faces) == 6
+                    and near(delta(high, low), g.size),
+                    "Wrong box dimensions",
+                )
+                for i in (0, 1):
+                    midpoint = (min(v[i] for v in points) + max(v[i] for v in points)) / 2
+                    demand(
+                        abs((low[i] + high[i]) / 2 - midpoint) <= EPS, "Box misses anchor centre"
+                    )
+                demand(
+                    abs(low[2] - max(v[2] for v in points) - g.gap) <= EPS,
+                    "Incorrect top clearance",
+                )
+                continue
             original = prior[g.owner]
             demand(
                 original.faces == actual.faces
@@ -184,6 +211,13 @@ def normalize(text):
 
 def subject(text, src):
     text = re.sub(r"^(?:only |just )?(?:the )?", "", text)
+    m = re.fullmatch(r"(leftmost|rightmost)(?: selected)?(?: object| mesh| part)?", text)
+    if m:
+        coord = {k: o["center"][0] for k, o in src.items()}
+        edge = (min if m[1] == "leftmost" else max)(coord.values())
+        ids = [k for k, v in coord.items() if abs(v - edge) < EPS]
+        demand(len(ids) == 1, "World X tie. Specify an object name")
+        return ids[0]
     if text in ("it", "this", "object", "selection", "selected object", "selected mesh"):
         demand(len(src) == 1, "Specify one object")
         return next(iter(src))
@@ -205,6 +239,92 @@ def displacement(s):
     return tuple(value if axis == direction[-1] else 0.0 for axis in "xyz")
 
 
+def envelope(src, ids):
+    return (
+        tuple(min(src[k]["min"][i] for k in ids) for i in range(3)),
+        tuple(max(src[k]["max"][i] for k in ids) for i in range(3)),
+    )
+
+
+def construction(body, src):
+    # Resolve anchors, count and distances separately. Never infer permission to
+    # transform an anchor merely because its name occurs in the request.
+    names = [o["name"].casefold() for o in src.values()]
+    demand(len(names) == len(set(names)), "Object names collide")
+    if re.search(r"\b(lid|cover|panel)\b", body):
+        demand(
+            "footprint" in body
+            and re.search(r"\b(combined|selection|both|shared|selected)\b", body),
+            "Specify combined footprint",
+        )
+        demand(
+            re.search(r"\b(flush|resting|rest)\b", body)
+            and re.search(r"\b(over|highest|top|above)\b", body),
+            "Specify top contact",
+        )
+        lengths = re.findall(LENGTH, body)
+        demand(len(lengths) == 1 and "thick" in body, "Specify one lid thickness")
+        words = re.sub(LENGTH, "", body)
+        allowed = set(
+            "a an the put add make build fit create give these blocks shared rectangular lid cover panel box over across their of combined footprint it thick thickness and rest resting flush on highest point top both selected objects meshes spanning as wide deep selection above that fits entire full match".split()
+        )
+        demand(
+            set(re.findall(r"[\w+-]+", words)) <= allowed and not re.search(r"\d", words),
+            "Unresolved lid constraints",
+        )
+        lo, hi = envelope(src, tuple(src))
+        return Intent(
+            (Goal("box", 0, size=(*delta(hi, lo)[:2], metres(lengths[0])), anchors=tuple(src)),)
+        )
+    number = rf"({LENGTH})"
+    m = re.fullmatch(
+        rf"(?:make|create|build|add) (a|one|two|2) (?:separate )?{number} cubes?[, ]+(.+)", body
+    )
+    demand(m, "Specify cube count and edge length")
+    count, size, tail = m.groups()
+    edge = metres(size)
+    references = []
+    gap = re.fullmatch(
+        rf"above each (?:selected )?(?:object|mesh) with a {number} gap above its top", tail
+    )
+    if gap:
+        demand(count in ("one", "a"), "Specify one cube per anchor")
+        references = [(k, metres(gap[1])) for k in src]
+    else:
+        clauses = tail.split(". ")
+        demand(len(clauses) <= 2, "Unresolved cube instructions")
+        for part in clauses[0].split(" and "):
+            a = re.fullmatch(rf"(?:one )?{number} above (.+?)(?:'s top)?", part)
+            demand(a, "Specify reference and clearance")
+            references.append((subject(a[2], src), metres(a[1])))
+        demand(len(references) == (2 if count in ("two", "2") else 1), "Cube count mismatch")
+        if len(clauses) == 2:
+            check = re.fullmatch(
+                rf"the bottom of each cube should be {number} above its object", clauses[1]
+            )
+            demand(
+                check and all(metres(check[1]) == x for _, x in references), "Conflicting clearance"
+            )
+    demand(len({k for k, x in references}) == len(references), "Repeated reference")
+    return Intent(
+        tuple(Goal("box", 0, size=(edge,) * 3, anchors=(k,), gap=x) for k, x in references)
+    )
+
+
+def copies(body, src):
+    m = re.fullmatch(r"(?:make|create|add) (?:two|2) (?:new )?copies of (.+?)\. (.+)", body)
+    if not m:
+        m = re.fullmatch(r"duplicate (.+?) twice[.,] (.+)", body)
+    demand(m, "Specify a source and offsets for both copies")
+    owner = subject(m[1], src)
+    specs = re.split(r" and (?:the )?other (?:copy )?", m[2])
+    demand(len(specs) == 2, "Need two offsets")
+    specs[0] = re.sub(r"^(?:move|place|offset) one copy ", "", specs[0])
+    offsets = tuple(displacement(x) for x in specs)
+    demand(not near(*offsets), "Coincident copies need clarification")
+    return Intent(tuple(Goal("duplicate", owner, x) for x in offsets))
+
+
 def parse(text, src):
     text = normalize(text)
     demand(
@@ -224,6 +344,18 @@ def parse(text, src):
             held = set(src)
         elif m[1] not in ("the other", "the rest", "everything else"):
             held = {subject(m[1], src)}
+    if re.search(r"\b(duplicate|copies)\b", body):
+        return copies(body, src)
+    if re.search(r"\b(lid|cover|panel|cubes?)\b", body) and not body.startswith(
+        ("move ", "scale ", "lift ", "lower ", "translate ", "raise ")
+    ):
+        return construction(body, src)
+    if re.fullmatch(
+        r"(?:if (?:either|any) (?:part|mesh|object) has loose (?:points|vertices), )?prune (?:only that part|loose points|loose vertices)(?:[.] otherwise make no changes)?",
+        body,
+    ):
+        demand(not held, "Conflicting preservation clause")
+        return Intent(tuple(Goal("prune", k) for k, o in src.items() if o["loose"]))
     m = re.fullmatch(
         r"(move|translate|lift|raise|lower) (.+?) ((?:up |down |by |left |right |along |[+.-]?\d).*)",
         body,

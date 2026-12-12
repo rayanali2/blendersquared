@@ -49,3 +49,35 @@ s.discard()
 print(
     "PASS wrong axis, owner, original edit, unsupported creation, extra box, premature Accept and changed program"
 )
+
+for i, program in [
+    (
+        3,
+        [
+            call("duplicate", 1),
+            call("move", 3, vector=[4, 0, 0]),
+            call("duplicate", 1),
+            call("move", 4, vector=[-4, 0, 0]),
+        ],
+    ),
+    (
+        4,
+        [
+            call("box", vector=[0.5] * 3),
+            call("box", vector=[0.5] * 3),
+            call("move", 3, vector=[-1, 0, 3.25]),
+            call("move", 4, vector=[1, 0, 3.25]),
+        ],
+    ),
+]:
+    s = Session(C)
+    s.request = FOCUSED[i].text
+    for c in program:
+        assert s.execute(call("accept"))["code"] == "INTENT"
+        result = s.execute(c)
+        assert result["code"] == "OK", (c, result)
+    assert s.execute(program[0])["code"] == "INTENT"
+    assert s.execute(call("accept"))["code"] == "OK"
+    assert before == freeze()
+    s.discard()
+print("PASS identical allocations, premature completion, count ceiling and measured anchor checks")
