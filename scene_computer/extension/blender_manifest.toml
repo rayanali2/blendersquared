@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+id = "blender_squared_bridge"
+version = "0.2.0"
+name = "Blender² Scene Computer"
+tagline = "Plan locally and execute checked edits in Geometry Nodes"
+maintainer = "Blender² contributors"
+type = "add-on"
+tags = ["3D View", "Mesh", "Modeling"]
+blender_version_min = "4.5.17"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+network = "Send scoped requests to a local loopback model"
+files = "Load the included Geometry Nodes computer"

@@ -1,0 +1,6 @@
+.local-model/
+dist/
+reports/
+extension/bridge.blend
+*.log
+.venv/
