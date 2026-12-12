@@ -1,12 +1,12 @@
-# Blender² Scene Computer
+# Blender² Scene Computer 0.4
 
-Ask for an edit on selected meshes, check its measured effect on the Blender² monitor, then apply or discard it. A local Qwen model chooses actions. The Geometry Nodes computer runs them.
+Ask for changes to selected meshes in your own words. A local Qwen model proposes the work and chooses tools. Blender’s Geometry Nodes computer runs the geometry program and draws the before-and-after monitor. You check the targets and decide whether to apply it.
 
-This optional extension builds separately from [the native application at the repository root](../README.md). [Test results and limitations](EVALUATION.md) · [Source and licenses](PROVENANCE.md)
+[Executed tests](EVALUATION.md) · [Contract and limits](docs/contract.md) · [Source and licenses](PROVENANCE.md) · [Original native application](../README.md)
 
-## Try it
+## Install and try it
 
-Use **Blender 4.5.17 LTS**. From the repository root, put the Blender executable on your PATH or set `BLENDER` to its absolute path. The first two commands after changing directories compile the node groups and bundle the extension.
+Use **Blender 4.5.17 LTS**. Put its executable on PATH or set the environment variable `BLENDER` to the executable. From the repository root run the following in a terminal. If you received a built ZIP, skip the two build commands.
 
 ```sh
 cd scene_computer
@@ -15,38 +15,28 @@ python3 package_extension.py
 bash local_model.sh
 ```
 
-Leave the last command running in its own terminal. On Apple silicon it downloads and checks llama.cpp and about 2.5 GB of model weights on first use. Set `B2_RUNTIME` to reuse an existing cache. On other systems supply a compatible llama-server and the [same model](PROVENANCE.md) yourself. Only Apple silicon was tested here.
+Leave the terminal open. On Apple silicon the launcher fetches llama.cpp and around 2.5 GB of model weights once and checks both hashes. Set `B2_RUNTIME` to reuse an existing cache. On other platforms supply compatible binaries and the [same model](PROVENANCE.md) yourself. Only Apple silicon was tested.
 
 ```sh
 llama-server -m qwen.gguf -a blender-local --host 127.0.0.1 --port 8088 -c 8192 -np 1 --jinja --reasoning off --no-webui
 ```
 
-1. In Blender, open **Preferences → Add-ons → Install from Disk**. Choose `dist/blender_squared_bridge-0.3.0.zip` and enable Blender² Scene Computer.
-2. Start a new General file. In Object Mode, select only the default Cube. Open the 3D Viewport sidebar with **N** and choose **Blender²**.
-3. Enter **Move Cube up 0.35 m** and click **Run**. Check that the preview says **+0.35** on world Z. Try **Scale Cube by 2** with **Update preview** to extend the pending program.
-4. **Discard** leaves the inputs alone. **Apply** commits the evaluated mesh. Use Blender Undo to undo the commit. Save a pending preview and choose **Restore preview** after reopening to replay it with revision checks.
+1. In Blender open **Preferences → Add-ons → Install from Disk**. Install and enable `dist/blender_squared_bridge-0.4.0.zip`.
+2. In Object Mode select one to four small meshes. Open the **N** sidebar in the 3D Viewport and choose **Blender²**. Use the default `blender-local` model and port 8088.
+3. Enter a request and click **Run**. Try “Move Cube up 0.35 m” in a default file. With several meshes try “I need a 12 cm thick shelf matching the full footprint of the selection. Allow 30 cm of air between its underside and the tallest piece.”
+4. Check the interpreted owners, preserved inputs, offsets and sizes. **Program and CPU** shows the accepted instructions, bindings, cycles and measured vertex counts. The latest calls also include failed attempts. Toggle **Show monitor** to inspect the wire preview in the scene.
+5. Choose **Apply**, **Discard**, or enter a follow-up with **Update preview**. Use Undo after applying. A pending preview saved in this version can be replayed with **Restore preview** after reopening. Replay runs without a language server. To generate a new plan start the server again.
 
-For a second example select two boxes with different heights. Try **Fit a 0.4 m thick cover flush on top of both selected objects, spanning their combined footprint.** The bottom of the cover should meet the higher top surface. Change that object's height and run again.
-
-## How a request becomes a mesh
+## What runs where
 
 ```text
-selection → native measurements → request constraints → permitted actions
-                                      ↑                       ↓
-                             measured result ← GN VM ← local Qwen choice
-                                      ↓
-                         independent checks → monitor → Apply and replay
+Selected meshes → GN sensor → raw request + evidence → local Qwen
+                                 ↑                        ↓
+                       measured tool result ← VM ← checked effect plan
+                                                ↓
+                    world-space checks → preview → consent → replay → mesh
 ```
 
-* [Intent](extension/intent.py) resolves a bounded English vocabulary against measured objects before inference. It fixes allowed owners, count, offsets, anchors and protected inputs. Leftmost and rightmost use world X bounds centres. Up is world +Z. Distances use metres, cm or mm.
-* [Planner](extension/planner.py) asks the loopback model to pick an operation and a goal alias from the pending effects. It can inspect, refuse or propose completion. Numeric arguments come from measured geometry and the request. Repeating an allocation is legal when it serves a new goal. An unchanged observation and repeated call stop the turn.
-* [Bridge](extension/bridge.py) sends typed instructions to the [node computer](build_bridge.py). It reads evaluated meshes and execution attributes after each call. Before accepting it checks world vertices, topology, ownership and goal-specific postconditions. Apply validates the scene revision and program digest, reruns the program and compares output to the reviewed preview before writing.
-* [Panel](extension/__init__.py) shows the proposed changes and execution evidence. The extension runs Python for orchestration and commits. Language inference runs in llama.cpp. The modifier executes the geometry operations.
+[The host](extension/planner.py) asks for typed steps, checks them against the selection, then asks the model which remaining action to take after each result. [The VM](build_bridge.py) can inspect, measure, transform, create, join and repair geometry. [The bridge](extension/bridge.py) compares the evaluated result against the approved constraints and rechecks the scene revision. Only an explicit Apply writes mesh data.
 
-## Scope
-
-Use one to four small meshes with faces. Each evaluated input is limited to 4,096 vertices, 4,096 faces and 16,384 corners. Edit plain local meshes. Objects with parents, modifiers, linked data, shape keys or other dependencies can be read-only. The preview holds up to 16 instructions across turns. Each turn allows up to ten model replies. Old preview formats need to be discarded and run again.
-
-Supported forms include named and spatial moves, uniform scale, two offset copies, covers, cubes above anchors, loose-point cleanup, coincident-point weld and constrained matching against a reference. Some independent edits can share a request. See the [exact test sentences](tests/semantic_cases.py). Ambiguous phrasing can lead to refusal. Bevel, join and modifier authoring remain unsupported. Review the resolved change before applying.
-
-Use a trusted local service. The model receives request text, selected object metadata, measurements and recent turns on loopback. Saved scenes may retain requests, history, traces and pending programs. Keep private scenes and raw reports out of version control.
+The model can still misinterpret a request. Read the proposal, especially on multi-object edits. Unsupported operations include destructive joins, bevel, modifier authoring, rotation and arbitrary scripting. This extension uses Python and local inference. The earlier native transformer is a separate research build.
