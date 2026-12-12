@@ -2,7 +2,7 @@
 # Fetch an immutable, verified local stack. Neither asset is included in the ZIP.
 set -euo pipefail
 if [[ "$(uname -sm)" != "Darwin arm64" ]]; then
-  echo "This installer targets Apple silicon. See docs/host.md for other platforms." >&2
+  echo "This installer targets Apple silicon. See scene_computer/README.md for other platforms." >&2
   exit 1
 fi
 cache="${B2_RUNTIME:-$PWD/.local-model}"
