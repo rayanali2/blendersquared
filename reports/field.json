@@ -1,0 +1,722 @@
+[
+  {
+    "case": "historic",
+    "mode": "snap-only",
+    "expected": 1,
+    "status": 3,
+    "calls": [
+      3
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": false,
+    "ms": 3.537
+  },
+  {
+    "case": "historic",
+    "mode": "rules",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      2,
+      3,
+      4
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 3.497
+  },
+  {
+    "case": "historic",
+    "mode": "learned",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 108.607
+  },
+  {
+    "case": "inset",
+    "mode": "snap-only",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      3
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 20.598
+  },
+  {
+    "case": "inset",
+    "mode": "rules",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      3,
+      1,
+      1
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 3.415
+  },
+  {
+    "case": "inset",
+    "mode": "learned",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      1,
+      3,
+      5,
+      0,
+      0
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 99.455
+  },
+  {
+    "case": "clean",
+    "mode": "snap-only",
+    "expected": 4,
+    "status": 4,
+    "calls": [
+      3
+    ],
+    "matched": true,
+    "unchanged": true,
+    "correct": true,
+    "ms": 19.202
+  },
+  {
+    "case": "clean",
+    "mode": "rules",
+    "expected": 4,
+    "status": 4,
+    "calls": [
+      1,
+      1,
+      1
+    ],
+    "matched": true,
+    "unchanged": true,
+    "correct": true,
+    "ms": 3.251
+  },
+  {
+    "case": "clean",
+    "mode": "learned",
+    "expected": 4,
+    "status": 4,
+    "calls": [
+      1,
+      5,
+      0,
+      0,
+      0
+    ],
+    "matched": true,
+    "unchanged": true,
+    "correct": true,
+    "ms": 60.81
+  },
+  {
+    "case": "detached",
+    "mode": "snap-only",
+    "expected": 1,
+    "status": 3,
+    "calls": [
+      3
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": false,
+    "ms": 24.697
+  },
+  {
+    "case": "detached",
+    "mode": "rules",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      3,
+      4,
+      1
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 3.787
+  },
+  {
+    "case": "detached",
+    "mode": "learned",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      1,
+      3,
+      4,
+      5,
+      0
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 110.514
+  },
+  {
+    "case": "overlap",
+    "mode": "snap-only",
+    "expected": 2,
+    "status": 2,
+    "calls": [
+      0
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": true,
+    "ms": 17.451
+  },
+  {
+    "case": "overlap",
+    "mode": "rules",
+    "expected": 2,
+    "status": 2,
+    "calls": [
+      0,
+      0,
+      0
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": true,
+    "ms": 2.289
+  },
+  {
+    "case": "overlap",
+    "mode": "learned",
+    "expected": 2,
+    "status": 2,
+    "calls": [
+      1,
+      6,
+      0,
+      0,
+      0
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": true,
+    "ms": 45.475
+  },
+  {
+    "case": "translated",
+    "mode": "snap-only",
+    "expected": 1,
+    "status": 3,
+    "calls": [
+      3
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": false,
+    "ms": 18.172
+  },
+  {
+    "case": "translated",
+    "mode": "rules",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      2,
+      3,
+      4
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 2.916
+  },
+  {
+    "case": "translated",
+    "mode": "learned",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 101.237
+  },
+  {
+    "case": "rotated",
+    "mode": "snap-only",
+    "expected": 1,
+    "status": 3,
+    "calls": [
+      3
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": false,
+    "ms": 18.648
+  },
+  {
+    "case": "rotated",
+    "mode": "rules",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      2,
+      3,
+      4
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 3.613
+  },
+  {
+    "case": "rotated",
+    "mode": "learned",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 121.85
+  },
+  {
+    "case": "permuted",
+    "mode": "snap-only",
+    "expected": 1,
+    "status": 3,
+    "calls": [
+      3
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": false,
+    "ms": 18.472
+  },
+  {
+    "case": "permuted",
+    "mode": "rules",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      2,
+      3,
+      4
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 3.187
+  },
+  {
+    "case": "permuted",
+    "mode": "learned",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 101.319
+  },
+  {
+    "case": "independent-open-triangle",
+    "mode": "snap-only",
+    "expected": 1,
+    "status": 3,
+    "calls": [
+      3
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": false,
+    "ms": 18.044
+  },
+  {
+    "case": "independent-open-triangle",
+    "mode": "rules",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      2,
+      3,
+      4
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 3.013
+  },
+  {
+    "case": "independent-open-triangle",
+    "mode": "learned",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 101.849
+  },
+  {
+    "case": "relocated-inset",
+    "mode": "snap-only",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      3
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 18.435
+  },
+  {
+    "case": "relocated-inset",
+    "mode": "rules",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      3,
+      1,
+      1
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 3.208
+  },
+  {
+    "case": "relocated-inset",
+    "mode": "learned",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      1,
+      3,
+      5,
+      0,
+      0
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 124.853
+  },
+  {
+    "case": "pentagon-junction",
+    "mode": "snap-only",
+    "expected": 1,
+    "status": 3,
+    "calls": [
+      3
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": false,
+    "ms": 21.344
+  },
+  {
+    "case": "pentagon-junction",
+    "mode": "rules",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      2,
+      3,
+      4
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 4.471
+  },
+  {
+    "case": "pentagon-junction",
+    "mode": "learned",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 104.114
+  },
+  {
+    "case": "pentagon-detached",
+    "mode": "snap-only",
+    "expected": 1,
+    "status": 3,
+    "calls": [
+      3
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": false,
+    "ms": 18.167
+  },
+  {
+    "case": "pentagon-detached",
+    "mode": "rules",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      3,
+      4,
+      1
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 3.406
+  },
+  {
+    "case": "pentagon-detached",
+    "mode": "learned",
+    "expected": 1,
+    "status": 1,
+    "calls": [
+      1,
+      3,
+      4,
+      5,
+      0
+    ],
+    "matched": true,
+    "unchanged": false,
+    "correct": true,
+    "ms": 113.641
+  },
+  {
+    "case": "pentagon-clean",
+    "mode": "snap-only",
+    "expected": 4,
+    "status": 4,
+    "calls": [
+      3
+    ],
+    "matched": true,
+    "unchanged": true,
+    "correct": true,
+    "ms": 19.559
+  },
+  {
+    "case": "pentagon-clean",
+    "mode": "rules",
+    "expected": 4,
+    "status": 4,
+    "calls": [
+      1,
+      1,
+      1
+    ],
+    "matched": true,
+    "unchanged": true,
+    "correct": true,
+    "ms": 3.031
+  },
+  {
+    "case": "pentagon-clean",
+    "mode": "learned",
+    "expected": 4,
+    "status": 4,
+    "calls": [
+      1,
+      5,
+      0,
+      0,
+      0
+    ],
+    "matched": true,
+    "unchanged": true,
+    "correct": true,
+    "ms": 47.64
+  },
+  {
+    "case": "outside-snap-radius",
+    "mode": "snap-only",
+    "expected": 2,
+    "status": 3,
+    "calls": [
+      3
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": false,
+    "ms": 19.508
+  },
+  {
+    "case": "outside-snap-radius",
+    "mode": "rules",
+    "expected": 2,
+    "status": 2,
+    "calls": [
+      0,
+      0,
+      0
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": true,
+    "ms": 2.205
+  },
+  {
+    "case": "outside-snap-radius",
+    "mode": "learned",
+    "expected": 2,
+    "status": 2,
+    "calls": [
+      1,
+      6,
+      0,
+      0,
+      0
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": true,
+    "ms": 53.638
+  },
+  {
+    "case": "outside-domain",
+    "mode": "snap-only",
+    "expected": 2,
+    "status": 2,
+    "calls": [
+      0
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": true,
+    "ms": 162.343
+  },
+  {
+    "case": "outside-domain",
+    "mode": "rules",
+    "expected": 2,
+    "status": 2,
+    "calls": [
+      0,
+      0,
+      0
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": true,
+    "ms": 11.476
+  },
+  {
+    "case": "outside-domain",
+    "mode": "learned",
+    "expected": 2,
+    "status": 2,
+    "calls": [
+      1,
+      6,
+      0,
+      0,
+      0
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": true,
+    "ms": 88.539
+  },
+  {
+    "case": "miswired-face",
+    "mode": "snap-only",
+    "expected": 3,
+    "status": 3,
+    "calls": [
+      3
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": true,
+    "ms": 22.967
+  },
+  {
+    "case": "miswired-face",
+    "mode": "rules",
+    "expected": 3,
+    "status": 3,
+    "calls": [
+      1,
+      1,
+      1
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": true,
+    "ms": 3.789
+  },
+  {
+    "case": "miswired-face",
+    "mode": "learned",
+    "expected": 3,
+    "status": 3,
+    "calls": [
+      1,
+      5,
+      0,
+      0,
+      0
+    ],
+    "matched": false,
+    "unchanged": true,
+    "correct": true,
+    "ms": 51.796
+  }
+]

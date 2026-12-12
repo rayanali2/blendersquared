@@ -82,25 +82,3 @@ def hero(scene):
         scene.collection.objects.link(ob)
         ob.location = position
         ob.rotation_euler = (Vector(aim) - ob.location).to_track_quat("-Z", "Y").to_euler()
-
-
-if __name__ == "__main__":
-    folder = Path(__file__).resolve().parent / "dist"
-    bpy.ops.wm.open_mainfile(
-        filepath=str(folder / "BlenderComputer-Slice2.blend"), use_scripts=False
-    )
-    scene = bpy.context.scene
-    carrier = bpy.data.objects["B2_State"]
-    source = carrier.data
-    print(
-        "Actual CPU trace",
-        {a.name: a.data[0].value for a in source.attributes if a.name.startswith("bc_")},
-    )
-    assert source.attributes["bc_steps"].data[0].value > 0
-    projected = carrier.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
-    assert "bc_metric" in projected.attributes
-    for filename in ("preview.png", "hero.png"):
-        if filename == "hero.png":
-            hero(scene)
-        scene.render.filepath = str(folder / filename)
-        bpy.ops.render.render(write_still=True)

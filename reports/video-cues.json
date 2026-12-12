@@ -1,142 +1,147 @@
 [
   {
-    "shot": "close",
+    "shot": "tube-applied",
     "start": 0.0,
-    "duration": 1.72
+    "duration": 2.4
   },
   {
-    "shot": "search",
-    "start": 1.72,
-    "duration": 1.28
-  },
-  {
-    "shot": "program-1-prompt",
-    "start": 3.0,
-    "duration": 1.2
-  },
-  {
-    "shot": "program-1-boot",
-    "start": 4.2,
-    "duration": 1.72
-  },
-  {
-    "shot": "program-1-edit-A",
-    "start": 5.92,
-    "duration": 1.48
-  },
-  {
-    "shot": "program-1-edit-B",
-    "start": 7.4,
+    "shot": "close",
+    "start": 2.4,
     "duration": 1.6
   },
   {
-    "shot": "program-2-prompt",
-    "start": 9.0,
-    "duration": 2.0
+    "shot": "search",
+    "start": 4.0,
+    "duration": 1.0
   },
   {
-    "shot": "cpu-8",
+    "shot": "tube-preview",
+    "start": 5.0,
+    "duration": 3.4
+  },
+  {
+    "shot": "tube-applied",
+    "start": 8.4,
+    "duration": 1.6
+  },
+  {
+    "shot": "tube-undo",
+    "start": 10.0,
+    "duration": 1.0
+  },
+  {
+    "shot": "tube-reapplied",
     "start": 11.0,
-    "duration": 0.72
-  },
-  {
-    "shot": "cpu-16",
-    "start": 11.72,
-    "duration": 0.8
-  },
-  {
-    "shot": "cpu-64",
-    "start": 12.52,
-    "duration": 0.8
-  },
-  {
-    "shot": "cpu-112",
-    "start": 13.32,
-    "duration": 0.8
-  },
-  {
-    "shot": "cpu-160",
-    "start": 14.12,
-    "duration": 0.8
-  },
-  {
-    "shot": "cpu-208",
-    "start": 14.92,
-    "duration": 0.8
-  },
-  {
-    "shot": "cpu-224",
-    "start": 15.72,
-    "duration": 0.88
-  },
-  {
-    "shot": "cpu-227",
-    "start": 16.6,
-    "duration": 1.2
-  },
-  {
-    "shot": "program-2-prompt",
-    "start": 17.8,
-    "duration": 0.2
-  },
-  {
-    "shot": "program-2-boot",
-    "start": 18.0,
-    "duration": 1.76
-  },
-  {
-    "shot": "program-2-edit-A",
-    "start": 19.76,
-    "duration": 1.56
-  },
-  {
-    "shot": "program-2-edit-B",
-    "start": 21.32,
-    "duration": 1.68
+    "duration": 1.0
   },
   {
     "shot": "resume-close",
-    "start": 23.0,
+    "start": 12.0,
+    "duration": 1.0
+  },
+  {
+    "shot": "tube-reset",
+    "start": 13.0,
+    "duration": 1.0
+  },
+  {
+    "shot": "gap-input",
+    "start": 14.0,
     "duration": 1.2
   },
   {
-    "shot": "reopened-edited",
-    "start": 24.2,
-    "duration": 1.8
+    "shot": "gap-preview",
+    "start": 15.2,
+    "duration": 2.12
+  },
+  {
+    "shot": "gap-applied",
+    "start": 17.32,
+    "duration": 1.68
+  },
+  {
+    "shot": "clean-input",
+    "start": 19.0,
+    "duration": 0.88
+  },
+  {
+    "shot": "clean-preview",
+    "start": 19.88,
+    "duration": 1.48
+  },
+  {
+    "shot": "clean-blocked",
+    "start": 21.36,
+    "duration": 0.64
+  },
+  {
+    "shot": "ambiguous-input",
+    "start": 22.0,
+    "duration": 1.0
+  },
+  {
+    "shot": "ambiguous-preview",
+    "start": 23.0,
+    "duration": 1.72
+  },
+  {
+    "shot": "ambiguous-blocked",
+    "start": 24.72,
+    "duration": 0.88
+  },
+  {
+    "shot": "recovery-input",
+    "start": 25.6,
+    "duration": 0.8
+  },
+  {
+    "shot": "recovery-preview",
+    "start": 26.4,
+    "duration": 1.6
+  },
+  {
+    "shot": "recovery-applied",
+    "start": 28.0,
+    "duration": 1.0
   },
   {
     "shot": "orbit-00",
-    "start": 26.0,
+    "start": 29.0,
     "duration": 1.92
   },
   {
     "shot": "oblique",
-    "start": 27.92,
+    "start": 30.92,
     "duration": 0.68
   },
   {
     "shot": "reveal",
-    "start": 28.6,
+    "start": 31.6,
     "duration": 1.4
+  },
+  {
+    "shot": "AG-Observe-ROM",
+    "start": 33.0,
+    "duration": 1.12
   },
   {
     "shot": "BC-Tensor-CPU",
-    "start": 30.0,
-    "duration": 1.4
+    "start": 34.12,
+    "duration": 1.28
   },
   {
-    "shot": "BC-Attention",
-    "start": 31.4,
-    "duration": 1.4
+    "shot": "AG-Agent",
+    "start": 35.4,
+    "duration": 1.32
   },
   {
-    "shot": "BC-Command",
-    "start": 32.8,
-    "duration": 1.2
+    "shot": "AG-Verify",
+    "start": 36.72,
+    "duration": 1.28
   },
   {
     "shot": "reveal",
-    "start": 34.0,
+    "start": 38.0,
     "duration": 2.0
   }
 ]

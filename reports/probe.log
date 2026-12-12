@@ -1,0 +1,8 @@
+0 {'Valid': 1, 'Branch': 1, 'Delta': 90, 'Unique': 1, 'Hits': 2, 'X': 0, 'Y': 0, 'Z': 1000, 'V': 10, 'E': 17, 'F': 6, 'Islands': 1, 'Boundary': 12, 'Handle': 1, 'Phase': 1, 'Intent': 1} 1 [1, 2, 0, 0, 232]
+1 {'Valid': 1, 'Branch': 0, 'Delta': 160, 'Unique': 1, 'Hits': 2, 'X': -250, 'Y': 0, 'Z': 1000, 'V': 12, 'E': 18, 'F': 6, 'Islands': 2, 'Boundary': 12, 'Handle': 1, 'Phase': 1, 'Intent': 1} 1 [0, 2, 6, 0, 232]
+2 {'Valid': 1, 'Branch': 0, 'Delta': 0, 'Unique': 1, 'Hits': 0, 'X': 0, 'Y': 0, 'Z': 0, 'V': 12, 'E': 18, 'F': 6, 'Islands': 2, 'Boundary': 12, 'Handle': 1, 'Phase': 1, 'Intent': 1} 1 [0, 0, 0, 0, 0]
+3 {'Valid': 1, 'Branch': 0, 'Delta': 120, 'Unique': 1, 'Hits': 4, 'X': -545, 'Y': -370, 'Z': 1000, 'V': 16, 'E': 20, 'F': 6, 'Islands': 3, 'Boundary': 16, 'Handle': 1, 'Phase': 1, 'Intent': 1} 1 [0, 4, 223, 142, 232]
+4 {'Valid': 0, 'Branch': 0, 'Delta': 0, 'Unique': 1, 'Hits': 0, 'X': 0, 'Y': 0, 'Z': 0, 'V': 12, 'E': 18, 'F': 6, 'Islands': 2, 'Boundary': 12, 'Handle': 1, 'Phase': 1, 'Intent': 1} 1 [0, 0, 0, 0, 0]
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+
+Blender quit

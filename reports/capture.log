@@ -1,60 +1,60 @@
+Display {'Call5': 0, 'Call4': 0, 'Call3': 0, 'Call2': 0, 'Call1': 0, 'Steps': 0, 'Hits': 2, 'Branch': 1, 'Boundary': 12, 'Result': 1, 'After': 90, 'Islands': 1, 'Before': 90, 'Status': 0, 'Stage': 0, 'Case': 0}
+Display {'Call5': 5, 'Call4': 4, 'Call3': 3, 'Call2': 2, 'Call1': 1, 'Steps': 215, 'Hits': 2, 'Branch': 1, 'Boundary': 12, 'Result': 2, 'After': 0, 'Islands': 1, 'Before': 90, 'Status': 1, 'Stage': 3, 'Case': 0}
 Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
-Read blend: "<project>/dist/BlenderComputer-Slice2.blend"
+Read blend: "<project>/dist/BlenderAgent.blend"
 Saved: '<project>/dist/preview.png'
-Time: 00:00.64 (Saving: 00:00.35)
+Time: 00:00.73 (Saving: 00:00.37)
 
-Fra:1 Mem:74.44M (Peak 74.90M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | 01   Modeler, ViewLayer | Synchronizing object | Monitor • machined chassis
-Fra:1 Mem:74.44M (Peak 74.90M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | 01   Modeler, ViewLayer | Synchronizing object | Monitor • hinged pedestal
-Fra:1 Mem:74.44M (Peak 74.90M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | 01   Modeler, ViewLayer | Synchronizing object | Terminal • prompt selector
-Fra:1 Mem:74.44M (Peak 74.90M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | 01   Modeler, ViewLayer | Synchronizing object | Terminal • masthead
-Fra:1 Mem:74.44M (Peak 74.90M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | 01   Modeler, ViewLayer | Synchronizing object | Fill
-Fra:1 Mem:74.44M (Peak 74.90M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | 01   Modeler, ViewLayer | Synchronizing object | Studio sweep
-Fra:1 Mem:75.01M (Peak 75.01M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | 01   Modeler, ViewLayer | Synchronizing object | Edge
-Fra:1 Mem:75.47M (Peak 75.47M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | 01   Modeler, ViewLayer | Synchronizing object | Key
-Fra:1 Mem:76.33M (Peak 76.33M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | 01   Modeler, ViewLayer | Initializing
-Fra:1 Mem:64.65M (Peak 76.33M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | 01   Modeler, ViewLayer | Waiting for render to start
-Fra:1 Mem:64.65M (Peak 76.33M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | 01   Modeler, ViewLayer | Updating Scene
-Fra:1 Mem:64.65M (Peak 76.33M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | 01   Modeler, ViewLayer | Updating Shaders
-Fra:1 Mem:64.65M (Peak 76.33M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | 01   Modeler, ViewLayer | Loading render kernels (may take a few minutes the first time)
-Fra:1 Mem:64.76M (Peak 76.33M) | Time:00:00.06 | Mem:0.03M, Peak:0.03M | 01   Modeler, ViewLayer | Updating Procedurals
-Fra:1 Mem:64.76M (Peak 76.33M) | Time:00:00.06 | Mem:0.03M, Peak:0.03M | 01   Modeler, ViewLayer | Updating Background
-Fra:1 Mem:64.76M (Peak 76.33M) | Time:00:00.06 | Mem:0.03M, Peak:0.03M | 01   Modeler, ViewLayer | Updating Camera
-Fra:1 Mem:64.76M (Peak 76.33M) | Time:00:00.06 | Mem:0.03M, Peak:0.03M | 01   Modeler, ViewLayer | Updating Meshes Flags
-Fra:1 Mem:64.76M (Peak 76.33M) | Time:00:00.06 | Mem:0.03M, Peak:0.03M | 01   Modeler, ViewLayer | Updating Objects
-Fra:1 Mem:64.76M (Peak 76.33M) | Time:00:00.06 | Mem:0.03M, Peak:0.03M | 01   Modeler, ViewLayer | Updating Objects | Copying Transformations to device
-Fra:1 Mem:64.76M (Peak 76.33M) | Time:00:00.06 | Mem:0.03M, Peak:0.03M | 01   Modeler, ViewLayer | Updating Particle Systems
-Fra:1 Mem:64.76M (Peak 76.33M) | Time:00:00.06 | Mem:0.03M, Peak:0.03M | 01   Modeler, ViewLayer | Updating Particle Systems | Copying Particles to device
-Fra:1 Mem:64.76M (Peak 76.33M) | Time:00:00.06 | Mem:0.03M, Peak:0.03M | 01   Modeler, ViewLayer | Updating Meshes
-Fra:1 Mem:64.76M (Peak 76.33M) | Time:00:00.06 | Mem:0.03M, Peak:0.03M | 01   Modeler, ViewLayer | Updating Objects | Applying Static Transformations
-Fra:1 Mem:64.76M (Peak 76.33M) | Time:00:00.06 | Mem:0.03M, Peak:0.03M | 01   Modeler, ViewLayer | Updating Mesh | Computing attributes
-Fra:1 Mem:64.81M (Peak 76.33M) | Time:00:00.06 | Mem:0.04M, Peak:0.04M | 01   Modeler, ViewLayer | Updating Mesh | Copying Attributes to device
-Fra:1 Mem:64.81M (Peak 76.33M) | Time:00:00.06 | Mem:0.08M, Peak:0.08M | 01   Modeler, ViewLayer | Updating Scene BVH | Building
-Fra:1 Mem:64.81M (Peak 76.33M) | Time:00:00.06 | Mem:0.08M, Peak:0.08M | 01   Modeler, ViewLayer | Updating Scene BVH | Building BVH
-Fra:1 Mem:64.81M (Peak 76.33M) | Time:00:00.06 | Mem:0.75M, Peak:0.75M | 01   Modeler, ViewLayer | Updating Scene BVH | Building BVH 0%
-Fra:1 Mem:64.81M (Peak 76.33M) | Time:00:00.07 | Mem:1.62M, Peak:2.28M | 01   Modeler, ViewLayer | Updating Scene BVH | Copying BVH to device
-Fra:1 Mem:64.81M (Peak 76.33M) | Time:00:00.07 | Mem:1.62M, Peak:2.28M | 01   Modeler, ViewLayer | Updating Mesh | Computing normals
-Fra:1 Mem:65.65M (Peak 76.33M) | Time:00:00.07 | Mem:1.62M, Peak:2.28M | 01   Modeler, ViewLayer | Updating Mesh | Copying Mesh to device
-Fra:1 Mem:65.65M (Peak 76.33M) | Time:00:00.07 | Mem:2.46M, Peak:2.46M | 01   Modeler, ViewLayer | Updating Objects Flags
-Fra:1 Mem:65.65M (Peak 76.33M) | Time:00:00.07 | Mem:2.46M, Peak:2.46M | 01   Modeler, ViewLayer | Updating Primitive Offsets
-Fra:1 Mem:65.65M (Peak 76.33M) | Time:00:00.07 | Mem:2.46M, Peak:2.46M | 01   Modeler, ViewLayer | Updating Images
-Fra:1 Mem:65.65M (Peak 76.33M) | Time:00:00.07 | Mem:2.46M, Peak:2.46M | 01   Modeler, ViewLayer | Updating Camera Volume
-Fra:1 Mem:65.65M (Peak 76.33M) | Time:00:00.07 | Mem:2.46M, Peak:2.46M | 01   Modeler, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:65.65M (Peak 76.33M) | Time:00:00.07 | Mem:2.54M, Peak:2.54M | 01   Modeler, ViewLayer | Updating Lights
-Fra:1 Mem:65.65M (Peak 76.33M) | Time:00:00.07 | Mem:2.54M, Peak:2.54M | 01   Modeler, ViewLayer | Updating Lights | Computing tree
-Fra:1 Mem:68.37M (Peak 76.33M) | Time:00:00.09 | Mem:5.25M, Peak:5.25M | 01   Modeler, ViewLayer | Updating Integrator
-Fra:1 Mem:68.37M (Peak 76.33M) | Time:00:00.09 | Mem:5.25M, Peak:5.25M | 01   Modeler, ViewLayer | Updating Film
-Fra:1 Mem:68.37M (Peak 76.33M) | Time:00:00.09 | Mem:5.17M, Peak:5.25M | 01   Modeler, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:68.37M (Peak 76.33M) | Time:00:00.09 | Mem:5.26M, Peak:5.26M | 01   Modeler, ViewLayer | Updating Baking
-Fra:1 Mem:68.37M (Peak 76.33M) | Time:00:00.09 | Mem:5.26M, Peak:5.26M | 01   Modeler, ViewLayer | Updating Device | Writing constant memory
-Fra:1 Mem:68.37M (Peak 76.33M) | Time:00:00.09 | Mem:5.26M, Peak:5.26M | 01   Modeler, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
-Fra:1 Mem:68.37M (Peak 76.33M) | Time:00:00.09 | Mem:5.26M, Peak:5.26M | 01   Modeler, ViewLayer | Sample 0/12
-Fra:1 Mem:346.86M (Peak 346.86M) | Time:00:03.07 | Remaining:00:32.79 | Mem:283.58M, Peak:283.58M | 01   Modeler, ViewLayer | Sample 1/12
-Fra:1 Mem:346.86M (Peak 346.86M) | Time:00:30.19 | Remaining:00:10.03 | Mem:283.58M, Peak:283.58M | 01   Modeler, ViewLayer | Sample 9/12
-Fra:1 Mem:464.05M (Peak 639.83M) | Time:01:36.45 | Mem:283.58M, Peak:283.58M | 01   Modeler, ViewLayer | Sample 12/12
-Fra:1 Mem:464.05M (Peak 639.83M) | Time:01:36.45 | Mem:283.58M, Peak:283.58M | 01   Modeler, ViewLayer | Finished
+Fra:1 Mem:75.38M (Peak 75.50M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Agent   /   Reference repair, ViewLayer | Synchronizing object | Monitor • machined chassis
+Fra:1 Mem:75.38M (Peak 75.50M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Agent   /   Reference repair, ViewLayer | Synchronizing object | Monitor • hinged pedestal
+Fra:1 Mem:75.46M (Peak 75.50M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Agent   /   Reference repair, ViewLayer | Synchronizing object | Terminal • frame and request
+Fra:1 Mem:75.61M (Peak 75.61M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Agent   /   Reference repair, ViewLayer | Synchronizing object | Terminal • comparison and trace
+Fra:1 Mem:75.73M (Peak 75.73M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Agent   /   Reference repair, ViewLayer | Synchronizing object | B2_State
+Fra:1 Mem:76.01M (Peak 76.16M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Agent   /   Reference repair, ViewLayer | Synchronizing object | Studio sweep
+Fra:1 Mem:76.29M (Peak 76.29M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Agent   /   Reference repair, ViewLayer | Synchronizing object | Key
+Fra:1 Mem:76.52M (Peak 76.52M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Agent   /   Reference repair, ViewLayer | Synchronizing object | Edge
+Fra:1 Mem:77.15M (Peak 77.15M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Agent   /   Reference repair, ViewLayer | Initializing
+Fra:1 Mem:63.71M (Peak 77.15M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Agent   /   Reference repair, ViewLayer | Waiting for render to start
+Fra:1 Mem:63.71M (Peak 77.15M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Agent   /   Reference repair, ViewLayer | Updating Scene
+Fra:1 Mem:63.71M (Peak 77.15M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Agent   /   Reference repair, ViewLayer | Updating Shaders
+Fra:1 Mem:63.71M (Peak 77.15M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Agent   /   Reference repair, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:63.82M (Peak 77.15M) | Time:00:00.03 | Mem:0.03M, Peak:0.03M | Agent   /   Reference repair, ViewLayer | Updating Procedurals
+Fra:1 Mem:63.82M (Peak 77.15M) | Time:00:00.03 | Mem:0.03M, Peak:0.03M | Agent   /   Reference repair, ViewLayer | Updating Background
+Fra:1 Mem:63.82M (Peak 77.15M) | Time:00:00.03 | Mem:0.03M, Peak:0.03M | Agent   /   Reference repair, ViewLayer | Updating Camera
+Fra:1 Mem:63.82M (Peak 77.15M) | Time:00:00.03 | Mem:0.03M, Peak:0.03M | Agent   /   Reference repair, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:63.82M (Peak 77.15M) | Time:00:00.03 | Mem:0.03M, Peak:0.03M | Agent   /   Reference repair, ViewLayer | Updating Objects
+Fra:1 Mem:63.82M (Peak 77.15M) | Time:00:00.03 | Mem:0.03M, Peak:0.03M | Agent   /   Reference repair, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:63.83M (Peak 77.15M) | Time:00:00.03 | Mem:0.03M, Peak:0.03M | Agent   /   Reference repair, ViewLayer | Updating Particle Systems
+Fra:1 Mem:63.83M (Peak 77.15M) | Time:00:00.03 | Mem:0.03M, Peak:0.03M | Agent   /   Reference repair, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:63.83M (Peak 77.15M) | Time:00:00.03 | Mem:0.03M, Peak:0.03M | Agent   /   Reference repair, ViewLayer | Updating Meshes
+Fra:1 Mem:63.83M (Peak 77.15M) | Time:00:00.03 | Mem:0.03M, Peak:0.03M | Agent   /   Reference repair, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:63.83M (Peak 77.15M) | Time:00:00.03 | Mem:0.03M, Peak:0.03M | Agent   /   Reference repair, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:63.89M (Peak 77.15M) | Time:00:00.03 | Mem:0.03M, Peak:0.03M | Agent   /   Reference repair, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:63.88M (Peak 77.15M) | Time:00:00.03 | Mem:0.09M, Peak:0.09M | Agent   /   Reference repair, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:63.88M (Peak 77.15M) | Time:00:00.03 | Mem:0.09M, Peak:0.09M | Agent   /   Reference repair, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:63.88M (Peak 77.15M) | Time:00:00.03 | Mem:0.72M, Peak:0.72M | Agent   /   Reference repair, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:63.88M (Peak 77.15M) | Time:00:00.03 | Mem:1.54M, Peak:2.17M | Agent   /   Reference repair, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:63.88M (Peak 77.15M) | Time:00:00.03 | Mem:1.54M, Peak:2.17M | Agent   /   Reference repair, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:64.67M (Peak 77.15M) | Time:00:00.03 | Mem:1.54M, Peak:2.17M | Agent   /   Reference repair, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:64.67M (Peak 77.15M) | Time:00:00.03 | Mem:2.33M, Peak:2.33M | Agent   /   Reference repair, ViewLayer | Updating Objects Flags
+Fra:1 Mem:64.67M (Peak 77.15M) | Time:00:00.03 | Mem:2.33M, Peak:2.33M | Agent   /   Reference repair, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:64.67M (Peak 77.15M) | Time:00:00.03 | Mem:2.33M, Peak:2.33M | Agent   /   Reference repair, ViewLayer | Updating Images
+Fra:1 Mem:64.67M (Peak 77.15M) | Time:00:00.03 | Mem:2.33M, Peak:2.33M | Agent   /   Reference repair, ViewLayer | Updating Camera Volume
+Fra:1 Mem:64.67M (Peak 77.15M) | Time:00:00.03 | Mem:2.33M, Peak:2.33M | Agent   /   Reference repair, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:64.67M (Peak 77.15M) | Time:00:00.03 | Mem:2.41M, Peak:2.41M | Agent   /   Reference repair, ViewLayer | Updating Lights
+Fra:1 Mem:64.67M (Peak 77.15M) | Time:00:00.03 | Mem:2.41M, Peak:2.41M | Agent   /   Reference repair, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:67.09M (Peak 77.15M) | Time:00:00.06 | Mem:4.83M, Peak:4.83M | Agent   /   Reference repair, ViewLayer | Updating Integrator
+Fra:1 Mem:67.09M (Peak 77.15M) | Time:00:00.06 | Mem:4.83M, Peak:4.83M | Agent   /   Reference repair, ViewLayer | Updating Film
+Fra:1 Mem:67.09M (Peak 77.15M) | Time:00:00.06 | Mem:4.75M, Peak:4.83M | Agent   /   Reference repair, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:67.09M (Peak 77.15M) | Time:00:00.06 | Mem:4.83M, Peak:4.83M | Agent   /   Reference repair, ViewLayer | Updating Baking
+Fra:1 Mem:67.09M (Peak 77.15M) | Time:00:00.06 | Mem:4.83M, Peak:4.83M | Agent   /   Reference repair, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:67.10M (Peak 77.15M) | Time:00:00.06 | Mem:4.83M, Peak:4.83M | Agent   /   Reference repair, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:67.10M (Peak 77.15M) | Time:00:00.06 | Mem:4.83M, Peak:4.83M | Agent   /   Reference repair, ViewLayer | Sample 0/12
+Fra:1 Mem:345.58M (Peak 345.58M) | Time:00:01.84 | Remaining:00:19.52 | Mem:283.15M, Peak:283.15M | Agent   /   Reference repair, ViewLayer | Sample 1/12
+Fra:1 Mem:462.77M (Peak 638.55M) | Time:01:30.43 | Mem:283.15M, Peak:283.15M | Agent   /   Reference repair, ViewLayer | Sample 12/12
+Fra:1 Mem:462.77M (Peak 638.55M) | Time:01:30.43 | Mem:283.15M, Peak:283.15M | Agent   /   Reference repair, ViewLayer | Finished
 Saved: '<project>/dist/hero.png'
-Time: 01:36.88 (Saving: 00:00.43)
+Time: 01:30.78 (Saving: 00:00.34)
 
-Actual CPU trace {'bc_prompt': 0, 'bc_error': 0, 'bc_status': 1, 'bc_count': 14, 'bc_steps': 227, 'bc_t0': 1, 'bc_t1': 2, 'bc_t2': 3, 'bc_t3': 5, 'bc_t4': 2, 'bc_t5': 4, 'bc_t6': 6, 'bc_t7': 7, 'bc_t8': 3, 'bc_t9': 8, 'bc_t10': 7, 'bc_t11': 4, 'bc_t12': 9, 'bc_t13': 10, 'bc_shape0': 5, 'bc_action0': 8, 'bc_shape1': 6, 'bc_action1': 9}
 
 Blender quit

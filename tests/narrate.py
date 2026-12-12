@@ -37,7 +37,7 @@ def narrate(silent):
             "-metadata:s:a:0",
             "language=eng",
             "-metadata",
-            "title=Blender² Computer 02 | A transformer in Geometry Nodes",
+            "title=Blender² Agent | Finding a welded seam",
             "-movflags",
             "+faststart",
             str(ROOT / "dist/demo.mp4"),

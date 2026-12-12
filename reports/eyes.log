@@ -1,0 +1,52 @@
+Blender 4.5.17 LTS 2f5ec98689b8
+PASS shipped-scope-1 V=10 E=17 F=6 Islands=1 Boundary=12 Branch=1 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.09000000357627869 Site=(0.0, 0.0, 1.0) Hits=2 Valid=1 Unique=1
+PASS shipped-scope-2 V=12 E=18 F=6 Islands=2 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.1599999964237213 Site=(-0.25, 0.0, 1.0) Hits=2 Valid=1 Unique=1
+PASS shipped-scope-3 V=12 E=18 F=6 Islands=2 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=1 Unique=1
+PASS shipped-scope-4 V=16 E=20 F=6 Islands=3 Boundary=16 Branch=0 Min=(-1.0, -0.6200000047683716, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.12000000476837158 Site=(-0.5450000166893005, -0.3700000047683716, 1.0) Hits=4 Valid=1 Unique=1
+PASS shipped-scope-5 V=12 E=18 F=6 Islands=2 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=0 Unique=1
+PASS detached-face-after-snapping V=16 E=20 F=6 Islands=3 Boundary=16 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=1 Unique=0
+PASS clean V=12 E=18 F=6 Islands=2 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=1 Unique=1
+PASS historical V=10 E=17 F=6 Islands=1 Boundary=12 Branch=1 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.09000000357627869 Site=(0.0, 0.0, 1.0) Hits=2 Valid=1 Unique=1
+PASS reorder-source V=10 E=17 F=6 Islands=1 Boundary=12 Branch=1 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.09000000357627869 Site=(0.0, 0.0, 1.0) Hits=2 Valid=1 Unique=1
+PASS reorder-target V=10 E=17 F=6 Islands=1 Boundary=12 Branch=1 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.09000000357627869 Site=(0.0, 0.0, 1.0) Hits=2 Valid=1 Unique=1
+PASS reorder-equal V=12 E=18 F=6 Islands=2 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=1 Unique=1
+PASS swapped V=12 E=18 F=6 Islands=2 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.09000000357627869 Site=(0.0, 0.0, 1.0) Hits=4 Valid=1 Unique=1
+PASS rotation+translation V=10 E=17 F=6 Islands=1 Boundary=12 Branch=1 Min=(0.9340217113494873, 1.9449094533920288, 4.0) Max=(3.0659782886505127, 4.055090427398682, 6.0) Delta=0.08999992161989212 Site=(2.0, 3.0, 5.0) Hits=2 Valid=1 Unique=1
+PASS small-units V=10 E=17 F=6 Islands=1 Boundary=12 Branch=1 Min=(0.6776846051216125, -0.016998976469039917, 0.0) Max=(0.7223153710365295, 0.016998976469039917, 0.03999999910593033) Delta=0.0017999939154833555 Site=(0.699999988079071, 0.0, 0.019999999552965164) Hits=2 Valid=1 Unique=1
+PASS below-tolerance V=10 E=17 F=6 Islands=1 Boundary=12 Branch=1 Min=(0.6888422966003418, -0.008499488234519958, 0.0) Max=(0.7111576795578003, 0.008499488234519958, 0.019999999552965164) Delta=0.0009000244317576289 Site=(0.0, 0.0, 0.0) Hits=0 Valid=1 Unique=1
+PASS large-units V=10 E=17 F=6 Islands=1 Boundary=12 Branch=1 Min=(-5.0849761962890625, -8.963766098022461, -3.0) Max=(15.084976196289062, 12.963766098022461, 17.0) Delta=0.8999999761581421 Site=(5.0, 2.0, 7.0) Hits=2 Valid=1 Unique=1
+PASS independent-frames V=10 E=17 F=6 Islands=1 Boundary=12 Branch=1 Min=(-0.5943145751953125, -1.312896728515625, 0.10000000149011612) Max=(1.5943145751953125, 0.7128967642784119, 2.0999999046325684) Delta=1.2720730304718018 Site=(0.5, -0.2999999523162842, 1.100000023841858) Hits=10 Valid=1 Unique=1
+PASS unrelated-open-boundary V=13 E=20 F=7 Islands=2 Boundary=15 Branch=1 Min=(-1.0, -0.5, 0.0) Max=(6.0, 2.0, 2.0) Delta=0.09000000357627869 Site=(0.0, 0.0, 1.0) Hits=2 Valid=1 Unique=1
+PASS target-only-component V=12 E=18 F=6 Islands=2 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=5.024937629699707 Site=(0.0, 0.0, 0.0) Hits=0 Valid=1 Unique=1
+PASS synthetic-gap V=8 E=8 F=2 Islands=2 Boundary=8 Branch=0 Min=(-1.0, -1.0, 0.0) Max=(1.0, 1.0, 0.0) Delta=0.15000000596046448 Site=(0.0, 0.0, 0.0) Hits=4 Valid=1 Unique=1
+PASS relocated-seam V=8 E=8 F=2 Islands=2 Boundary=8 Branch=0 Min=(-1.0, -1.0, 0.0) Max=(1.0, 1.0, 0.0) Delta=0.5 Site=(0.3499999940395355, 0.0, 0.0) Hits=4 Valid=1 Unique=1
+PASS overlap-target V=12 E=18 F=6 Islands=2 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=0 Unique=1
+PASS overlap-source V=24 E=36 F=12 Islands=4 Boundary=24 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=1 Unique=0
+PASS target-separation-5e-05 V=12 E=18 F=6 Islands=2 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=0 Unique=1
+PASS target-separation-0.0001 V=12 E=18 F=6 Islands=2 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.09000000357627869 Site=(0.0, 0.0, 1.0) Hits=4 Valid=1 Unique=1
+PASS target-separation-0.00015 V=12 E=18 F=6 Islands=2 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.09000000357627869 Site=(0.0, 0.0, 1.0) Hits=4 Valid=1 Unique=1
+PASS hit-threshold-0.00099 V=12 E=18 F=6 Islands=2 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.0009899999713525176 Site=(0.0, 0.0, 0.0) Hits=0 Valid=1 Unique=1
+PASS hit-threshold-0.001 V=12 E=18 F=6 Islands=2 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.0010000000474974513 Site=(0.0, 0.0, 0.0) Hits=0 Valid=1 Unique=1
+PASS hit-threshold-0.00100005 V=12 E=18 F=6 Islands=2 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.001000049989670515 Site=(-1.0, -0.5, 0.001000049989670515) Hits=1 Valid=1 Unique=1
+PASS hit-threshold-0.00101 V=12 E=18 F=6 Islands=2 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.0010100000072270632 Site=(-1.0, -0.5, 0.0010100000072270632) Hits=1 Valid=1 Unique=1
+PASS empty-source V=0 E=0 F=0 Islands=0 Boundary=0 Branch=0 Min=(0.0, 0.0, 0.0) Max=(0.0, 0.0, 0.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=0 Unique=0
+PASS empty-target V=12 E=18 F=6 Islands=2 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=0 Unique=1
+PASS empty-both V=0 E=0 F=0 Islands=0 Boundary=0 Branch=0 Min=(0.0, 0.0, 0.0) Max=(0.0, 0.0, 0.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=0 Unique=0
+PASS no-faces V=2 E=1 F=0 Islands=1 Boundary=0 Branch=0 Min=(0.0, 0.0, 0.0) Max=(1.0, 1.0, 1.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=0 Unique=0
+PASS loose-edge V=12 E=19 F=6 Islands=1 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=0 Unique=0
+PASS loose-target-edge V=10 E=17 F=6 Islands=1 Boundary=12 Branch=1 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 2.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=0 Unique=1
+PASS loose-vertex V=13 E=18 F=6 Islands=3 Boundary=12 Branch=0 Min=(-1.0, -0.5, 0.0) Max=(1.0, 0.5, 3.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=0 Unique=0
+PASS coordinate-29.0 V=10 E=17 F=6 Islands=1 Boundary=12 Branch=1 Min=(28.0, -0.5, 0.0) Max=(30.0, 0.5, 2.0) Delta=29.0 Site=(29.0, 0.0, 1.0) Hits=10 Valid=1 Unique=1
+PASS coordinate-29.01 V=10 E=17 F=6 Islands=1 Boundary=12 Branch=1 Min=(28.010000228881836, -0.5, 0.0) Max=(30.010000228881836, 0.5, 2.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=0 Unique=0
+PASS coordinate--29.01 V=10 E=17 F=6 Islands=1 Boundary=12 Branch=1 Min=(-30.010000228881836, -0.5, 0.0) Max=(-28.010000228881836, 0.5, 2.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=0 Unique=0
+PASS vertex-limit V=4096 E=8064 F=3969 Islands=1 Boundary=252 Branch=0 Min=(0.0, 0.0, 0.0) Max=(3.1500000953674316, 3.1500000953674316, 0.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=1 Unique=1
+PASS too-many-vertices V=4160 E=8191 F=4032 Islands=1 Boundary=254 Branch=0 Min=(0.0, 0.0, 0.0) Max=(3.200000047683716, 3.1500000953674316, 0.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=0 Unique=0
+PASS too-many-target-vertices V=4096 E=8064 F=3969 Islands=1 Boundary=252 Branch=0 Min=(0.0, 0.0, 0.0) Max=(3.1500000953674316, 3.1500000953674316, 0.0) Delta=0.0 Site=(0.0, 0.0, 0.0) Hits=0 Valid=0 Unique=1
+PASS 43 cases, input geometry and per-vertex flags preserved
+BENCH Summary historical 5 warmups, 20 trials, median / p95 ms 0.118 0.226 series [0.254, 0.175, 0.124, 0.109, 0.226, 0.188, 0.207, 0.193, 0.149, 0.147, 0.121, 0.111, 0.114, 0.109, 0.113, 0.102, 0.11, 0.106, 0.109, 0.102]
+BENCH Summary 4096 points 5 warmups, 20 trials, median / p95 ms 0.269 0.317 series [0.278, 0.244, 0.277, 0.314, 0.317, 0.268, 0.315, 0.24, 0.246, 0.2, 0.315, 0.28, 0.327, 0.285, 0.27, 0.236, 0.216, 0.212, 0.246, 0.247]
+BENCH Scan historical 5 warmups, 20 trials, median / p95 ms 0.325 0.506 series [0.506, 0.428, 0.326, 0.293, 0.302, 0.301, 0.308, 0.514, 0.279, 0.349, 0.319, 0.297, 0.367, 0.418, 0.412, 0.415, 0.304, 0.287, 0.339, 0.324]
+BENCH Scan 4096 points 5 warmups, 20 trials, median / p95 ms 5.871 6.622 series [6.478, 5.959, 5.887, 5.609, 6.622, 5.218, 6.101, 5.548, 6.163, 5.478, 6.643, 5.366, 6.287, 5.404, 6.445, 5.373, 5.87, 5.417, 5.872, 5.622]
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+
+Blender quit

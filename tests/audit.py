@@ -65,64 +65,81 @@ def audit():
     print("Host handler modules", handlers)
     print("PASS", len(blocks), "datablocks checked. No external paths, actions, drivers or bakes.")
     print("Node tools", [t.name for t in bpy.data.node_groups if t.is_tool])
-    assert bpy.data.node_groups["BC Click"].is_tool
+    assert bpy.data.node_groups["AG Click"].is_tool
 
 
-def values(mesh):
-    return {k.name: k.data[0].value for k in mesh.attributes if k.name.startswith("bc_")}
+def inspect(mesh, name):
+    if len(mesh.vertices) == 1 and name in ("status", "stage") and name not in mesh.attributes:
+        return 0
+    return mesh.attributes[name].data[0].value
 
 
-def counts(mesh):
-    ids = [v.value for v in mesh.attributes["b2_object"].data]
-    faces = [ids[p.vertices[0]] for p in mesh.polygons]
-    assert ids.count(0) == 1 and set(ids) == {0, 3, 4}
-    return [(ids.count(i), faces.count(i)) for i in (3, 4)]
-
-
-def spans(mesh):
-    ids = mesh.attributes["b2_object"].data
-    result = []
-    for target in (3, 4):
-        z = [v.co.z for v in mesh.vertices if ids[v.index].value == target]
-        result.append(round(max(z) - min(z), 4))
-    return result
-
-
-def apply(obj, command):
-    mod = obj.modifiers.new("Run on original geometry", "NODES")
-    mod.node_group = bpy.data.node_groups["BC Command"]
-    mod[mod.node_group.interface.items_tree["Command"].identifier] = command
+def trans(obj, cmd):
+    mod = obj.modifiers.new("State", "NODES")
+    mod.node_group = bpy.data.node_groups["AG Command"]
+    mod[mod.node_group.interface.items_tree["Command"].identifier] = cmd
     obj.update_tag()
     bpy.ops.object.modifier_move_to_index(modifier=mod.name, index=0)
     assert "FINISHED" in bpy.ops.object.modifier_apply(modifier=mod.name)
-    assert values(obj.data)["bc_error"] == 0
-    print("Command", command, "v/f", counts(obj.data), "Z spans", spans(obj.data), flush=True)
+    mesh = obj.data
+    result = [inspect(mesh, k) for k in ("case", "stage", "status")]
+    print("Transition", cmd, result, len(mesh.vertices))
+    return result
 
 
-def verify():
-    obj = bpy.context.scene.objects["B2_State"]
-    assert obj == bpy.context.active_object
-    assert counts(obj.data) == [(8, 6), (42, 80)]
-    initial = values(obj.data)
-    assert initial["bc_prompt"] == 0
-    apply(obj, 2)
-    assert values(obj.data) == dict(initial, bc_prompt=1)
-    apply(obj, 5)
-    record = values(obj.data)
-    stream = [record[f"bc_t{i}"] for i in range(record["bc_count"])]
-    print("Installed", stream, "steps", record["bc_steps"])
-    assert len(stream) == 14 and record["bc_status"] == 1 and record["bc_steps"] > 0
-    assert record["bc_action0"] == 9 and record["bc_action1"] == 8
-    assert counts(obj.data) == [(42, 80), (8, 6)] and spans(obj.data) == [2, 2]
-    apply(obj, 6)
-    assert counts(obj.data) == [(242, 240), (8, 6)] and spans(obj.data) == [2, 2]
-    apply(obj, 7)
-    assert counts(obj.data) == [(242, 240), (8, 6)] and spans(obj.data) == [2, 2.4]
-    assert values(obj.data) == record
-    display = obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
-    assert len(display.vertices) > len(obj.data.vertices)
-    print("PASS isolated Boot and edits on two IDs. Screen vertices", len(display.vertices))
+def run():
+    obj = bpy.data.objects["B2_State"]
+    pairs = [bpy.data.objects["Historic tube  •  " + k] for k in ["Input", "Reference"]]
+    assert trans(obj, 6) == [0, 3, 1]
+    assert len(obj.data.vertices) == 12
+    for p in pairs:
+        p.location.x += 0.02
+        assert trans(obj, 7) == [0, 3, 5]
+        p.location.x -= 0.02
+        assert trans(obj, 6) == [0, 3, 1]
+    print("PASS stale input and stale target blocked Apply")
+    obj.data.vertices[0].co.z -= 0.05
+    obj.data.update()
+    assert trans(obj, 7) == [0, 3, 5]
+    assert trans(obj, 6) == [0, 3, 1] and trans(obj, 7) == [0, 4, 1]
+    print("PASS changed candidate blocked, fresh assessment succeeded")
+    assert trans(obj, 6) == [0, 4, 1]
+    assert trans(obj, 8) == [0, 0, 0]
+    assert trans(obj, 4) == [3, 0, 0] and trans(obj, 6) == [3, 3, 1]
+    assert [inspect(obj.data, "call" + str(i)) for i in range(1, 5)] == [1, 3, 4, 5]
+    print("PASS detached face recovery")
+    # The reusable modifier takes the caller mesh and an explicit reference object.
+    a, b = pairs
+    copy = a.copy()
+    copy.data = a.data.copy()
+    bpy.context.scene.collection.objects.link(copy)
+    copy.hide_set(False)
+    mod = copy.modifiers.new("Reference pair", "NODES")
+    tree = bpy.data.node_groups["AG Compare and Preview"]
+    mod.node_group = tree
+    mod[tree.interface.items_tree["Reference"].identifier] = b
+    for mode, n in [(0, 10), (1, 12), (2, 5), (3, 16), (4, 42)]:
+        mod[tree.interface.items_tree["View mode"].identifier] = mode
+        copy.update_tag()
+        m = copy.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+        print("Custom view", mode, len(m.vertices), inspect(m, "ag_status"))
+        assert len(m.vertices) == n and inspect(m, "ag_status") == 1
+        if mode == 0:
+            assert sum(v.value for v in m.attributes["ag_hit"].data) == 2
+        if mode == 2:
+            assert [v.value for v in m.attributes["action"].data] == [1, 2, 3, 4, 5]
+        if mode == 3:
+            assert [v.value for v in m.attributes["word"].data][:5] == [1, 1, 90, 1, 2]
+        if mode == 4:
+            assert m.attributes["status"].data[-1].value == 1
+    assert len(copy.data.vertices) == 10
+    mod[tree.interface.items_tree["View mode"].identifier] = 1
+    copy.update_tag()
+    bpy.context.view_layer.objects.active = copy
+    assert "FINISHED" in bpy.ops.object.modifier_apply(modifier=mod.name)
+    assert len(copy.data.vertices) == 12 and len(a.data.vertices) == 10
+    print("PASS standalone modifier, five views, actual editable duplicate")
 
 
 audit()
-verify()
+run()

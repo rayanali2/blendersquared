@@ -1,13 +1,14 @@
-BLENDER² COMPUTER     02     /     Transformer
-Keep B2_State selected alone in Object Mode. Hover over the 3D View.
-For EACH click press F3, type BC Click, press Return, then click the screen.
-After the first search, F3 and Return will rearm the highlighted tool.
-1   Choose a preset on the left. Your current app stays editable.
-2   Arm again and click Boot. A 14-byte program replaces the two objects.
-3   Arm again to use either generated control. Check the other object stays put.
-Use Undo or Save As normally. If needed recover selection in the Outliner.
-Switch to scene 02 CPU inspection to replay a prefix in the Step CPU modifier.
-Program 0 runs the transformer. Prompt 0 and 1 are the held-out combinations.
-Set Gas to 8 for attention and 16 for the first byte. Then try 64, 112, 160,
-208, 224 and 227. At HALT the parsed preview appears. This is a separate run.
-Program 1 runs the RAM loop. Program 2 prints squares. See Firmware.asm.
+BLENDER²   AGENT   /   REFERENCE REPAIR
+Leave B2_State selected alone in Object Mode. Move the pointer over the 3D View.
+For every press use F3, AG Click, Return, then click the monitor.
+Choose a mesh pair on the left. Run generates and verifies a candidate.
+Apply confirms that preview on the carrier after a fresh check. Undo works.
+Use Save As to keep the result. Disable the Display modifier to view actual mesh data.
+Choosing another case or Reset clears the working copy. Inputs stay untouched.
+Find hidden Input and Reference objects in the numbered collections.
+Edit one, then run again. Every object is evaluated in the carrier coordinate frame.
+One fixed request. Two mesh inputs. Geometry only. No material or UV checks.
+See AG Records, AG Agent, AG Policy, BC Tensor CPU, AG Tools and AG Verify.
+On a separate duplicate mesh add AG Compare and Preview. Pick a Reference object.
+View mode 0 marks input, 1 previews result, 2 shows calls, 3 shows RAM, 4 shows probe trace.
+Inspect the Spreadsheet. Only use modifier Apply on a duplicate in mode 1 with ag_status=1.

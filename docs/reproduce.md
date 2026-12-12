@@ -1,38 +1,52 @@
-# Reproduce Slice 2
+# Reproduce the agent
 
-Run from the repository root in a disposable copy. Verification writes reports and the inspector image. Rebuilding also replaces the scene and weights. Verify release hashes **before** running anything that writes output.
+## Bring a mesh
 
-## Use the release
+In the supplied file, put a **duplicate** of a small mesh and its reference in the same scene. Keep one Blender unit equal to one meter and apply scale. Select the duplicate and add a Geometry Nodes modifier using **AG Compare and Preview**. Assign the other object to **Reference**. Inspect the evaluated mesh in a Spreadsheet editor.
+
+| View mode | Output |
+|---|---|
+| 0 | Original mesh with ag_hit point markers |
+| 1 | Verified proposal or retained input |
+| 2 | Five call rows, including pre-action measurements and results |
+| 3 | Sixteen RAM words and bounds |
+| 4 | Forty-two instructions of the diagnostic CPU with full registers |
+
+The numeric status appears in ag_status. Inspect ag_call1 through ag_call5. Apply the modifier **only in mode 1**, on the duplicate, after checking status 1 and the preview. Applying a diagnostic mode would replace the mesh with the records. The monitor's own Apply button operates on B2_State and performs a stale check. The general modifier uses Blender's normal evaluated modifier workflow. The [audit](../reports/audit.log) applied a verified proposal to a duplicate and checked the original.
+
+## Historical input
+
+The archived [historical comparison](../provenance/tube-missing.difference.blend) was produced by the separate regression suite in stock **5.3.1**, build **6dba84d904e6**. It contains the evaluated old and fixed meshes and both Curve to Tube graphs. The original graphs were from [fd26937c](https://projects.blender.org/blender/blender-assets/commit/fd26937c79842726b843953d8293d34c148dc653) and [d14ab62a](https://projects.blender.org/blender/blender-assets/commit/d14ab62af57d0901f3fc80ed95b48e27bdcecde8), corresponding to [issue 160113](https://projects.blender.org/blender/blender/issues/160113) and [PR 84](https://projects.blender.org/blender/blender-assets/pulls/84). The original regression project recorded CC0 on both assets.
+
+The two uncapped triangular profile splines share an edge in the older result. The new result preserves a 0.18-unit gap. [Extraction](../extract.py) copies world-space vertex coordinates and faces from the two evaluated meshes into [fixtures.json](../fixtures.json). The runtime repairs that output mesh. It does not patch the original generator. The old and fixed Blender graphs only require 5.3.1 when reproducing extraction.
 
 ```sh
-shasum -a 256 -c reports/SHA256SUMS
-export BLENDER="/Applications/Blender.app/Contents/MacOS/Blender"
-"$BLENDER" --version
-"$BLENDER" --factory-startup --offline-mode -Y dist/BlenderComputer-Slice2.blend
+"$BLENDER53" -b --factory-startup --offline-mode -Y provenance/tube-missing.difference.blend --python-exit-code 1 -P extract.py
 ```
 
-Use the path to stock **4.5.17 LTS, build 2f5ec98689b8**. The interactive command has no Python entry point. The two embedded texts are a guide and assembly listing. [Click instructions](../README.md)
+## Run the release
 
-## Test the shipped graph
+Run commands from the repository root. Install stock **4.5.17 LTS** separately. Verify checksums before writing new results. Use a working copy for the suite.
 
 ```sh
+export BLENDER="/Applications/Blender.app/Contents/MacOS/Blender"
+shasum -a 256 -c reports/SHA256SUMS
+"$BLENDER" --factory-startup --offline-mode -Y dist/BlenderAgent.blend
 bash accept.sh
 python3 tests/run_gui.py
 ```
 
-The first command runs the numerical checks, isolation audit, hit tests, readouts, inspector, app tests and benchmark. The second needs a desktop. It opens isolated copies in two Blender processes with event simulation enabled, exercises the search tool and real presses, saves, reopens and edits. Leave those windows undisturbed. Explicit Python scripts are instrumentation. Auto-run remains off.
-
-For the isolated-file audit alone, this probe imports only bpy and needs no other files beside the scene in the temporary directory.
+The final command needs a desktop and uses two separate Blender sessions with event simulation. Allow their windows to finish. To check just the isolated scene, use the following probe. The test script imports only bpy.
 
 ```sh
 tmp=$(mktemp -d)
-cp dist/BlenderComputer-Slice2.blend "$tmp/isolated.blend"
-"$BLENDER" -b --factory-startup --offline-mode -Y "$tmp/isolated.blend" --python-exit-code 1 -P tests/audit.py
+cp dist/BlenderAgent.blend "$tmp/"
+"$BLENDER" -b --factory-startup --offline-mode -Y "$tmp/BlenderAgent.blend" --python-exit-code 1 -P tests/audit.py
 ```
 
-## Train and rebuild
+## Rebuild
 
-Tested with Python 3.12.4 and PyTorch 2.15.0 on CPU. Installing packages requires a package source. The Blender graph needs none of them at runtime.
+Use Python 3.12.4 and the CPU training packages below. A fresh rebuild executes the teacher tools on four-sided profiles, trains the decoder, compiles the node graphs and runs all headless acceptance checks.
 
 ```sh
 python3.12 -m venv .venv
@@ -42,16 +56,14 @@ bash accept.sh --rebuild
 shasum -a 256 weights.json
 ```
 
-[Training](../learn.py) uses seed 439, a single thread, 600 AdamW updates, learning rate 0.016, weight decay 0.012 and full-batch teacher forcing. Each input uses four role-specific tokens plus BOS. The loss covers only the 14 program tokens. Inference feeds back its own choices. The bundled [checkpoint](../weights.json) has SHA-256 `d7a6e9d055063494c22512c03c24d0e17f5567f98c017eacf18e714c874d1d5c`. A [clean rebuild](../reports/rebuild.log) reproduced that hash and numerical report here. Floating point training can vary by platform. Blender saves may differ bytewise.
+To build with the existing weights use `bash run.sh build.py`. The [clean rebuild](../reports/rebuild.log) matched the recorded trajectories, exported weights and parity report byte for byte on the test machine. Other hosts may differ in floating-point training. Blender file serialization can also vary.
 
-To recompile the exported checkpoint without retraining, run `bash run.sh build.py` and then `bash accept.sh`. The compiled node groups contain all runtime coefficients. The host files may be moved away after building.
-
-## Recreate media
+## Capture the display
 
 ```sh
-bash run.sh capture.py
+bash run.sh agent_capture.py
 python3 tests/run_gui.py --video
 python3 tests/narrate.py dist/demo-silent.mp4
 ```
 
-The movie requires FFmpeg with libx264. It combines real Blender captures held for readability, a 48-frame pullback and rings at the logged clicks. [Shot timing](../reports/video-cues.json) follows the UI tests. The final command muxes the supplied synthetic English voice track (Kokoro, af_heart) and [optional subtitles](../media/en.srt). The [studio still](../dist/hero.png) uses temporary lights and materials for the chassis. The [front view](../dist/preview.png) and [inspector](../dist/inspection.png) show the saved displays. [release.py](../release.py) normalizes local log paths, checks document links and writes the checksum manifest.
+The capture script runs the native command and renders two stills without saving changes. FFmpeg with libx264 is required for encoding. The final command attaches the supplied synthetic voice track and English subtitles. [Shot list](../reports/video-cues.json)

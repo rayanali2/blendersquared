@@ -85,46 +85,45 @@ def movie(tmp):
 
     def press(stem, frames):
         e = events.pop(0)
+        assert e["shot"] == stem, (e["shot"], stem)
         p = e["pixel"]
         marks.append((p["x"], p["y"], (elapsed - 5) / 25, (elapsed + 6) / 25))
         frame(stem, frames)
 
-    assert [e["command"] for e in events] == [1, 5, 6, 7, 2, 5, 6, 7, 7]
-    frame("close", 43)
-    frame("search", 32)
-    press("program-1-prompt", 30)
-    press("program-1-boot", 43)
-    press("program-1-edit-A", 37)
-    press("program-1-edit-B", 40)
-    press("program-2-prompt", 50)
-    for gas, frames in [
-        (8, 18),
-        (16, 20),
-        (64, 20),
-        (112, 20),
-        (160, 20),
-        (208, 20),
-        (224, 22),
-        (227, 30),
-    ]:
-        frame(f"cpu-{gas}", frames)
-    frame("program-2-prompt", 5)
-    assert elapsed == 18 * 25
-    press("program-2-boot", 44)
-    press("program-2-edit-A", 39)
-    press("program-2-edit-B", 42)
-    frame("resume-close", 30)
-    press("reopened-edited", 45)
-    assert not events and elapsed == 26 * 25
+    # A cold open from the actual completed tube precedes its full replay.
+    frame("tube-applied", 60)
+    frame("close", 40)
+    frame("search", 25)
+    press("tube-preview", 85)
+    press("tube-applied", 40)
+    frame("tube-undo", 25)
+    press("tube-reapplied", 25)
+    frame("resume-close", 25)
+    press("tube-reset", 25)
+    assert elapsed == 14 * 25
+    press("gap-input", 30)
+    press("gap-preview", 53)
+    press("gap-applied", 42)
+    press("clean-input", 22)
+    press("clean-preview", 37)
+    press("clean-blocked", 16)
+    press("ambiguous-input", 25)
+    press("ambiguous-preview", 43)
+    press("ambiguous-blocked", 22)
+    press("recovery-input", 20)
+    press("recovery-preview", 40)
+    press("recovery-applied", 25)
+    assert not events and elapsed == 29 * 25
     for i in range(48):
         frame(f"orbit-{i:02}", 1)
     frame("oblique", 17)
     frame("reveal", 35)
-    frame("BC-Tensor-CPU", 35)
-    frame("BC-Attention", 35)
-    frame("BC-Command", 30)
+    frame("AG-Observe-ROM", 28)
+    frame("BC-Tensor-CPU", 32)
+    frame("AG-Agent", 33)
+    frame("AG-Verify", 32)
     frame("reveal", 50)
-    assert elapsed == 36 * 25
+    assert elapsed == 40 * 25
     (REPORT / "video-cues.json").write_text(json.dumps(cues, indent=2) + "\n")
     lines = []
     for i, (src, duration) in enumerate(timing):
@@ -190,12 +189,12 @@ if __name__ == "__main__":
     parser.add_argument(
         "--video", action="store_true", help="Also encode the screenshots with ffmpeg"
     )
-    parser.add_argument("--scene", type=Path, default=DIST / "BlenderComputer-Slice2.blend")
+    parser.add_argument("--scene", type=Path, default=DIST / "BlenderAgent.blend")
     args = parser.parse_args()
     if not BIN:
         raise SystemExit("Set BLENDER to the executable for Blender 4.5.17 LTS")
     REPORT.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="BC-GUI-") as base:
+    with tempfile.TemporaryDirectory(prefix="AG-GUI-") as base:
         tmp = Path(base)
         isolated = tmp / "isolated.blend"
         save = tmp / "edited.blend"

@@ -10,32 +10,7 @@ import torch.nn.functional as F
 ROOT = Path(__file__).resolve().parent
 D = 12
 H = 16
-HOLD = ((5, 6, 8, 9), (6, 5, 9, 8))
-
-
-def example(p):
-    a, b, x, y = p
-    return [
-        11 + a - 5,
-        13 + b - 5,
-        15 + x - 8,
-        17 + y - 8,
-        0,
-        1,
-        2,
-        3,
-        a,
-        2,
-        4,
-        b,
-        7,
-        3,
-        x,
-        7,
-        4,
-        y,
-        10,
-    ]
+import abi
 
 
 def norm(x):
@@ -70,52 +45,68 @@ class Decoder(nn.Module):
         return self.head(norm(y))
 
 
-def train(seed):
+def train(seed=439):
     torch.manual_seed(seed)
     torch.set_num_threads(1)
-    corpus = [example(p) for p in product((5, 6), (5, 6), (8, 9), (8, 9)) if p not in HOLD]
-    ids = torch.tensor(corpus)
+    demos = json.loads((ROOT / "trajectories.json").read_text())
+    corpus = [
+        (abi.encode(words), act)
+        for name, trace in demos.items()
+        if name != "loose"
+        for words, act, verified in trace
+    ]
+    # Additional synthetic negative controls. These never supply an object or case ID.
+    for phase, valid, branch, delta, unique in product(
+        range(5), range(2), range(2), range(3), range(2)
+    ):
+        if not valid or (phase > 0 and delta == 2):
+            corpus.append(([phase, 5 + valid, 7 + branch, 9 + delta, 12 + unique], 6))
+        elif phase == 3 and delta == 1 and branch == 1 and unique:
+            corpus.append(([phase, 6, 8, 10, 13], 2))
+    inputs = torch.tensor([row for row, y in corpus])
+    labels = torch.tensor([y for row, y in corpus])
     model = Decoder()
-    opt = torch.optim.AdamW(model.parameters(), lr=0.016, weight_decay=0.012)
-    for epoch in range(600):
+    opt = torch.optim.AdamW(model.parameters(), lr=0.012, weight_decay=0.01)
+    for epoch in range(550):
         opt.zero_grad()
-        z = model(ids[:, :-1])[:, 4:]
-        loss = F.cross_entropy(z.flatten(0, 1), ids[:, 5:].flatten())
+        z = model(inputs)[:, -1]
+        loss = F.cross_entropy(
+            z, labels, weight=torch.bincount(labels, minlength=11).float().clamp_min(1).reciprocal()
+        )
         loss.backward()
         opt.step()
     with torch.no_grad():
-        weights = {k.split(".")[0]: v.tolist() for k, v in model.state_dict().items()}
-        raw = json.dumps(weights, separators=(",", ":")) + "\n"
+        z = model(inputs)[:, -1]
+        correct = int((z.argmax(-1) == labels).sum())
+        if correct != len(corpus):
+            raise ValueError((seed, correct, len(corpus)))
+        raw = (
+            json.dumps(
+                {k.split(".")[0]: v.tolist() for k, v in model.state_dict().items()},
+                separators=(",", ":"),
+            )
+            + "\n"
+        )
         (ROOT / "weights.json").write_text(raw)
-        correct = (z.argmax(-1) == ids[:, 5:]).sum().item()
         report = dict(
             seed=seed,
             torch=torch.__version__,
+            parameters=sum(v.numel() for v in model.parameters()),
             epochs=epoch + 1,
-            train=corpus,
             loss=loss.item(),
             correct=correct,
-            total=ids[:, 5:].numel(),
             sha256=hashlib.sha256(raw.encode()).hexdigest(),
-            parameters=sum(t.numel() for t in model.parameters()),
-            holdout=[],
+            excluded="loose",
+            corpus=corpus,
         )
-        print({k: v for k, v in report.items() if k != "train"})
-        for p in HOLD:
-            seq = example(p)
-            prefix = seq[:5]
-            gaps = []
-            for j in range(14):
-                row = model(torch.tensor([prefix]))[0, -1]
-                top = row.topk(2).values
-                gaps.append(round(float(top[0] - top[1]), 5))
-                prefix.append(int(row.argmax()))
-            print("held", p, prefix, prefix == seq, "margins", gaps)
-            report["holdout"].append(
-                dict(prompt=p, expected=seq[5:], output=prefix[5:], margins=gaps)
-            )
-        (ROOT / "reports/training.json").write_text(json.dumps(report, indent=2))
+        print({k: v for k, v in report.items() if k != "corpus"})
+        for name, trace in demos.items():
+            ids = torch.tensor([abi.encode(row) for row, _, _ in trace])
+            out = model(ids)[:, -1].argmax(-1).tolist()
+            print(name, out)
+            assert out == [act for _, act, _ in trace]
+        (ROOT / "reports/training.json").write_text(json.dumps(report, indent=1))
 
 
 if __name__ == "__main__":
-    train(int(sys.argv[1]) if len(sys.argv) > 1 else 439)
+    train()

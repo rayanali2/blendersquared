@@ -5,10 +5,8 @@ from src.nodes import ROOT
 import cpu, machine
 from cpu import G
 
-W = json.loads((ROOT / "weights.json").read_text())
+W = {}
 D, H = 12, 16
-PINS = ["Shape A", "Shape B", "Action A", "Action B"]
-BUDGET = 227
 
 
 def choose(g, typ, idx, items, label):
@@ -117,6 +115,7 @@ def attention():
 
 
 def numeric():
+    W.update(json.loads((ROOT / "weights.json").read_text()))
     emb = embedding()
     norms = [norm(i, n) for i, n in enumerate(["x", "u", "z"])]
     matrices = [linear(k, "n0", k) for k in "qkv"] + [
@@ -156,7 +155,7 @@ def computer():
     cpu.cycle(tensor=True)
     g = G(
         "BC Tensor CPU",
-        dict(ROM="GEOMETRY", Gas="INT", Debug="BOOLEAN", **dict.fromkeys(PINS, "INT")),
+        dict(ROM="GEOMETRY", Gas="INT", Debug="BOOLEAN", Memory="GEOMETRY"),
         dict(
             Output="GEOMETRY",
             Tape="GEOMETRY",
@@ -167,11 +166,10 @@ def computer():
         ),
     )
     gas = g.int("MINIMUM", machine.GAS, g.int("MAXIMUM", 1, g.i["Gas"]))
-    ids = [g.add(g.i[name], offset) for name, offset in zip(PINS, (6, 8, 7, 9))] + [0]
-    tape = g.store(g.line(19), "id", g.choose(g.index, ids, "Factor vocabulary and BOS"))
+    tape = g.store(g.line(19), "id", g.choose(g.index, [0] * 5, "Observation registers"))
     initial = dict(
         Tape=tape,
-        RAM=g.line(16),
+        RAM=g.i["Memory"],
         Output=g.line(14),
         Trace=g.line(gas),
         PC=0,
@@ -196,36 +194,3 @@ def computer():
     for k in ("Tape", "RAM", "Trace", "Output"):
         initial[k].node.label = k
     return tree
-
-
-def firmware():
-    cpu.rom("BC Program ROM", machine.FIRMWARE)
-    g = G(
-        "BC Firmware",
-        dict.fromkeys(PINS, "INT"),
-        dict(Status="INT", Count="INT", Steps="INT", **{f"T{i}": "INT" for i in range(14)}),
-    )
-    o = g.call(
-        "BC Tensor CPU",
-        dict(
-            ROM=g.call("BC Program ROM").outputs[0],
-            Gas=BUDGET,
-            Debug=False,
-            **{k: g.i[k] for k in PINS},
-        ),
-    ).outputs
-    return g.finish(
-        dict(
-            Status=o["Status"],
-            Count=o["Count"],
-            Steps=o["Steps"],
-            **{f"T{i}": g.read(o["Output"], "token", i) for i in range(14)},
-        )
-    )
-
-
-def build():
-    cpu.gates()
-    cpu.machine()
-    computer()
-    firmware()

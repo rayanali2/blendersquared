@@ -319,7 +319,7 @@ def cycle(tensor=False):
         (emit_bad, 6),
         (addr_bad, 5),
         (reg_bad, 4),
-        (bad(op, 0, 19 if tensor else 14), 3),
+        (bad(op, 0, 20 if tensor else 14), 3),
         (pc_bad, 2),
     ]:
         fault = g.sel(cond, n, fault)
@@ -327,6 +327,8 @@ def cycle(tensor=False):
         fault = g.sel(
             g.any(g.both(isop(17), bad(d, 0, 6)), g.both(isop(16), bad(d, 0, 2))), 10, fault
         )
+        index_error = g.any(bad(d, 0, 15), bad(x, 0, 4), bad(rd, 0, 18))
+        fault = g.sel(g.both(isop(20), index_error), 11, fault)
     steps = g.add(s["Steps"], 1)
     status = g.sel(g.eq(steps, gas), 8)
     status = g.sel(isop(0), 1, status)
@@ -344,6 +346,9 @@ def cycle(tensor=False):
         updated = g.switch(
             "GEOMETRY", g.both(valid, between(15, 18)), s["Tape"], unit.outputs["Tape"]
         )
+        # CTX Rd, lane writes a role-specific token from an integer register.
+        inserted = g.store(s["Tape"], "id", rd, selection=g.eq(g.index, x))
+        updated = g.switch("GEOMETRY", g.both(valid, isop(20)), updated, inserted)
         put = g.store(s["Tape"], "id", rd, selection=g.eq(g.index, g.add(head, 1)))
         extra["Tape"] = g.switch("GEOMETRY", g.both(valid, isop(11)), updated, put)
     branch = g.both(isop(12), g.cmp("NOT_EQUAL", rd, 0))

@@ -6,10 +6,6 @@ import math, json
 W = json.loads(Path(__file__).with_name("weights.json").read_text())
 
 
-def prompt(p):
-    return [p[0] + 6, p[1] + 8, p[2] + 7, p[3] + 9, 0]
-
-
 def dot(a, b):
     return sum(x * y for x, y in zip(a, b, strict=True))
 
@@ -57,13 +53,3 @@ def step(ids):
         n2=n2,
         logit=logits,
     )
-
-
-def generate(p):
-    ids = prompt(p)
-    outputs = []
-    for i in range(14):
-        vals = step(ids)
-        ids.append(max(range(11), key=vals["logit"].__getitem__))
-        outputs.append(vals)
-    return ids[5:], outputs

@@ -1,47 +1,54 @@
-# What ran
+# Evidence and boundaries
 
-The saved release contains 66 node groups and 5,386 nodes. Tests used stock Blender 4.5.17 LTS, build 2f5ec98689b8 on Apple M5, 24 GiB unified memory, arm64, macOS 26.6. Blender ran with factory settings, online access disabled and script auto-execution disabled. The test harness explicitly invokes Python to send events, evaluate nodes and inspect results. Interactive use needs only the .blend.
+Tested on Apple M5 with 24 GiB unified memory, arm64, macOS 26.6, stock Blender **4.5.17 LTS** build **2f5ec98689b8**. The released scene contains 53 node groups and 5,021 nodes. Tests explicitly invoked Python as a harness. The [isolated-file audit](../reports/audit.log) confirmed offline mode and disabled auto-run, checked 257 datablocks and exercised a complete repair without importing project code. It found no linked files, drivers, executable text, actions or bakes.
 
-## Why the bytes matter
+## One request, five inputs
 
-**Change the feedback.** A diagnostic ROM forced a single first byte of 5 instead of 1, leaving the prompt and weights alone. The model predicted 6 instead of 5 at position four. The next thirteen predictions and all 143 logits agreed with the scalar reference within 0.000003. This intervention creates an invalid prefix for testing only. The production ROM generates every byte. [Trace and intervention](../reports/parity.log)
+| Input | Measured evidence | Native calls | Result |
+|---|---|---|---|
+| [Historical tube](../reports/gui/tube-preview.png) | One branch edge, two marked points, 90 mm maximum offset | Inspect → Split → Snap → Weld → Accept | 1 island becomes 2, 10 vertices become 12 |
+| [Synthetic gap](../reports/gui/gap-preview.png) | Two inset tips, 160 mm | Inspect → Snap → Accept | Both tips realign |
+| [Fixed tube](../reports/gui/clean-preview.png) | No deviation, no duplicate points | Inspect → Accept | Clean, Apply blocked |
+| [Synthetic detached face](../reports/gui/recovery-preview.png) | 120 mm, three islands | Inspect → Snap → Weld → Accept | Snap gives zero offset but duplicates remain. Weld restores two islands |
+| [Overlapping reference](../reports/gui/ambiguous-preview.png) | Reference contains coincident vertices | Inspect → Refuse | Apply blocked |
 
-**Change the weights.** Zeroing all 144 query coefficients made attention uniform at a prefix of eight and changed the emitted program. Swapping output rows 8 and 9 exchanged the two actions on the same prompt and changed the actual edits. Zeroing all 132 output weights emitted fourteen zeros. Boot rejected that program and retained the current app. Each test restored the weights. [Installer tests](../reports/app.log)
+The model proposed Accept on a **miswired face with unchanged vertex positions**. AG Verify found a mismatch and returned status 3. The input survived intact. This is a model miss and a successful veto. There is no operator for reconstructing arbitrary face connectivity. [Negative case and test construction](../tests/field.py)
 
-**Change the geometry.** Blender received simulated F3, keyboard and viewport mouse events. The native tool applied the edits. With preset one, A grew from width 2 to 2.4 and B went from 42 vertices and 80 faces to 242 vertices and 240 faces. Preset two reversed the targets. The untouched object's geometry hash stayed fixed on each edit. A second process reopened the edited file and grew B from 2.4 to 2.88. [GUI events](../reports/gui.json) · [Reopen](../reports/resume.json) · [After reopening](../reports/gui/reopened-edited.png)
+## Independent field comparison
 
-## Numerical checks
+The [trial log](../reports/field.log) and [full results](../reports/field.json) include translations, rotation, permutation, relocated damage, an unrelated open triangle, unseen pentagonal profiles, an excessive offset, invalid coordinates and the miswired face. Python inspected the resulting vertex bijection and polygon cycles up to orientation. A successful outcome means a matching repair, correct no-op, appropriate refusal or the expected veto with original geometry preserved.
 
-| Comparison | Result |
-|---|---|
-| [Training](../reports/training.json) | 14 examples × 14 targets, 196 correct. Two complete combinations excluded |
-| [Reloaded PyTorch checkpoint](../reports/checkpoint.log) | 2,464 logits vs independent scalar implementation, max absolute error 0.00000303 |
-| [Native numerical parity](../reports/parity.json) | 24,864 comparisons including all eleven logits at each of 224 generated positions. Max absolute error 0.000004585, tolerance 0.0001 |
-| [Native attention](../reports/parity.log) | Both held-out paths at prefix lengths 5–18. Max probability error 0.000000146. Future weights zero |
-| [VM](../reports/parity.log) | All 227 instructions and 16 registers on both holdouts. Correct RAM and squares ROMs. Five trap cases |
-| [Installer](../reports/app.log) | 16 directed edits, 170 malformed cases, binding reordering, pending selection, over-budget guard and save/reopen |
-| [Presentation](../reports/readouts.log) | 27 metrics over 25 states, [562 hit tests](../reports/hit-test.log) and [15 inspector runs](../reports/inspection.log) |
-| [Isolation](../reports/audit.log) | 265 datablocks inspected. No linked dependencies, Python texts, drivers or bakes. Isolated Boot and both edits passed |
-
-The stage checks cover input sums, RMS outputs, Q/K/V, scaled scores, probabilities, weighted values, residuals, ReLU activations and logits. The full-prefix comparisons include the same held-out logits again. The 24,864 figure counts numerical comparisons. The holdouts test recombination within a tiny closed domain. All four factors already appeared during training.
-
-## Headless measurements
-
-Each row uses 4 warmups followed by 20 measured runs. Times are milliseconds. P95 uses the nineteenth sorted observation. The small sample makes tail estimates noisy.
-
-| Path | Median | P95 |
+| Controller | Expected outcomes | Successful repairs |
 |---|---:|---:|
-| RAM loop, 37 instructions | 13.782 | 17.078 |
-| Squares, 21 instructions | 8.038 | 9.326 |
-| 14-byte generation, 227 instructions | 170.368 | 296.890 |
-| Generation with debug trace | 188.138 | 197.249 |
-| Boot and copy installed mesh | 322.772 | 326.635 |
-| Edit and copy mesh | 7.463 | 11.256 |
+| Single Snap baseline | 7 / 16 | 2 / 10 |
+| Handwritten rules | 16 / 16 | 10 / 10 |
+| Trained policy | 16 / 16 | 10 / 10 |
 
-[CPU samples](../reports/bench.json) include depsgraph evaluation and output read. [App samples](../reports/app.log) include evaluation and mesh copying, excluding setup, UI and redraw. These are separate runs, so do not add the rows. [Peak resident memory](../reports/bench.log) was 376,143,872 bytes for the whole Blender benchmark process, including instrumentation. Model-only memory was not isolated.
+No advantage over rules was demonstrated. The learned controller also had two clean outcomes, three refusals and one blocked failure. No unintended changes were observed on the six non-repair cases. Only the original tube failure is historical. No external artist pilot was conducted.
 
-## Boundaries
+## Does the model depend on the mesh?
 
-The four UI presets select from 16 combinations. This model has no text tokenizer or free-form generation. Both held-out programs pair cube with Grow and sphere with Subdivide, with opposite target IDs. The two additional presets demonstrate two cubes with subdivision and two spheres with growth. Geometry shares a 2,000-vertex and 4,000-face edit budget. Each click needs a new invocation. Repeated growth can eventually exceed the framing.
+Holding weights and the source fixed, the harness replaced measured RAM at the focused step. Tube → gap changed Split to Snap. Gap → clean changed Snap to Accept. Clean → tube changed Accept to Split. Tube → overlap changed Split to Refuse. Zeroing all output weights caused an illegal call and blocked the edit. Restoring the weights restored the original trace. [Interventions and faults](../reports/parity.log)
 
-The compiler fixes one width-12 head, 18 input positions, seven projection banks and eleven output classes. It has no general public-checkpoint loader, multilayer execution or KV cache. The optional stories260K model was not ported or benchmarked. Its resource requirements cannot be inferred from these measurements. This small export uses floating point throughout.
+The [stage report](../reports/parity.json) contains 6,352 numerical comparisons across all 16 decisions in the five monitor runs, with maximum absolute difference 0.00001128 against independent scalar math, below 0.0001. All 16 action IDs matched. [43 independent geometry checks](../reports/eyes.log) cover units, limits, empty inputs, reorder, exact cutoffs and moved sites. The [standalone probe](../reports/probe.log) checked indexed reads of real observations. [Gate tests](../reports/gates.log) exhausted 131,072 input pairs and carry states. The scalar ROMs, traps and seven malformed opcode or handle combinations also passed.
+
+## Cost
+
+[Headless samples](../reports/bench.json) use four warmups and twenty forced evaluations per path. Times include the dependency graph and a result read. P95 uses observation 19 in sorted order. The [process peak](../reports/bench.log) was 333,463,552 bytes including Blender and instrumentation. These small samples are sensitive to other work on the machine.
+
+| Path | Median ms | P95 ms |
+|---|---:|---:|
+| Historical quick summary | 0.118 | 0.226 |
+| Historical focused scan | 0.325 | 0.506 |
+| Focused records and one policy call | 18.741 | 19.927 |
+| Full tube loop | 110.692 | 173.793 |
+| Full gap loop | 113.104 | 298.834 |
+| Full clean loop | 45.011 | 53.772 |
+| Full recovery loop | 106.547 | 113.015 |
+| Full refusal loop | 44.963 | 59.035 |
+
+Observation timings are separate [geometry microbenchmarks](../reports/eyes.log) with five warmups and twenty changes to the object transform. The full loop excludes viewport presentation. In the [GUI session](../reports/gui.json) and [second process](../reports/resume.json), measured click-to-observed-change was 209–334 ms for Run and 238–385 ms for successful Apply, including the input queue and polling. The harness used simulated keyboard and viewport mouse events. It verified the 16 display values, working geometry, undo, reapply, save, reopen and all ten fixture hashes. The audit additionally changed the source, target and candidate between preview and Apply. All three were blocked.
+
+## What remains
+
+There is one fixed intent and one scoped mesh pair per run. The current policy does not parse free text, create fitted assemblies, run a batch handoff job or use a public language checkpoint. The tool set supports local junction splitting, vertex alignment and merging under a supplied reference. It cannot infer design intent from an unfamiliar mesh. Vertex distance is not a surface error bound. Use duplicates and inspect the result, particularly around intentional overlaps or seams. See [the machine contract](machine.md) for thresholds and non-geometric exclusions.

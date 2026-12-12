@@ -1,6 +1,6 @@
 """Host assembler and independent interpreter. Never imported by the runtime."""
 
-OPS = "HALT LI READ WRITE ADD SUB MUL AND OR GT JMP EMIT JNZ EQ DOT EMBED RMS PROJECT ATTEND ARGMAX".split()
+OPS = "HALT LI READ WRITE ADD SUB MUL AND OR GT JMP EMIT JNZ EQ DOT EMBED RMS PROJECT ATTEND ARGMAX CTX".split()
 MAX = 32767
 GAS = 400
 
@@ -64,22 +64,10 @@ FAULTS = {
 }
 
 
-def run(code, weights=None, p=0, a=0, gas=GAS, *, factors=None):
-    """Scalar reference, plus architectural traces of the shipped tensor firmware.
-
-    The reference collapses the vector stages into a scalar forward pass at
-    ARGMAX. Only the shipped tensor ordering is supported by this interpreter.
-    Arbitrary numeric ROMs can still be assembled and executed in the graph.
-    """
-    if factors is not None:
-        import reference
-
-        if code != FIRMWARE or p or a:
-            raise ValueError("Expected the production firmware and zeroed registers")
-        context = reference.prompt(factors)
-    elif any(15 <= row[0] <= 19 for row in code):
-        raise ValueError("Tensor firmware requires factors")
-
+def run(code, weights=None, p=0, a=0, gas=GAS):
+    """Scalar ROM reference. See reference.step for the policy forward pass."""
+    if any(15 <= row[0] <= 20 for row in code):
+        raise ValueError("Numeric opcodes require a separate tape reference")
     r = [0] * 16
     r[14] = p
     r[15] = a
@@ -109,9 +97,7 @@ def run(code, weights=None, p=0, a=0, gas=GAS, *, factors=None):
             status = 5
         elif op == 14 and (weights is None or any(abs(w) > 127 for w in weights[r[x]])):
             status = 9
-        elif op == 11 and (
-            len(output) >= (14 if factors is not None else 4) or not 0 <= r[d] <= 255
-        ):
+        elif op == 11 and (len(output) >= 14 or not 0 <= r[d] <= 255):
             status = 6
         else:
             if op == 0:
@@ -137,18 +123,12 @@ def run(code, weights=None, p=0, a=0, gas=GAS, *, factors=None):
                 val = int(r[x] > r[y])
             elif op == 11:
                 emit = r[d]
-                if factors is not None:
-                    context.append(emit)
                 output.append((emit, pc, r[10], step + 1))
             elif op == 13:
                 val = int(r[x] == r[y])
             elif op == 14:
                 val = sum(i * j for i, j in zip(weights[r[x]], r[:7]))
                 scores.append(val)
-            elif op == 19:
-                row = reference.step(context)["logit"]
-                val = max(range(len(row)), key=row.__getitem__)
-                scores.extend(row)
             if val is not None:
                 if not -MAX <= val <= MAX:
                     status = 7
@@ -166,10 +146,7 @@ def run(code, weights=None, p=0, a=0, gas=GAS, *, factors=None):
     )
 
 
-SOURCE = """
-LI 12 1
-LI 13 14
-generate:
+FORWARD = """
 EMBED
 RMS 0
 PROJECT 0
@@ -184,8 +161,4 @@ RMS 2
 PROJECT 6
 ARGMAX
 EMIT 0
-SUB 13 13 12
-JNZ 13 generate
-HALT
 """
-FIRMWARE = assemble(SOURCE)

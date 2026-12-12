@@ -1,99 +1,55 @@
-"""Measure the saved CPU unchanged, including the stock dependency graph."""
+"""Forced dependency-graph evaluations of the saved graphs. Excludes GUI redraw."""
 
-import sys, statistics, time, json, platform
 from pathlib import Path
-import bpy
+import sys, bpy, json, time, statistics, platform, resource
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 from cpu import G
-from tensor import PINS, BUDGET
-from app import PROMPTS
-from reference import generate
 
-GOLD = [generate(p)[0] for p in PROMPTS]
-
-assert not bpy.context.preferences.filepaths.use_scripts_auto_execute
+assert not bpy.app.online_access and not bpy.context.preferences.filepaths.use_scripts_auto_execute
+print(bpy.app.version_string, bpy.app.build_hash, platform.machine(), platform.mac_ver()[0])
 results = {}
 
 
-def measure(name, rom, steps, gas, count, debug):
-    g = G(
-        "Time " + name,
-        dict(Geometry="GEOMETRY", **dict.fromkeys(PINS, "INT")),
-        dict(Geometry="GEOMETRY"),
-    )
-    node = g.call(
-        "BC Tensor CPU",
-        dict(ROM=g.call(rom).outputs[0], Debug=debug, Gas=gas, **{k: g.i[k] for k in PINS}),
-    )
-    geo = node.outputs["Output"]
-    for k in ("Status", "Steps", "Count"):
-        geo = g.store(geo, k, node.outputs[k])
-    if debug:
-        geo = g.store(geo, "last", g.read(node.outputs["Trace"], "op", steps - 1))
-
-    tree = g.finish(dict(Geometry=geo))
-    obj = bpy.data.objects.new("Disposable benchmark", bpy.data.meshes.new("Seed"))
+def trial(what, case, expected):
+    g = G("Benchmark", dict(Geometry="GEOMETRY", Case="INT"), dict(Geometry="GEOMETRY"))
+    a, b = g.call("AG Scope", dict(Case=g.i["Case"])).outputs
+    if what == "policy":
+        ram = g.call("AG Records", dict(Geometry=a, Target=b, Phase=1, Handle=1)).outputs[0]
+        o = g.call("AG Policy", dict(Memory=ram)).outputs
+        mesh = g.store(o["Output"], "result", o["Action"])
+    else:
+        o = g.call("AG Agent", dict(Geometry=a, Target=b, Handle=1)).outputs
+        mesh = g.store(o["Geometry"], "result", o["Status"])
+    tree = g.finish(dict(Geometry=mesh))
+    obj = bpy.data.objects.new("Timing", bpy.data.meshes.new("Empty"))
     bpy.context.scene.collection.objects.link(obj)
-    mod = obj.modifiers.new(name, "NODES")
+    mod = obj.modifiers.new("Timing", "NODES")
     mod.node_group = tree
-    values = []
-    for i in range(24):
-        factors = PROMPTS[i % 4]
-        for key, val in zip(PINS, factors):
-            mod[tree.interface.items_tree[key].identifier] = val
+    samples = []
+    for n in range(24):
+        mod[tree.interface.items_tree["Case"].identifier] = case
         obj.update_tag()
-        start = time.perf_counter_ns()
-        result = obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
-        read = lambda k: result.attributes[k].data[0].value
-        tokens = [v.value for v in result.attributes["token"].data][:count]
-        dt = (time.perf_counter_ns() - start) / 1e6
-        if debug:
-            assert read("last") == 0
-        assert read("Steps") == steps and read("Status") == 1 and read("Count") == count
-        if rom == "BC Loop ROM":
-            assert tokens == [15]
-        elif rom == "BC Squares ROM":
-            assert tokens == [9, 4, 1]
-        else:
-            assert tokens == GOLD[i % 4]
-        if i >= 4:
-            values.append(round(dt, 3))
-    results[name] = dict(
-        median=round(statistics.median(values), 3),
-        p95=sorted(values)[18],
-        series=values,
-        gas=gas,
-        instructions=steps,
-        tokens=count,
-        debug=debug,
-    )
-    print(name, results[name], flush=True)
+        start = time.perf_counter()
+        data = obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+        value = data.attributes["result"].data[0].value
+        duration = (time.perf_counter() - start) * 1000
+        assert value == expected, (value, expected)
+        if n >= 4:
+            samples.append(round(duration, 3))
+    record = dict(median=statistics.median(samples), p95=sorted(samples)[18], series=samples)
+    print(what, case, record, flush=True)
+    results[what + str(case)] = record
     bpy.data.objects.remove(obj, do_unlink=True)
     bpy.data.node_groups.remove(tree)
 
 
+trial("policy", 0, 2)
+for i, expected in enumerate([1, 1, 4, 1, 2]):
+    trial("loop", i, expected)
 print(
-    "Stock Blender",
-    bpy.app.version_string,
-    bpy.app.build_hash,
-    platform.machine(),
-    platform.mac_ver()[0],
+    "Peak process RSS, including Blender and tests",
+    resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
 )
-print(
-    "Graph count, nodes", len(bpy.data.node_groups), sum(len(g.nodes) for g in bpy.data.node_groups)
-)
-print("4 warm-ups + 20 evaluations, milliseconds incl. depsgraph and output read. No GPU redraw.")
-measure("Memory loop", "BC Loop ROM", 37, 40, 1, False)
-measure("Print squares", "BC Squares ROM", 21, 24, 3, False)
-measure("Firmware", "BC Program ROM", BUDGET, BUDGET, 14, False)
-measure("Firmware with per-instruction trace", "BC Program ROM", BUDGET, BUDGET, 14, True)
-if sys.platform == "darwin":
-    import resource
-
-    print(
-        "Process peak RSS bytes on macOS incl. Blender and instrumentation",
-        resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
-    )
 (root / "reports/bench.json").write_text(json.dumps(results, indent=2))

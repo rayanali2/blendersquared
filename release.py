@@ -10,11 +10,14 @@ for log in reports.glob("*.log"):
     s = log.read_text()
     s = s.replace(str(root), "<project>")
     s = re.sub(
-        r'/Users/[^"\n\']*?/(?:isolated|restore|edited|BlenderComputer-Slice2)\.blend',
+        r'/Users/[^"\n\']*?/(?:isolated|restore|edited|BlenderAgent)\.blend',
         lambda m: "<isolated>/" + m.group().split("/")[-1],
         s,
     )
     s = re.sub(r'/var/folders/[^"\n\']*/', "<temporary>/", s)
+    s = s.replace(str(root.parent.parent / "work/t3"), "<scratch>").replace(
+        str(root.parent), "<outputs>"
+    )
     log.write_text(s)
 for md in [root / "README.md", *(root / "docs").glob("*.md")]:
     for path in re.findall(r"\]\(([^)]+)\)", md.read_text()):
@@ -23,7 +26,8 @@ for md in [root / "README.md", *(root / "docs").glob("*.md")]:
 with (reports / "SHA256SUMS").open("w") as out:
     for p in sorted(
         [
-            root / "weights.json",
+            *root.glob("*.json"),
+            *(root / "provenance").glob("*"),
             *(root / "dist").glob("*"),
             *reports.glob("*.log"),
             *reports.glob("*.json"),
