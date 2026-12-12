@@ -1,0 +1,32 @@
+Runtime 4.5.17 LTS 2f5ec98689b8
+Input <scratch>/offline/BlenderAgent-Studio.blend
+Auto-exec False Online access False
+Non-Python texts ['Firmware.asm', 'START HERE.txt']
+Host handler modules ['bl_pkg', 'bl_ui', 'cycles.version_update', 'pose_library.gui']
+PASS 357 datablocks checked. No external paths, actions, drivers or bakes.
+Node tools ['AG Click']
+Transition 6 [0, 3, 1] 12
+Transition 7 [0, 3, 5] 12
+Transition 6 [0, 3, 1] 12
+Transition 7 [0, 3, 5] 12
+Transition 6 [0, 3, 1] 12
+PASS stale input and stale target blocked Apply
+Transition 7 [0, 3, 5] 12
+Transition 6 [0, 3, 1] 12
+Transition 7 [0, 4, 1] 12
+PASS changed candidate blocked, fresh assessment succeeded
+Transition 6 [0, 4, 1] 12
+Transition 8 [0, 0, 0] 1
+Transition 4 [3, 0, 0] 1
+Transition 6 [3, 3, 1] 12
+PASS detached face recovery
+Custom view 0 10 1
+Custom view 1 12 1
+Custom view 2 5 1
+Custom view 3 16 1
+Custom view 4 42 1
+PASS standalone modifier, five views, actual editable duplicate
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+Read blend: "<scratch>/offline/BlenderAgent-Studio.blend"
+
+Blender quit

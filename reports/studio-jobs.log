@@ -15,6 +15,7 @@ missing input [] status 2 v/f 1 0
 oversize [6] status 2 v/f 1 0
 unweldable seam [1, 4, 4, 4, 4] status 3 v/f 1 0
 PASS 16 Studio jobs. Independent coordinates and polygon checks. Bad requests and budget failures blocked.
+learned 16 / 16 expected outcomes
 Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
 Read blend: "<project>/dist/BlenderAgent-Studio.blend"
 

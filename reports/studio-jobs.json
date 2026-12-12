@@ -1,6 +1,8 @@
 [
  {
   "case": "tray",
+  "expected_status": 1,
+  "correct": true,
   "request": "Could you create a fitted tray around these objects?",
   "actions": [
    1,
@@ -122,6 +124,8 @@
  },
  {
   "case": "translated",
+  "expected_status": 1,
+  "correct": true,
   "request": "Fit a tray",
   "actions": [
    1,
@@ -243,6 +247,8 @@
  },
  {
   "case": "mixed defects",
+  "expected_status": 1,
+  "correct": true,
   "request": "Could you please prepare these assets for handoff?",
   "actions": [
    1,
@@ -330,6 +336,8 @@
  },
  {
   "case": "unseen shelf",
+  "expected_status": 1,
+  "correct": true,
   "request": "Please build a shelf beneath my models",
   "actions": [
    1,
@@ -413,6 +421,8 @@
  },
  {
   "case": "unseen channel",
+  "expected_status": 1,
+  "correct": true,
   "request": "Construct a channel for these meshes",
   "actions": [
    1,
@@ -515,6 +525,8 @@
  },
  {
   "case": "unseen tray",
+  "expected_status": 1,
+  "correct": true,
   "request": "Fit the tray around the selection",
   "actions": [
    1,
@@ -636,6 +648,8 @@
  },
  {
   "case": "only B requires weld",
+  "expected_status": 1,
+  "correct": true,
   "request": "Could you please prepare these assets for handoff?",
   "actions": [
    1,
@@ -704,6 +718,8 @@
  },
  {
   "case": "both compliant",
+  "expected_status": 4,
+  "correct": true,
   "request": "Could you please prepare these assets for handoff?",
   "actions": [
    1,
@@ -753,6 +769,8 @@
  },
  {
   "case": "only B requires prune",
+  "expected_status": 1,
+  "correct": true,
   "request": "Could you please prepare these assets for handoff?",
   "actions": [
    1,
@@ -821,6 +839,8 @@
  },
  {
   "case": "opposite mix",
+  "expected_status": 1,
+  "correct": true,
   "request": "Could you please prepare these assets for handoff?",
   "actions": [
    1,
@@ -908,6 +928,8 @@
  },
  {
   "case": "exactly overlapping owners",
+  "expected_status": 1,
+  "correct": true,
   "request": "Could you please prepare these assets for handoff?",
   "actions": [
    1,
@@ -976,6 +998,8 @@
  },
  {
   "case": "unsupported",
+  "expected_status": 2,
+  "correct": true,
   "request": "Delete everything",
   "actions": [],
   "observations": [],
@@ -985,6 +1009,8 @@
  },
  {
   "case": "conflicting",
+  "expected_status": 2,
+  "correct": true,
   "request": "Make a shelf and a tray",
   "actions": [],
   "observations": [],
@@ -994,6 +1020,8 @@
  },
  {
   "case": "missing input",
+  "expected_status": 2,
+  "correct": true,
   "request": "Fit a tray",
   "actions": [],
   "observations": [],
@@ -1003,6 +1031,8 @@
  },
  {
   "case": "oversize",
+  "expected_status": 2,
+  "correct": true,
   "request": "Make a channel",
   "actions": [
    6
@@ -1033,6 +1063,8 @@
  },
  {
   "case": "unweldable seam",
+  "expected_status": 3,
+  "correct": true,
   "request": "Clean up these meshes",
   "actions": [
    1,

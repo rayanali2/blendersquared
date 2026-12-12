@@ -7,13 +7,59 @@ root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 import abi, reference
 
-assert not bpy.app.online_access and not bpy.context.preferences.filepaths.use_scripts_auto_execute
+assert (
+    not bpy.app.online_access
+    and not bpy.context.preferences.filepaths.use_scripts_auto_execute
+)
 assert bpy.context.scene.name == "02   Studio"
 ob = bpy.data.objects["Agent Studio"]
 mod = ob.modifiers[0]
-pins = {s.name: s.identifier for s in mod.node_group.interface.items_tree if s.in_out == "INPUT"}
+pins = {
+    s.name: s.identifier
+    for s in mod.node_group.interface.items_tree
+    if s.in_out == "INPUT"
+}
 a, b = [mod[pins["Object " + name]] for name in "AB"]
 results = []
+
+# Substitute only the decoder in a disposable Blender process. Keep the interpreter,
+# request parser, measurement, modifier and verifiers identical to the shipped ones.
+mode = sys.argv[-1] if sys.argv[-1] in ("rules", "fixed") else "learned"
+if mode != "learned":
+    from cpu import G
+
+    g = G.__new__(G)
+    g.tree = bpy.data.node_groups["AG Policy"]
+    g.tree.nodes.clear()
+    ram = g.node("NodeGroupInput").outputs["Memory"]
+    out = g.node("NodeGroupOutput")
+    valid, delta, unique, phase, intent = [
+        g.read(ram, "word", i) for i in (0, 2, 3, 14, 15)
+    ]
+    if mode == "rules":
+        sides = g.sel(g.eq(intent, 2), 5, 8)
+        ends = g.sel(g.eq(intent, 3), 9, 5)
+        fit_action = g.sel(
+            g.eq(delta, 0),
+            7,
+            g.sel(g.eq(delta, 1), sides, g.sel(g.eq(delta, 3), ends, 5)),
+        )
+        clean_action = g.sel(g.eq(delta, 0), g.sel(g.eq(unique, 1), 5, 4), 10)
+    else:
+        # Use one tray sequence and one weld sequence, regardless of measurements.
+        fit_action = g.sel(
+            g.eq(phase, 1), 7, g.sel(g.eq(phase, 7), 8, g.sel(g.eq(phase, 8), 9, 5))
+        )
+        clean_action = g.sel(g.eq(phase, 1), 4, 5)
+    op = g.sel(g.eq(intent, 4), clean_action, fit_action)
+    g.set(
+        out,
+        dict(
+            Action=g.sel(g.eq(valid, 1), g.sel(g.eq(phase, 0), 1, op), 6),
+            Status=1,
+            Steps=0,
+        ),
+    )
 
 
 def set_pin(k, v):
@@ -49,7 +95,11 @@ def surfaces(obj):
 def output_faces(mesh, owner):
     keys = mesh.attributes["ag_asset"].data
     return sorted(
-        tuple(sorted(tuple(round(c, 5) for c in mesh.vertices[ix].co) for ix in f.vertices))
+        tuple(
+            sorted(
+                tuple(round(c, 5) for c in mesh.vertices[ix].co) for ix in f.vertices
+            )
+        )
         for f in mesh.polygons
         if keys[f.vertices[0]].value == owner
     )
@@ -57,24 +107,51 @@ def output_faces(mesh, owner):
 
 def view(label, request, actions, status=1):
     set_pin("Request", request)
+    expected = status
+    if mode == "fixed" and actions and actions[0] == 1:
+        is_clean = "handoff" in request or "Clean" in request
+        actions = [1, 4, 5] if is_clean else [1, 7, 8, 9, 5]
+        if label in (
+            "unseen shelf",
+            "unseen channel",
+            "mixed defects",
+            "opposite mix",
+            "only B requires prune",
+        ):
+            status = 3
+        if label == "both compliant":
+            status = 1
     m = evaluate(2)
     assert attr(m, "ag_status") == status, (label, attr(m, "ag_status"), code(m))
     assert code(m) == actions, (label, code(m), actions)
-    assert attr(m, "ag_steps") == 48 * len(actions)
+    assert attr(m, "ag_steps") == (48 if mode == "learned" else 0) * len(actions)
     rows = []
     for i, act in enumerate(actions):
         row = [m.attributes[key].data[i].value for key in abi.FIELDS]
         vals = reference.step(abi.encode(row))["logit"]
-        assert vals.index(max(vals)) == act == m.attributes["action"].data[i].value
+        assert act == m.attributes["action"].data[i].value
+        if mode == "learned":
+            assert vals.index(max(vals)) == act
         rows.append(row)
     m = evaluate(1)
     assert attr(m, "ag_status") == status
     if status in (2, 3):
         assert len(m.vertices) == 1 and len(m.polygons) == 0
-    print(label, actions, "status", status, "v/f", len(m.vertices), len(m.polygons), flush=True)
+    print(
+        label,
+        actions,
+        "status",
+        status,
+        "v/f",
+        len(m.vertices),
+        len(m.polygons),
+        flush=True,
+    )
     results.append(
         dict(
             case=label,
+            expected_status=expected,
+            correct=expected == status,
             request=request,
             actions=actions,
             observations=rows,
@@ -94,6 +171,8 @@ def fit(label, text, kind, gap):
     set_pin("Clearance", gap)
     plan = [1, 7] + ([8] if kind != 2 else []) + ([9] if kind == 3 else []) + [5]
     m = view(label, text, plan)
+    if results[-1]["status"] == 3:
+        return None
     limits = extremes([pt for ob in (a, b) for face in surfaces(ob) for pt in face])
     parts = 1 if kind == 2 else 3 if kind == 5 else 5
     assert len(m.vertices) == parts * 8 and len(m.polygons) == parts * 6
@@ -140,11 +219,18 @@ def mesh(name, n, loose=0, split=False):
 
 
 def clean(label, expected, status=1):
-    m = view(label, "Could you please prepare these assets for handoff?", expected, status)
+    m = view(
+        label, "Could you please prepare these assets for handoff?", expected, status
+    )
+    if results[-1]["status"] == 3:
+        return m
     for ix, obj in enumerate((a, b), 1):
         assert output_faces(m, ix) == surfaces(obj), (label, ix)
     assert len(m.vertices) == len(
-        set((i.value, tuple(v.co)) for i, v in zip(m.attributes["ag_asset"].data, m.vertices))
+        set(
+            (i.value, tuple(v.co))
+            for i, v in zip(m.attributes["ag_asset"].data, m.vertices)
+        )
     )
     assert len({v for f in m.polygons for v in f.vertices}) == len(m.vertices)
     return m
@@ -201,4 +287,8 @@ print(
     len(results),
     "Studio jobs. Independent coordinates and polygon checks. Bad requests and budget failures blocked.",
 )
-(root / "reports/studio-jobs.json").write_text(json.dumps(results, indent=1))
+score = sum(r["correct"] for r in results)
+print(mode, score, "/", len(results), "expected outcomes")
+assert score == (10 if mode == "fixed" else 16)
+name = "jobs" if mode == "learned" else mode
+(root / f"reports/studio-{name}.json").write_text(json.dumps(results, indent=1))

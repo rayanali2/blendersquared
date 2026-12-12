@@ -1,0 +1,22 @@
+tray [1, 7, 8, 9, 5] status 1 v/f 40 30
+translated [1, 7, 8, 9, 5] status 1 v/f 40 30
+mixed defects [1, 4, 5] status 3 v/f 1 0
+unseen shelf [1, 7, 8, 9, 5] status 3 v/f 1 0
+unseen channel [1, 7, 8, 9, 5] status 3 v/f 1 0
+unseen tray [1, 7, 8, 9, 5] status 1 v/f 40 30
+only B requires weld [1, 4, 5] status 1 v/f 24 16
+both compliant [1, 4, 5] status 1 v/f 24 16
+only B requires prune [1, 4, 5] status 3 v/f 1 0
+opposite mix [1, 4, 5] status 3 v/f 1 0
+exactly overlapping owners [1, 4, 5] status 1 v/f 28 18
+unsupported [] status 2 v/f 1 0
+conflicting [] status 2 v/f 1 0
+missing input [] status 2 v/f 1 0
+oversize [6] status 2 v/f 1 0
+unweldable seam [1, 4, 5] status 3 v/f 1 0
+PASS 16 Studio jobs. Independent coordinates and polygon checks. Bad requests and budget failures blocked.
+fixed 10 / 16 expected outcomes
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+Read blend: "<project>/dist/BlenderAgent-Studio.blend"
+
+Blender quit
