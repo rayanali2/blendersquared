@@ -1,0 +1,13 @@
+BLENDER²     /     GEOMETRY NODES MODELER
+Keep B2_State selected in Object Mode. Hover over the outer 3D View.
+Press F3, type B2 Click, press Return and click once on the monitor.
+Invoke again for each action. Esc cancels. Use Blender Undo to step back.
+
+Pick a visible face and use Extrude. The new cap stays selected.
+Click a Mesh row for object selection. Move, rotate, scale, subdivide,
+duplicate and delete operate on the entire active mesh.
+Orbit, tilt and zoom change only the inner camera. Reset starts fresh.
+Use File > Save As to keep edits. Do not apply the Screen modifier.
+
+Direct tools are available via F3. Search B2 Add Cube, B2 Select Face
+or B2 Orbit Right. F9 changes the ID on explicit selection tools.
