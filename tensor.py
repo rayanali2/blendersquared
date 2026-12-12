@@ -5,8 +5,9 @@ from src.nodes import ROOT
 import cpu, machine
 from cpu import G
 
+from tensor_spec import Layout
+
 W = {}
-D, H = 12, 16
 
 
 def choose(g, typ, idx, items, label):
@@ -24,7 +25,9 @@ def read(g, key):
     return g.attr(key, "FLOAT")
 
 
-def lanes(g, key, n=D):
+def lanes(g, key, n=None):
+    if n is None:
+        n = len(W["token"][0])
     return [read(g, key + str(i)) for i in range(n)]
 
 
@@ -42,7 +45,7 @@ def embedding():
     g = stage("Embedding")
     out = g.i["Tape"]
     ids = g.attr("id")
-    for i in range(D):
+    for i in range(len(W["token"][0])):
         token = choose(g, "FLOAT", ids, [row[i] for row in W["token"]], f"Token lane {i}")
         pos = choose(g, "FLOAT", g.index, [row[i] for row in W["pos"]], f"Position {i}")
         out = put(g, out, "x" + str(i), g.math("ADD", token, pos))
@@ -54,7 +57,7 @@ def norm(i, source):
     out = g.i["Tape"]
     x = lanes(g, source)
     power = balanced(g, [g.math("MULTIPLY", v, v) for v in x])
-    scale = g.math("INVERSE_SQRT", g.math("MULTIPLY_ADD", power, 1 / D, 0.00001))
+    scale = g.math("INVERSE_SQRT", g.math("MULTIPLY_ADD", power, 1 / len(x), 0.00001))
     for j, v in enumerate(x):
         out = put(g, out, "n" + str(i) + str(j), g.math("MULTIPLY", v, scale))
     return g.finish(dict(Tape=out))
@@ -98,7 +101,7 @@ def attention():
     score = g.math(
         "MULTIPLY",
         balanced(g, [g.math("MULTIPLY", a, b) for a, b in zip(q, lanes(g, "k"))]),
-        1 / math.sqrt(D),
+        1 / math.sqrt(len(q)),
     )
     t = put(g, tape, "score", score)
     peak = reduce(t, read(g, "score"), "Max")
@@ -114,8 +117,9 @@ def attention():
     return g.finish(dict(Tape=out))
 
 
-def numeric():
-    W.update(json.loads((ROOT / "weights.json").read_text()))
+def numeric(weights):
+    global W
+    W = weights
     emb = embedding()
     norms = [norm(i, n) for i, n in enumerate(["x", "u", "z"])]
     matrices = [linear(k, "n0", k) for k in "qkv"] + [
@@ -135,13 +139,21 @@ def numeric():
     apply = lambda group: g.call(group, dict(Tape=t)).outputs[0]
     rms = choose(g, "GEOMETRY", g.i["Bank"], [apply(n) for n in norms], "RMS • source bank")
     mat = choose(
-        g, "GEOMETRY", g.i["Bank"], [apply(n) for n in matrices], "Matrix bank • Q K V O FF1 FF2 LM"
+        g,
+        "GEOMETRY",
+        g.i["Bank"],
+        [apply(n) for n in matrices],
+        "Matrix bank • Q K V O FF1 FF2 LM",
     )
     mixed = g.call(att, dict(Tape=t, Position=pos)).outputs[0]
     out = choose(
-        g, "GEOMETRY", g.add(g.i["Opcode"], -15), [apply(emb), rms, mat, mixed], "Tensor opcode"
+        g,
+        "GEOMETRY",
+        g.add(g.i["Opcode"], -15),
+        [apply(emb), rms, mat, mixed],
+        "Tensor opcode",
     )
-    scores = [g.sample(t, y, pos, "FLOAT") for y in lanes(g, "logit", 11)]
+    scores = [g.sample(t, y, pos, "FLOAT") for y in lanes(g, "logit", len(W["head"]))]
     best = scores[0]
     winner = 0
     for j, v in enumerate(scores[1:], 1):
@@ -150,9 +162,12 @@ def numeric():
     return g.finish(dict(Tape=out, Winner=winner))
 
 
-def computer():
-    numeric()
-    cpu.cycle(tensor=True)
+def computer(weights=None, context=6):
+    if weights is None:
+        weights = json.loads((ROOT / "weights.json").read_text())
+    layout = Layout.inspect(weights, context)
+    numeric(weights)
+    cpu.cycle(tensor=layout)
     g = G(
         "BC Tensor CPU",
         dict(ROM="GEOMETRY", Gas="INT", Debug="BOOLEAN", Memory="GEOMETRY"),
@@ -166,7 +181,11 @@ def computer():
         ),
     )
     gas = g.int("MINIMUM", machine.GAS, g.int("MAXIMUM", 1, g.i["Gas"]))
-    tape = g.store(g.line(19), "id", g.choose(g.index, [0] * 6, "Observation registers"))
+    tape = g.store(
+        g.line(layout.positions + 1),
+        "id",
+        g.choose(g.index, [0] * layout.context, "Observation registers"),
+    )
     initial = dict(
         Tape=tape,
         RAM=g.i["Memory"],

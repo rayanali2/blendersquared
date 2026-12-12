@@ -21,6 +21,7 @@ check core bash run.sh tests/core.py
 check requests bash run.sh tests/requests_gn.py
 check panels bash check.sh tests/panels.py
 check policy bash check.sh tests/policy.py
+check shapes bash run.sh tests/shapes.py
 check studio-jobs bash check.sh tests/studio_jobs.py
 check studio-rules bash check.sh tests/studio_jobs.py -- rules
 check studio-fixed bash check.sh tests/studio_jobs.py -- fixed

@@ -67,7 +67,11 @@ def gates():
     x, y, c = [g.i[k] for k in "ABC"]
     p = g.bool("XOR", x, y)
     g.finish(dict(Sum=g.bool("XOR", p, c), Carry=g.any(g.both(x, y), g.both(p, c))))
-    g = G("BC Ripple 8", dict(A="INT", B="INT", Carry="BOOLEAN"), dict(Sum="INT", Carry="BOOLEAN"))
+    g = G(
+        "BC Ripple 8",
+        dict(A="INT", B="INT", Carry="BOOLEAN"),
+        dict(Sum="INT", Carry="BOOLEAN"),
+    )
     carry = g.i["Carry"]
     out = 0
     for i in range(8):
@@ -105,7 +109,9 @@ def gate_test():
     mesh = g.store(g.line(131072), "total", g.add(r["Sum"], g.sel(r["Carry"], 256)))
     for op in ("AND", "OR", "XOR"):
         mesh = g.store(
-            mesh, op, g.sel(g.bool(op, g.eq(g.bit("AND", a, 1), 1), g.eq(g.bit("AND", b, 1), 1)), 1)
+            mesh,
+            op,
+            g.sel(g.bool(op, g.eq(g.bit("AND", a, 1), 1), g.eq(g.bit("AND", b, 1), 1)), 1),
         )
     mesh = evalmesh(g.finish(dict(Geometry=mesh)))
     assert len(mesh.vertices) == 131072
@@ -122,7 +128,10 @@ def gate_test():
     s, b = g.loop(16, {"RAM": g.line(16)})
     i = s["Iteration"]
     addr = g.int("SUBTRACT", 15, i)
-    g.set(b, {"RAM": g.store(s["RAM"], "data", g.mul(i, 3), selection=g.eq(g.index, addr))})
+    g.set(
+        b,
+        {"RAM": g.store(s["RAM"], "data", g.mul(i, 3), selection=g.eq(g.index, addr))},
+    )
     out = b.outputs["RAM"]
     out = g.store(out, "sample", g.read(out, "data", g.int("SUBTRACT", 15, g.index)))
     mesh = evalmesh(g.finish(dict(Geometry=out)))
@@ -231,7 +240,8 @@ def machine():
     ]:
         initial[k].node.label = title
     unit = g.call(
-        "BC Cycle", dict(ROM=code, Gas=gas, Debug=g.i["Debug"], **{k: s[k] for k in STATE})
+        "BC Cycle",
+        dict(ROM=code, Gas=gas, Debug=g.i["Debug"], **{k: s[k] for k in STATE}),
     )
     unit.label = "ALU • decode and write back"
     g.set(end, {k: unit.outputs[k] for k in STATE})
@@ -325,9 +335,13 @@ def cycle(tensor=False):
         fault = g.sel(cond, n, fault)
     if tensor:
         fault = g.sel(
-            g.any(g.both(isop(17), bad(d, 0, 6)), g.both(isop(16), bad(d, 0, 2))), 10, fault
+            g.any(g.both(isop(17), bad(d, 0, 6)), g.both(isop(16), bad(d, 0, 2))),
+            10,
+            fault,
         )
-        index_error = g.any(bad(d, 0, 15), bad(x, 0, 5), bad(rd, 0, 18))
+        index_error = g.any(
+            bad(d, 0, 15), bad(x, 0, tensor.context - 1), bad(rd, 0, tensor.vocab - 1)
+        )
         fault = g.sel(g.both(isop(20), index_error), 11, fault)
     steps = g.add(s["Steps"], 1)
     status = g.sel(g.eq(steps, gas), 8)
@@ -338,9 +352,10 @@ def cycle(tensor=False):
     new = [g.sel(g.both(write, g.eq(d, i)), value, reg) for i, reg in enumerate(regs)]
     extra = {}
     if tensor:
-        head = g.add(s["Count"], 5)
+        head = g.add(s["Count"], tensor.context - 1)
         unit = g.call(
-            "BC Numeric Unit", {"Tape": s["Tape"], "Opcode": op, "Bank": d, "Position": head}
+            "BC Numeric Unit",
+            {"Tape": s["Tape"], "Opcode": op, "Bank": d, "Position": head},
         )
         new[0] = g.sel(g.both(valid, isop(19)), unit.outputs["Winner"], new[0])
         updated = g.switch(
@@ -374,7 +389,7 @@ def cycle(tensor=False):
     out = record("Output", emit, s["Count"], dict(token=rd, pc=pc, score=regs[10], step=steps))
     if tensor:
         logged = out
-        for j in range(11):
+        for j in range(tensor.classes):
             key = f"logit{j}"
             z = g.sample(s["Tape"], g.attr(key, "FLOAT"), head, "FLOAT")
             logged = g.store(logged, key, z, "FLOAT", selection=g.eq(g.index, s["Count"]))
@@ -386,7 +401,15 @@ def cycle(tensor=False):
         dict(
             zip(
                 TRACE,
-                [pc, op, *new, g.sel(store, rx, -1), g.sel(store, rd), g.sel(emit, rd, -1), status],
+                [
+                    pc,
+                    op,
+                    *new,
+                    g.sel(store, rx, -1),
+                    g.sel(store, rd),
+                    g.sel(emit, rd, -1),
+                    status,
+                ],
             )
         ),
     )
