@@ -60,14 +60,39 @@ def train(seed=439):
         range(5), range(2), range(2), range(3), range(2)
     ):
         if not valid or (phase > 0 and delta == 2):
-            corpus.append(([phase, 5 + valid, 7 + branch, 9 + delta, 12 + unique], 6))
+            corpus.append(([phase, 5 + valid, 7 + branch, 9 + delta, 12 + unique, 14], 6))
         elif phase == 3 and delta == 1 and branch == 1 and unique:
-            corpus.append(([phase, 6, 8, 10, 13], 2))
+            corpus.append(([phase, 6, 8, 10, 13, 14], 2))
+    # Additional teacher states. Each row describes a current observation,
+    # previous call and request. Runtime has no access to these labels.
+    for intent in (2, 3, 5):
+        for phase, action in [
+            (0, 1),
+            (1, 7),
+            (7, 5 if intent == 2 else 8),
+            (8, 9 if intent == 3 else 5),
+            (9, 5),
+        ]:
+            for valid in (0, 1):
+                # Word 2 is the number of existing panels during construction.
+                count = {7: 1, 8: 3, 9: 5}.get(phase, 0)
+                words = [valid, 0, count, 1] + [0] * 10 + [phase, intent]
+                corpus.append((abi.encode(words), action if valid else 6))
+    # Cleanup. A full mixed job is held out; single-issue examples teach
+    # pruning and welding. Corrective post-prune observations teach re-evaluation.
+    for phase in [0, 1, 4, 10]:
+        for loose, unique in product([0, 1], [0, 1]):
+            if phase == 1 and loose and not unique:
+                continue
+            job = 1 if phase == 0 else (10 if loose else (4 if not unique else 5))
+            for valid in (0, 1):
+                words = [valid, 0, loose, unique] + [0] * 10 + [phase, 4]
+                corpus.append((abi.encode(words), job if valid else 6))
     inputs = torch.tensor([row for row, y in corpus])
     labels = torch.tensor([y for row, y in corpus])
     model = Decoder()
     opt = torch.optim.AdamW(model.parameters(), lr=0.012, weight_decay=0.01)
-    for epoch in range(550):
+    for epoch in range(950):
         opt.zero_grad()
         z = model(inputs)[:, -1]
         loss = F.cross_entropy(

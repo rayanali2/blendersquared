@@ -139,7 +139,7 @@ for program in (machine.PRINT, machine.LOOP):
     )
 for text, err in [
     ("LI 0 20\nCTX 0 0", 11),
-    ("CTX 0 5", 11),
+    ("CTX 0 6", 11),
     ("PROJECT 7", 10),
     ("READ 0 17", 4),
     ("JMP 0", 8),

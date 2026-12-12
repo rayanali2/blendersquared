@@ -166,7 +166,7 @@ def computer():
         ),
     )
     gas = g.int("MINIMUM", machine.GAS, g.int("MAXIMUM", 1, g.i["Gas"]))
-    tape = g.store(g.line(19), "id", g.choose(g.index, [0] * 5, "Observation registers"))
+    tape = g.store(g.line(19), "id", g.choose(g.index, [0] * 6, "Observation registers"))
     initial = dict(
         Tape=tape,
         RAM=g.i["Memory"],

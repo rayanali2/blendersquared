@@ -327,7 +327,7 @@ def cycle(tensor=False):
         fault = g.sel(
             g.any(g.both(isop(17), bad(d, 0, 6)), g.both(isop(16), bad(d, 0, 2))), 10, fault
         )
-        index_error = g.any(bad(d, 0, 15), bad(x, 0, 4), bad(rd, 0, 18))
+        index_error = g.any(bad(d, 0, 15), bad(x, 0, 5), bad(rd, 0, 18))
         fault = g.sel(g.both(isop(20), index_error), 11, fault)
     steps = g.add(s["Steps"], 1)
     status = g.sel(g.eq(steps, gas), 8)
@@ -338,7 +338,7 @@ def cycle(tensor=False):
     new = [g.sel(g.both(write, g.eq(d, i)), value, reg) for i, reg in enumerate(regs)]
     extra = {}
     if tensor:
-        head = g.add(s["Count"], 4)
+        head = g.add(s["Count"], 5)
         unit = g.call(
             "BC Numeric Unit", {"Tape": s["Tape"], "Opcode": op, "Bank": d, "Position": head}
         )

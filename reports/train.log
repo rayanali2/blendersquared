@@ -1,4 +1,4 @@
-{'seed': 439, 'torch': '2.15.0', 'parameters': 1536, 'epochs': 550, 'loss': 0.0014871094608679414, 'correct': 94, 'sha256': 'c71a4f1d01c96401672fc8935e58f16891003036b6c7a4bcf76ad1826d198ff9', 'excluded': 'loose'}
+{'seed': 439, 'torch': '2.15.0', 'parameters': 1536, 'epochs': 950, 'loss': 0.0007474187877960503, 'correct': 154, 'sha256': 'dd47b0502297e0e9280d57060c9817eaca53b1030811795065e30d53eeb94211', 'excluded': 'loose'}
 cross [1, 2, 3, 4, 5]
 shift [1, 3, 5]
 loose [1, 3, 4, 5]

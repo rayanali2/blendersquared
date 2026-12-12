@@ -1,4 +1,4 @@
-"""Observation ABI 1. A call is an opcode with one implicit scoped object handle."""
+"""Observation ABI 2. A call is an opcode with one implicit scoped object handle."""
 
 import machine
 
@@ -48,11 +48,28 @@ READ 5 15
 LI 14 12
 ADD 5 5 14
 CTX 5 4
+LI 15 15
+READ 6 15
+LI 14 13
+ADD 6 6 14
+CTX 6 5
 """
 POLICY = ENCODE + machine.FORWARD + "HALT\n"
-NAMES = ["stop", "inspect", "split", "snap", "weld", "accept", "refuse"]
+NAMES = [
+    "stop",
+    "inspect",
+    "split",
+    "snap",
+    "weld",
+    "accept",
+    "refuse",
+    "base",
+    "sides",
+    "ends",
+    "prune",
+]
 
 
 def encode(words):
     v, b, d, u = words[:4]
-    return [words[14], 5 + v, 7 + int(b > 0), 9 + int(d > 0) + int(d > 250), 12 + u]
+    return [words[14], 5 + v, 7 + int(b > 0), 9 + int(d > 0) + int(d > 250), 12 + u, 13 + words[15]]
