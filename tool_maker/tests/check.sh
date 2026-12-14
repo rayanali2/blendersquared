@@ -18,3 +18,5 @@ run "$tmp/rail.blend" -P tool_maker/tests/distinct.py
 python3 tool_maker/package.py "$tmp/tool.zip"
 "$B" --command extension validate "$tmp/tool.zip"
 run -P tool_maker/tests/author_share.py -- "$tmp"
+run "$tmp/clearance.blend" -P tool_maker/tests/equipment.py -- "$tmp/equipment.blend"
+run "$tmp/equipment.blend" -P tool_maker/tests/equipment.py -- reopen
