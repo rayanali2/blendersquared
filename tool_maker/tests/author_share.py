@@ -40,3 +40,24 @@ for bound in (False, True):
     print("ATTR", {k: [x.value for x in mesh.attributes[k].data[:4]] for k in ("tm_status", "tm_steps", "tm_mask")},len(mesh.vertices))
     assert mesh.attributes["tm_status"].data[0].value == (1 if bound else 2)
 print("Share checks passed")
+
+# Append just the tool into a fresh working scene without the authoring UI.
+bpy.ops.wm.read_factory_settings(use_empty=True)
+with bpy.data.libraries.load(str(folder / "False.blend"), link=False) as (src, dst):
+    dst.objects = ["Blender² • Check"]
+tool = dst.objects[0]
+bpy.context.scene.collection.objects.link(tool)
+mod = tool.modifiers[0]
+for index, slot in enumerate(("A", "B")):
+    col = bpy.data.collections.new(slot)
+    bpy.context.scene.collection.children.link(col)
+    bpy.ops.mesh.primitive_cube_add(location=(index, 0, 0))
+    cube = bpy.context.object
+    col.objects.link(cube)
+    mod[mod.node_group.interface.items_tree[slot].identifier] = col
+tool.update_tag()
+for x, expected in ((1, 1), (4, 0)):
+    cube.location.x = x
+    mesh = tool.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+    assert mesh.attributes["tm_status"].data[0].value == expected
+print("Append and rebind passed")
