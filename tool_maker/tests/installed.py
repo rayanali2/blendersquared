@@ -49,6 +49,7 @@ def run():
     yield from snap("request")
     start = perf_counter()
     assert bpy.ops.tm.generate() == {"FINISHED"}
+    assert settings.program, settings.message
     p = json.loads(settings.program)
     print("GENERATED", kind, p, round(perf_counter() - start, 2), flush=True)
     assert p == api.validate(p)

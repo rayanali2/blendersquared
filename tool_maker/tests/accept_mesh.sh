@@ -16,3 +16,8 @@ BLENDER_USER_RESOURCES="$dest/profile" "$B" -p 30 50 1320 820 --factory-startup 
 grep -q 'UI UNDO PASS' "$dest/gui.log"
 run "$dest/Author.blend" -P tool_maker/tests/reopen_mesh.py | tee "$dest/reopen.log"
 run -P tool_maker/tests/portable_mesh.py -- "$dest/portable.blend" | tee "$dest/offline.log"
+for kind in clearance rail; do
+    TM_PORT=18097 BLENDER_USER_RESOURCES="$dest/profile-$kind" "$B" --factory-startup --offline-mode -Y \
+        --python-exit-code 1 -P tool_maker/tests/installed.py -- "$dest/tool.zip" "$dest" "$kind" | tee "$dest/$kind.log"
+    grep -q "AUTHOR PASS $kind" "$dest/$kind.log"
+done

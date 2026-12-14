@@ -231,7 +231,14 @@ def propose(request, scene, previous=None, port=8097):
         previous = None
     planner = Planner(request, [], {}, port=port)
     context = dict(request=request, scene=scene, previous=previous)
-    route = planner.infer(INTENT, context, ROUTE, "tool_intent")
+    capabilities = INTENT
+    if any(item["type"] == "CURVE" for key in ("A", "B") for item in scene.get(key, [])):
+        capabilities += (
+            " Curve endpoints are available to checks via the tips operation. "
+            "Matching mesh vertices to tips is a nearest-distance check. "
+            "Mesh output cannot consume curves."
+        )
+    route = planner.infer(capabilities, context, ROUTE, "tool_intent")
     kind = route["output"]
     if kind == "gap":
         if route["detail"].rstrip().endswith("?"):
