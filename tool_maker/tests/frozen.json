@@ -1,0 +1,15 @@
+{
+  "layouts": [
+    {"a":[0,0,1],"b":[0.5,0,1]},
+    {"a":[4,-2,3],"b":[8,-2,3]}
+  ],
+  "cases": [
+    ["check","Flag intrusions deeper than 20 mm between the bounding boxes of A and B and show where they occur.","fail then pass"],
+    ["generate","Make a single rectangular proxy enclosing all of A and lift that proxy by 25 cm.","box +Z .25"],
+    ["revise","Keep that raised proxy and add a second one 3 metres to its left along negative X.","two boxes"],
+    ["transform","Give me a separate copy of the actual A mesh shifted 40 centimetres toward negative Y. Leave the original alone.","mesh -Y .4"],
+    ["ask","Move a copy of A over a bit.","ask distance and direction"],
+    ["gap","Unwrap A with angle-based UV mapping.","gap UV unwrap"]
+  ],
+  "geometry":"A is a tetrahedron with local vertices 000 200 020 002. B is a unit cube centred at b. All lengths in metres."
+}

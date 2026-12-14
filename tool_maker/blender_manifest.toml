@@ -1,8 +1,8 @@
 schema_version = "1.0.0"
 id = "blender_squared_tool_maker"
-version = "0.1.0"
+version = "0.2.0"
 name = "Blender² Tool Maker"
-tagline = "Author reusable geometry checks and share editable tools"
+tagline = "Build editable mesh tools and checks with local AI"
 maintainer = "Blender² contributors"
 type = "add-on"
 tags = ["3D View", "Mesh", "Modeling"]
@@ -10,5 +10,5 @@ blender_version_min = "4.5.17"
 license = ["SPDX:GPL-3.0-or-later"]
 
 [permissions]
-network = "Send the check description to the local loopback model"
+network = "Send requests, measurements and feedback to the loopback model"
 files = "Write portable tools to the chosen destination"

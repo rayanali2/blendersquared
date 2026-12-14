@@ -19,7 +19,7 @@ for name in ("machine.py", "cpu.py", "src/nodes.py", "src/__init__.py", "config/
         data = data.replace(b"from machine import", b"from .machine import")
     files["scene_computer/" + name] = data
 
-output = Path(sys.argv[1]) if len(sys.argv)>1 else Path("blender_squared_tool_maker-0.1.0.zip")
+output = Path(sys.argv[1]) if len(sys.argv)>1 else Path("blender_squared_tool_maker-0.2.0.zip")
 with ZipFile(output, "w") as archive:
     for name, data in sorted(files.items()):
         archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)

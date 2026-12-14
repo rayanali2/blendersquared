@@ -282,8 +282,52 @@ class Kernel(Base):
         return self.switch("GEOMETRY", overlap, dots, self.join(*boxes))
 
 
-def compile_tool(program, collection_a, collection_b):
-    code = validate(program)["code"]
+def mesh_tool(program, collection, group, run, rom):
+    from .contract import MESH_OPS
+    ports = {"Geometry": "GEOMETRY", "A": "COLLECTION", "Metres per unit": "FLOAT"}
+    params = {"A": collection, "Metres per unit": bpy.context.scene.unit_settings.scale_length}
+    for i, step in enumerate(program["steps"], 1):
+        if "offset_m" in step:
+            name = f"{i} {step['op']} m"
+            ports[name] = "VECTOR"
+            params[name] = step["offset_m"]
+    g = group("Mesh computer", ports, dict(Geometry="GEOMETRY"))
+    result = run(g, rom)
+    instances = g.geo("CollectionInfo", {"Collection": g.i["A"]}, transform_space="RELATIVE")
+    mesh = g.geo("RealizeInstances", {0: instances})
+    factor = g.math("DIVIDE", 1, g.i["Metres per unit"])
+    for index, step in enumerate(program["steps"]):
+        token = g.read(result["Output"], "token", index)
+        op = step["op"]
+        if op == "envelope":
+            candidate = g.geo("BoundBox", {0: mesh})
+        else:
+            offset = g.vec("SCALE", g.i[f"{index + 1} {op} m"], factor)
+            moved = g.geo("SetPosition", {0: mesh, "Offset": offset})
+            candidate = g.switch("GEOMETRY", g.eq(token, MESH_OPS["duplicate"][0]),
+                                 moved, g.join(mesh, moved))
+        mesh = g.switch("GEOMETRY", g.eq(token, MESH_OPS[op][0]), g.empty(), candidate)
+        mesh = g.store(mesh, f"tm_token_{index}", token, "INT")
+    tree = g.finish(dict(Geometry=mesh))
+    obj = bpy.data.objects.new("Tool Maker • Mesh", bpy.data.meshes.new("Live output"))
+    bpy.context.scene.collection.objects.link(obj)
+    obj.lock_location = obj.lock_rotation = obj.lock_scale = (True, True, True)
+    obj["tm_program"] = json.dumps(program)
+    mod = obj.modifiers.new("Mesh computer", "NODES")
+    mod.node_group = tree
+    for name, value in params.items():
+        key = tree.interface.items_tree[name].identifier
+        if ports[name] == "VECTOR":
+            mod[key][:] = list(map(float, value))
+        else:
+            mod[key] = value
+    obj.update_tag()
+    return obj
+
+
+def compile_tool(program, collection_a, collection_b=None):
+    validate(program)
+    code = program.get("code")
     names = {}
 
     class Local(Kernel):
@@ -307,6 +351,17 @@ def compile_tool(program, collection_a, collection_b):
 
         def firmware(label, source):
             return cpu.rom(label, machine.assemble(source + "\nHALT"))
+
+        if program["version"] == 2:
+            from .contract import MESH_OPS
+            instructions = [MESH_OPS[step["op"]][0] for step in program["steps"]]
+            rom = firmware("Mesh dispatch", "\n".join(f"LI 0 {op}\nEMIT 0" for op in instructions))
+
+            def execute(graph, source):
+                return graph.call(unit, dict(ROM=graph.call(source).outputs[0],
+                                             Gas=10, P=0, Debug=False)).outputs
+
+            return mesh_tool(program, collection_a, Local, execute, rom)
 
         dispatch = firmware(
             "Dispatch", "\n".join(f"LI 0 {OPS[k]}\nEMIT 0" for k in code[:3])
