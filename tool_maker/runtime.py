@@ -125,6 +125,9 @@ class Kernel(Base):
         invalid = self.switch(
             "BOOLEAN", tips, self.eq(self.count(mesh), 0), invalid_curve
         )
+        extents = self.node("ShaderNodeSeparateXYZ", {0:self.vec("SUBTRACT",box["Max"],box["Min"])}).outputs
+        degenerate = self.any(*(self.cmp("LESS_EQUAL", extents[j], 0., "FLOAT") for j in range(3)))
+        invalid = self.any(invalid,self.both(extract,degenerate))
         source = self.switch("GEOMETRY", tips, mesh, curve)
         n = self.count(source)
         # Copy positions only. Never leak source attributes or topology into findings.
@@ -390,34 +393,34 @@ def compile_tool(program, collection_a, collection_b):
         g.switch("STRING", g.eq(status, 1), "PASS", "FAIL"),
         "NEEDS REVIEW",
     )
-    strings = g.node("GeometryNodeStringJoin", {"Delimiter": "   "})
-    for value in reversed(
-        [
-            message,
-            "STEPS",
-            g.node(
-                "FunctionNodeValueToString", {"Value": steps, "Decimals": 0}
-            ).outputs[0],
-            "MASK",
-            g.node("FunctionNodeValueToString", {"Value": mask, "Decimals": 0}).outputs[
-                0
-            ],
-        ]
-    ):
-        g.set(strings, {"Strings": value})
-    text = g.geo(
-        "StringToCurves",
-        {"String": strings.outputs[0], "Size": g.math("DIVIDE", 0.32, scale)},
-    )
-    monitor = g.geo("FillCurve", {0: g.geo("RealizeInstances", {0: text})})
-    monitor = g.geo(
-        "SetPosition",
-        {
-            0: monitor,
-            "Offset": g.vec("SCALE", (-2.0, -2.5, 0.0), g.math("DIVIDE", 1.0, scale)),
-        },
-    )
-    monitor = material(monitor, "Tool Maker • Readout", (0.10, 0.64, 1.0))
+    # Connect every literal as a socket. Setting the default on a multi-input
+    # loses its value as soon as Blender receives its first link.
+    unit_scale = g.math("DIVIDE", 1.0, scale)
+    def strip(parts, offset, size):
+        strings = g.node("GeometryNodeStringJoin", {"Delimiter": "  "})
+        for value in reversed(parts):
+            if isinstance(value,str):
+                literal = g.node("FunctionNodeInputString")
+                literal.string = value
+                value = literal.outputs[0]
+            g.set(strings, {"Strings":value})
+        curves = g.geo("StringToCurves", {"String":strings.outputs[0],"Size":g.math("MULTIPLY",size,unit_scale)})
+        text = g.geo("FillCurve", {0:g.geo("RealizeInstances",{0:curves})})
+        return g.geo("SetPosition",{0:text,"Offset":g.vec("SCALE",offset,unit_scale)})
+
+    def number(field, digits=0):
+        return g.node("FunctionNodeValueToString", {"Value":field,"Decimals":digits}).outputs[0]
+    title = strip([message],(-.78,-1.23,.04),.38)
+    title = g.switch("GEOMETRY",g.eq(status,0),
+        material(title,"Tool Maker • Attention",(1,.34,.09)),
+        material(title,"Tool Maker • Clear",(.12,1,.54)))
+    predicate = g.switch("STRING",g.eq(op,OPS["overlap"]),"NEAREST","OVERLAP")
+    line = strip([predicate," / ",number(tol,3),"m    •    STEPS",number(steps),"  MASK",number(mask)],(-.78,-1.55,.04),.194)
+    line = material(line,"Tool Maker • Trace",(.55,.85,1))
+    plate = g.geo("MeshCube",{"Size":g.vec("SCALE",(5.1,.96,.04),unit_scale)})
+    plate = g.geo("SetPosition",{0:plate,"Offset":g.vec("SCALE",(1.54,-1.23,0),unit_scale)})
+    plate = material(plate,"Tool Maker • Display",(.009,.025,.05))
+    monitor = g.join(plate,title,line)
     visible = g.switch("GEOMETRY", g.i["Monitor"], g.empty(), monitor)
     tree = g.finish(dict(Geometry=g.join(visible, evidence, rows, state)))
     obj = bpy.data.objects.new(

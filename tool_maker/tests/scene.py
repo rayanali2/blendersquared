@@ -58,7 +58,7 @@ def inputs(kind):
         obstacle.color = (1, 0.55, 0.05, 1)
     else:
         mesh(a, "Sockets", [(0, 0, 0), (3, 0, 0)])
-        path(b, "Top rail", [[(0, 0, 0), (1, 0, 0.3), (2.6, 0, 0)]])
+        path(b, "Top rail", [[(0, 0, 0), (0, 0, 1.2), (2.6, 0, 1.2), (2.6, 0, 0)]])
     return a, b
 
 

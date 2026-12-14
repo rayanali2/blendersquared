@@ -14,3 +14,6 @@ for k in clearance rail; do
   run -P tool_maker/tests/build_samples.py -- "$tmp" "$k"
   run "$tmp/$k.blend" -P tool_maker/tests/oracle.py -- "$k"
 done
+python3 tool_maker/package.py "$tmp/tool.zip"
+"$B" --command extension validate "$tmp/tool.zip"
+run -P tool_maker/tests/author_share.py -- "$tmp"

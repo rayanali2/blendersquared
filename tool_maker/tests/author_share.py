@@ -25,6 +25,14 @@ except ValueError:
 else:
     raise AssertionError("Overlapping inputs accepted")
 obj = compile_tool(p, a, b)
+bpy.context.scene.unit_settings.scale_length = 0.01
+try:
+    share(obj, folder / "wrong.blend")
+except ValueError:
+    assert not (folder / "wrong.blend").exists()
+else:
+    raise AssertionError("stale units exported")
+bpy.context.scene.unit_settings.scale_length = 1.
 for bound in (False, True):
     share(obj, folder / f"{bound}.blend", include_inputs=bound)
 assert obj.modifiers[0].node_group and len(bpy.data.scenes) == 1

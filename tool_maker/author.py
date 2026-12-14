@@ -97,7 +97,10 @@ def share(obj, filepath, include_inputs=False):
     keys = {k: sockets[k].identifier for k in ("A", "B", "Tolerance m", "Metres per unit", "Monitor")}
     a, b = (source[keys[k]] for k in ("A", "B"))
     check_inputs(program, a, b)
-    if abs(source[keys["Tolerance m"]] - program["tolerance_m"]) > 1e-6:
+    import math
+    if not math.isclose(source[keys["Metres per unit"]], bpy.context.scene.unit_settings.scale_length, rel_tol=1e-6):
+        raise ValueError("Units changed. Preview the program again before sharing")
+    if not math.isclose(source[keys["Tolerance m"]], program["tolerance_m"], abs_tol=1e-6):
         raise ValueError("Tolerance changed. Preview the program again before sharing")
     scene = bpy.data.scenes.new("Blender² • Tool")
     mesh = bpy.data.meshes.new("Report carrier")
