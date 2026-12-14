@@ -9,7 +9,7 @@ The extension shares a Blender library containing a new scene, report carrier an
 Build from the combined source with both runtime and authoring files. Use the [Scene Computer model setup](../scene_computer/README.md) with port 8097 or change **Local port** to match your existing server.
 
 ```sh
-python3 tool_maker/package.py /tmp/blender_squared_tool_maker-0.1.0.zip
+python3 tool_maker/package.py /tmp/blender_squared_tool_maker-0.2.0.zip
 llama-server -m qwen.gguf -a blender-local --host 127.0.0.1 --port 8097 -c 8192 -np 1 --jinja --reasoning off --no-webui
 ```
 

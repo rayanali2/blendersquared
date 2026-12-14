@@ -43,6 +43,7 @@ def run():
     yield 0.6
     next(r for r in area.regions if r.type == "UI").active_panel_category = "Blender²"
     settings = C.scene.tm_author
+    settings.port = int(os.environ.get("TM_PORT", "8097"))
     settings.request = json.loads(Path(__file__).with_name("prompts.json").read_text())[kind][0]
     settings.a, settings.b = a, b
     yield from snap("request")

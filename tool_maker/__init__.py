@@ -1,6 +1,8 @@
 """Blender² Tool Maker author controls. The recipient uses the stock modifier."""
+
 import json
 import textwrap
+
 try:
     import bpy
 except ImportError:
@@ -18,12 +20,16 @@ if bpy:
         self.program = ""
 
     class TM_Settings(PropertyGroup):
-        request: StringProperty(name="Request", maxlen=1000, options={"SKIP_SAVE"}, update=reset_program)
+        request: StringProperty(
+            name="Request", maxlen=1000, options={"SKIP_SAVE"}, update=reset_program
+        )
         port: IntProperty(name="Local port", default=8097, min=1024, max=65535)
         a: PointerProperty(name="A", type=bpy.types.Collection)
         b: PointerProperty(name="B", type=bpy.types.Collection)
         program: StringProperty(options={"SKIP_SAVE"})
-        feedback: StringProperty(name="Feedback", maxlen=1000, options={"SKIP_SAVE"})
+        feedback: StringProperty(
+            name="Feedback", maxlen=1000, options={"SKIP_SAVE"}, update=reset_program
+        )
         message: StringProperty(options={"SKIP_SAVE"})
         history: StringProperty(default="[]")
         preview: PointerProperty(type=bpy.types.Object)
@@ -31,7 +37,9 @@ if bpy:
     class TM_OT_generate(Operator):
         bl_idname = "tm.generate"
         bl_label = "Generate with local model"
-        bl_description = "Send the request and selected collection measurements to local llama.cpp"
+        bl_description = (
+            "Send the request and selected collection measurements to local llama.cpp"
+        )
 
         def execute(self, context):
             s = context.scene.tm_author
@@ -69,6 +77,7 @@ if bpy:
 
         def execute(self, context):
             from .runtime import compile_tool
+
             s = context.scene.tm_author
             try:
                 program = validate(json.loads(s.program))
@@ -82,10 +91,19 @@ if bpy:
             s.preview = obj
             result = measure(obj)
             history = json.loads(s.history)
-            history.append(dict(request=s.feedback.strip() or s.request, program=program, result=result))
+            history.append(
+                dict(
+                    request=s.feedback.strip() or s.request,
+                    program=program,
+                    result=result,
+                )
+            )
             s.history = json.dumps(history)
             s.feedback = ""
-            s.message = f"Preview • {result['vertices']} vertices, {result['faces']} faces"
+            s.program = json.dumps(program)
+            s.message = (
+                f"Preview • {result['vertices']} vertices, {result['faces']} faces"
+            )
             for other in context.selected_objects:
                 other.select_set(False)
             obj.select_set(True)
@@ -139,7 +157,7 @@ if bpy:
             layout.prop(s, "b", text="B for checks")
             layout.prop(s, "request")
             if s.history != "[]":
-                layout.prop(s, "feedback")
+                layout.prop(s, "feedback", text="Reply or revise")
             layout.prop(s, "port")
             layout.operator("tm.generate")
             for line in textwrap.wrap(s.message, 34):
@@ -156,7 +174,13 @@ if bpy:
                 box.label(text=f"Tolerance {p['tolerance_m']:g} m")
                 for op in p["code"]:
                     box.label(text=op)
-                box.label(text="World boxes only" if p["code"][2] == "overlap" else "Proximity only")
+                box.label(
+                    text=(
+                        "World boxes only"
+                        if p["code"][2] == "overlap"
+                        else "Proximity only"
+                    )
+                )
             layout.operator("tm.preview")
             row = layout.row()
             row.enabled = current(s)
