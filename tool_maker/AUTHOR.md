@@ -24,7 +24,7 @@ llama-server -m qwen.gguf -a blender-local --host 127.0.0.1 --port 8097 -c 8192 
 Each collection needs 1–8 directly linked objects and up to 64 extracted features. Avoid nested collections, instancing and shared objects between slots. The author checks membership. Geometry Nodes cannot check every ownership violation after rebinding.
 
 - **Overlap** compares world axis-aligned mesh boxes, including containment. Supply clearance meshes yourself. A rotated or concave shape can produce a false alarm. Identical bounds require review.
-- **Nearest** tests each A site against B. Sites are mesh vertices or ends of open polygonal splines. Zero matches within tolerance fail and multiple matches require review. Use plain curves without bevel geometry.
+- **Nearest** tests each A site against B. Sites are mesh vertices or ends of open polygonal splines. Zero matches within tolerance fail and multiple matches or one tip shared by several sites require review. This checks proximity only. Exclude unrelated candidates from B. Use plain curves without bevel geometry.
 - **Needs review** also covers missing or unsupported inputs. See the [result fields and numerical limits](ABI.md).
 
 ## Reproduce

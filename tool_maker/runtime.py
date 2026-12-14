@@ -168,6 +168,7 @@ class Kernel(Base):
             tm_observed=1e30,
             tm_required=tolerance,
             hits=0,
+            tm_candidate=0,
         )
         s, end = self.loop(
             self.int("MINIMUM", MAX_SITES, self.count(b)),
@@ -193,6 +194,8 @@ class Kernel(Base):
             tm_observed=self.math(
                 "MINIMUM", distance, self.attr("tm_observed", "FLOAT")
             ),
+            # One-based feature index. Separate tips can share an object handle.
+            tm_candidate=self.sel(hit, self.add(j, 1), self.attr("tm_candidate")),
             hits=self.add(self.attr("hits"), self.sel(hit, 1)),
         )
         low = self.vec("MAXIMUM", self.attr("lo", "FLOAT_VECTOR"), read("lo"))
@@ -227,10 +230,19 @@ class Kernel(Base):
         pair = self.store(pair, "b_hi", read("hi"), "FLOAT_VECTOR")
         self.set(end, dict(Best=best, Pairs=self.join(s["Pairs"], pair)))
         hits = self.attr("hits")
+        # Only a unique in-range candidate can be claimed. A missing site
+        # must not compete with the site that owns its nearest distant tip.
+        claims = self.node(
+            "GeometryNodeAccumulateField",
+            {"Value": self.sel(self.eq(hits, 1), 1), "Group ID": self.attr("tm_candidate")},
+            domain="POINT", data_type="INT",
+        ).outputs["Total"]
+        ambiguous = self.any(self.cmp("GREATER_THAN", hits, 1), self.cmp("GREATER_THAN", claims, 1))
         nearest = self.columns(
             end.outputs["Best"],
+            tm_claims=claims,
             tm_status=self.sel(
-                self.eq(hits, 0), 1, self.sel(self.cmp("GREATER_THAN", hits, 1), 2)
+                self.eq(hits, 0), 1, self.sel(ambiguous, 2)
             ),
         )
         return self.switch("GEOMETRY", overlap, nearest, end.outputs["Pairs"])
@@ -414,7 +426,7 @@ def compile_tool(program, collection_a, collection_b):
     title = g.switch("GEOMETRY",g.eq(status,0),
         material(title,"Tool Maker • Attention",(1,.34,.09)),
         material(title,"Tool Maker • Clear",(.12,1,.54)))
-    predicate = g.switch("STRING",g.eq(op,OPS["overlap"]),"NEAREST","OVERLAP")
+    predicate = g.switch("STRING",g.eq(op,OPS["overlap"]),"PROXIMITY","OVERLAP")
     line = strip([predicate," / ",number(tol,3),"m    •    STEPS",number(steps),"  MASK",number(mask)],(-.78,-1.55,.04),.194)
     line = material(line,"Tool Maker • Trace",(.55,.85,1))
     plate = g.geo("MeshCube",{"Size":g.vec("SCALE",(5.1,.96,.04),unit_scale)})

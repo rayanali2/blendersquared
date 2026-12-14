@@ -121,6 +121,8 @@ if bpy:
             box.label(text=" → ".join(code[3:]))
             if code[2] == "overlap":
                 box.label(text="World boxes only", icon="INFO")
+            else:
+                box.label(text="Proximity only. Isolate B.", icon="INFO")
             layout.operator("tm.preview")
             row = layout.row()
             row.enabled = current(s)

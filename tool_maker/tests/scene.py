@@ -124,7 +124,11 @@ def overlap(a, b, eps):
 
 def gaps(a, b, eps):
     tips = [b.matrix_world @ Vector(s.points[i].co[:3]) for s in b.data.splines for i in (0, -1)]
-    counts = [
-        sum((t - a.matrix_world @ v.co).length <= eps + 1e-5 for t in tips) for v in a.data.vertices
+    candidates = [
+        [j for j, t in enumerate(tips) if (t - a.matrix_world @ v.co).length <= eps + 1e-5]
+        for v in a.data.vertices
     ]
-    return 2 if max(counts) > 1 else int(min(counts) == 0)
+    claims = [ids[0] for ids in candidates if len(ids) == 1]
+    if any(len(ids) > 1 for ids in candidates) or len(set(claims)) != len(claims):
+        return 2
+    return int(any(not ids for ids in candidates))
