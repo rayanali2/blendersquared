@@ -1,5 +1,6 @@
 """Blender² Tool Maker author controls. The recipient uses the stock modifier."""
 import json
+import textwrap
 try:
     import bpy
 except ImportError:
@@ -10,31 +11,53 @@ if bpy:
     from bpy.props import StringProperty, PointerProperty, IntProperty
     from bpy.types import Operator, Panel, PropertyGroup
     from bpy_extras.io_utils import ExportHelper
-    from .author import generate, share, check_inputs
+    from .author import propose, observe, measure, share, check_inputs
     from .contract import validate
 
     def reset_program(self, context):
         self.program = ""
 
     class TM_Settings(PropertyGroup):
-        request: StringProperty(name="Check", maxlen=1000, options={"SKIP_SAVE"}, update=reset_program)
+        request: StringProperty(name="Request", maxlen=1000, options={"SKIP_SAVE"}, update=reset_program)
         port: IntProperty(name="Local port", default=8097, min=1024, max=65535)
         a: PointerProperty(name="A", type=bpy.types.Collection)
         b: PointerProperty(name="B", type=bpy.types.Collection)
         program: StringProperty(options={"SKIP_SAVE"})
+        feedback: StringProperty(name="Feedback", maxlen=1000, options={"SKIP_SAVE"})
+        message: StringProperty(options={"SKIP_SAVE"})
+        history: StringProperty(default="[]")
         preview: PointerProperty(type=bpy.types.Object)
 
     class TM_OT_generate(Operator):
         bl_idname = "tm.generate"
         bl_label = "Generate with local model"
-        bl_description = "Send only your description to llama.cpp on this computer"
+        bl_description = "Send the request and selected collection measurements to local llama.cpp"
 
         def execute(self, context):
             s = context.scene.tm_author
-            s.program = ""
+            history = json.loads(s.history)
+            request = s.feedback.strip() or s.request
+            previous = None
+            if s.feedback.strip() and history:
+                previous = history[-1].copy()
+                if s.preview and "program" in previous:
+                    previous["result"] = measure(s.preview)
+            s.message = ""
             try:
-                s.program = json.dumps(generate(s.request, port=s.port))
-            except ValueError as error:
+                scene = observe(s.a, s.b)
+                p = propose(request, scene, previous, s.port)
+                if "version" not in p:
+                    key = next(iter(p))
+                    s.message = key.title() + " — " + str(p[key])
+                    history.append(dict(request=request, **p))
+                    s.history = json.dumps(history)
+                    s.program = ""
+                    s.feedback = ""
+                    return {"FINISHED"}
+                check_inputs(p, s.a, s.b)
+                s.program = json.dumps(p)
+            except (ValueError, KeyError, TypeError, IndexError) as error:
+                s.program = ""
                 self.report({"ERROR"}, str(error))
                 return {"CANCELLED"}
             return {"FINISHED"}
@@ -57,6 +80,12 @@ if bpy:
             if s.preview and s.preview.name in context.view_layer.objects:
                 s.preview.hide_set(True)
             s.preview = obj
+            result = measure(obj)
+            history = json.loads(s.history)
+            history.append(dict(request=s.feedback.strip() or s.request, program=program, result=result))
+            s.history = json.dumps(history)
+            s.feedback = ""
+            s.message = f"Preview • {result['vertices']} vertices, {result['faces']} faces"
             for other in context.selected_objects:
                 other.select_set(False)
             obj.select_set(True)
@@ -73,6 +102,7 @@ if bpy:
             return json.loads(s.preview["tm_program"]) == json.loads(s.program) and all(
                 mod[mod.node_group.interface.items_tree[key].identifier] == value
                 for key, value in (("A", s.a), ("B", s.b))
+                if key == "A" or json.loads(s.program)["version"] == 1
             )
         except (KeyError, TypeError, ValueError):
             return False
@@ -93,7 +123,7 @@ if bpy:
             except (OSError, RuntimeError, ValueError, KeyError) as error:
                 self.report({"ERROR"}, str(error))
                 return {"CANCELLED"}
-            self.report({"INFO"}, "Tool saved. Bind A and B in the modifier")
+            self.report({"INFO"}, "Tool saved. Bind inputs in the modifier")
             return {"FINISHED"}
 
     class TM_PT_author(Panel):
@@ -105,24 +135,28 @@ if bpy:
         def draw(self, context):
             s = context.scene.tm_author
             layout = self.layout
+            layout.prop(s, "a")
+            layout.prop(s, "b", text="B for checks")
             layout.prop(s, "request")
+            if s.history != "[]":
+                layout.prop(s, "feedback")
             layout.prop(s, "port")
             layout.operator("tm.generate")
+            for line in textwrap.wrap(s.message, 34):
+                layout.label(text=line)
             if not s.program:
-                layout.label(text="Include distance and units.")
                 return
             p = json.loads(s.program)
-            code = p["code"]
             box = layout.box()
-            box.label(text=f"{code[2].title()} · {p['tolerance_m']:g} m")
-            for i, key in enumerate(("a", "b")):
-                box.label(text=f"{key.upper()}   {p[key]} → {code[i]}")
-                box.prop(s, key, text="")
-            box.label(text=" → ".join(code[3:]))
-            if code[2] == "overlap":
-                box.label(text="World boxes only", icon="INFO")
+            if p["version"] == 2:
+                box.label(text="A → separate mesh")
+                for step in p["steps"]:
+                    box.label(text=step["op"] + " " + str(step.get("offset_m", "")))
             else:
-                box.label(text="Proximity only. Isolate B.", icon="INFO")
+                box.label(text=f"Tolerance {p['tolerance_m']:g} m")
+                for op in p["code"]:
+                    box.label(text=op)
+                box.label(text="World boxes only" if p["code"][2] == "overlap" else "Proximity only")
             layout.operator("tm.preview")
             row = layout.row()
             row.enabled = current(s)
