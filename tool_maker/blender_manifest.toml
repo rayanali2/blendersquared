@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+id = "blender_squared_tool_maker"
+version = "0.1.0"
+name = "Blender² Tool Maker"
+tagline = "Author reusable geometry checks and share editable tools"
+maintainer = "Blender² contributors"
+type = "add-on"
+tags = ["3D View", "Mesh", "Modeling"]
+blender_version_min = "4.5.17"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+network = "Send the check description to the local loopback model"
+files = "Write portable tools to the chosen destination"
