@@ -1,0 +1,4 @@
+{
+ "clearance": {"volume_center":[2,1,1],"dimensions":[4,2,2],"blocker_side":0.2,"tolerance_m":0.01,"cases":[["swing",3.5,1],["outside",4.5,0],["contact",4.1,0],["shallow",4.095,0],["empty",null,2]]},
+ "rail": {"required":[[0,0,0],[3,0,0]],"tolerance_m":0.1,"cases":[["renamed",3,0],["reversed",2.85,1],["relocated",3.04,0],["missing",null,2],["multiple candidates",3,2]]}
+}

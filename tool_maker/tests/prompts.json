@@ -1,0 +1,12 @@
+{
+ "clearance": [
+ "Make a reusable door swing warning. A contains authored mesh clearance volumes and B contains mesh obstacles. Compare each pair of world bounding boxes. Ignore up to 1 cm penetration. Highlight failures and report status.",
+ "For the cabinet installation, flag intrusions deeper than ten millimetres into my keep-free boxes. Use the extents of meshes in both groups, reserved space first. Show problem geometry.",
+ "Compare world bounds of the mesh zones in A to the furniture meshes in B. Report overlap past 0.01 metres with a conditional highlight."
+ ],
+ "rail": [
+ "Make a railing inspection tool. Required locations are mesh vertices in A. Check each one against the nearest open curve endpoint in B with a 10 cm allowed gap. Mark failures and give a report.",
+ "Every fixing point in the first mesh collection needs the end of a rail spline in the second collection within 100 mm. Show any missed sites and report the result.",
+ "From A mesh vertices find nearby B curve tips, flag gaps over 0.1 metres and highlight problem locations."
+ ]
+}
