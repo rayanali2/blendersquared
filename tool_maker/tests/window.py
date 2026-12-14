@@ -43,7 +43,36 @@ def run():
         if a.type == "PROPERTIES":
             a.spaces.active.context = "MODIFIER"
     assert read(obj)["status"] == 1
+    if os.getenv("TM_SAVE_STARTER"):
+        bpy.ops.wm.save_as_mainfile(filepath=str(out / f"{kind}.blend"), compress=True, copy=True)
     yield from snap("fail")
+    if not rail:
+        # A real viewport transform via the stock move tool, followed by Undo.
+        target = C.scene.objects["Stop"]
+        obj.select_set(False)
+        target.select_set(True)
+        C.view_layer.objects.active = target
+        bpy.ops.ed.undo_push(message="Before moving the blocker")
+        cursor = dict(x=area.x + area.width // 2, y=area.y + area.height // 2)
+        C.window.event_simulate(type="MOUSEMOVE", value="NOTHING", **cursor)
+        yield 0.3
+        for k, ch in [("G", "g"), ("X", "x"), ("ONE", "1"), ("RET", "")]:
+            C.window.event_simulate(
+                type=k, value="PRESS", **cursor, **({"unicode": ch} if ch else {})
+            )
+            C.window.event_simulate(type=k, value="RELEASE", **cursor)
+            yield 0.22
+        assert abs(target.location.x - 4.5) < 1e-5 and read(obj)["status"] == 0
+        yield from snap("move")
+        with C.temp_override(area=area):
+            assert bpy.ops.ed.undo() == {"FINISHED"}
+        yield 0.4
+        obj = carrier()
+        assert read(obj)["status"] == 1
+        bpy.ops.object.select_all(action="DESELECT")
+        obj.select_set(True)
+        C.view_layer.objects.active = obj
+        print("KEYBOARD PASS", flush=True)
     a, b = inputs(kind)
     a.name = "Replacement sites"
     b.name = "Replacement candidates"
