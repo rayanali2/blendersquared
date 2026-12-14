@@ -11,7 +11,7 @@ else:  # Installed Blender extension
 SYSTEM = """Compile a read-only spatial check into a Tool Maker version 1 program.
 Two collection inputs A and B. No names in the program. Choose the feature instruction independently for each input. Either A or B may be a mesh collection or a curve collection.
 Write code in execution order:
-1. Extract A features. bounds = world axis-aligned bounding boxes of meshes, vertices = mesh points, tips = open curve endpoints.
+1. Extract A features. bounds = world axis-aligned bounding boxes of meshes, vertices = mesh points or individual sites, tips = ends of open splines (curves). Compare distances between sites and spline ends using vertices, tips and nearest. Never use bounding boxes for point distances.
 2. Extract B features using the same instruction vocabulary.
 3. Choose a predicate. overlap compares bounds with bounds ONLY. Fails for penetration exceeding tolerance on all axes, including containment. These are conservative boxes, never exact solids. Volumes must be supplied by the user.
 nearest compares points with points (vertices or tips). Every required location goes in A, available matches in B. Fail for no match within tolerance, review multiple matches.
@@ -20,11 +20,14 @@ nearest compares points with points (vertices or tips). Every required location 
 Set tolerance_m in metres, 0 through 10. Divide mm by 1000 and cm by 100. Touching allowed means zero penetration tolerance.
 If the request lacks a distance or asks for unsupported operations, return only a question clarifying the limitation. Never substitute a different check."""
 
-FEATURE = choices(["vertices", "tips", "bounds"])
+
 FORM = {"oneOf": [
     obj(version={"const": 1}, tolerance_m={"type": "number"},
-        extract_a=FEATURE, extract_b=FEATURE, predicate=choices(["overlap", "nearest"]),
-        evidence=choices(["if_fail_highlight", "none"]), finish={"const": "report"}),
+        extract_a=features, extract_b=features, predicate={"const": predicate},
+        evidence=choices(["if_fail_highlight", "none"]), finish={"const": "report"})
+    for features, predicate in ((choices(["vertices", "tips"]), "nearest"),
+                                (choices(["bounds"]), "overlap"))
+] + [
     obj(question={"type": "string"}),
 ]}
 
