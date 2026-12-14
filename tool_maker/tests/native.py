@@ -53,7 +53,11 @@ assert inspect(o) == FAIL
 assert len(o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices) > 50
 bind(o, "Metres per unit", 0.0)
 assert inspect(o) == REVIEW
-bind(o, "Metres per unit", 1.0)
+for key, default in [("Metres per unit", 1.0), ("Tolerance m", 0.01)]:
+    for invalid in [float("nan"), float("inf"), -1.0]:
+        bind(o, key, invalid)
+        assert inspect(o) == REVIEW
+    bind(o, key, default)
 bind(o, "B", None)
 assert inspect(o) == REVIEW
 bind(o, "B", b)
@@ -83,6 +87,16 @@ s.points[1].co = (0.08, 0, 0, 1)
 assert inspect(r) == REVIEW
 s.points[1].co = (3, 0, 0, 1)
 assert inspect(r) == PASS
+s.points.add(1)
+s.points[2].co = (4, 0, 0, 1)
+assert inspect(r) == PASS
+rail.location.x = -3
+assert inspect(r) == FAIL  # Interior control points cannot cover a required tip.
+rail.location.x = 0
+s.type = "BEZIER"
+assert inspect(r) == REVIEW
+s.type = "POLY"
+assert inspect(r) == PASS
 bind(r, "B", b)
 assert inspect(r) == REVIEW
 bind(r, "B", d)
@@ -100,6 +114,15 @@ except ValueError:
     pass
 else:
     raise AssertionError("invalid bytecode accepted")
+plain = compile_tool(
+    EXAMPLES[0] | dict(code=EXAMPLES[0]["code"][:3] + ["report"]), a, b
+)
+bind(plain, "Monitor", False)
+assert inspect(plain) == (1, 4, 15)
+assert (
+    len(plain.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices) == 2
+)
+bpy.data.objects.remove(plain, do_unlink=True)
 print("Native dispatch and spatial kernels PASS")
 if "--" in sys.argv:
     target = Path(sys.argv[sys.argv.index("--") + 1])

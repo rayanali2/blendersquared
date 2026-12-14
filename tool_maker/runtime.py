@@ -331,14 +331,23 @@ def compile_tool(program, collection_a, collection_b):
     b, bad_b = g.feature("B", y)
     scale = g.i["Metres per unit"]
     tol = g.i["Tolerance m"]
+    # Use positive validity tests so unordered NaNs never become a green result.
+    units_ok = g.both(
+        g.cmp("GREATER_THAN", scale, 0, "FLOAT"),
+        g.cmp("LESS_EQUAL", scale, 3e38, "FLOAT"),
+    )
+    tolerance_ok = g.both(
+        g.cmp("GREATER_EQUAL", tol, 0, "FLOAT"),
+        g.cmp("LESS_EQUAL", tol, 10, "FLOAT"),
+    )
     bad = g.any(
         bad_a,
         bad_b,
-        g.cmp("LESS_EQUAL", scale, 0, "FLOAT"),
-        g.cmp("LESS_THAN", tol, 0, "FLOAT"),
-        g.cmp("GREATER_THAN", tol, 10, "FLOAT"),
+        g.bool("NOT", units_ok),
+        g.bool("NOT", tolerance_ok),
     )
-    scale = g.switch("FLOAT", g.cmp("LESS_EQUAL", scale, 0, "FLOAT"), scale, 1.0)
+    scale = g.switch("FLOAT", units_ok, 1.0, scale)
+    tol = g.switch("FLOAT", tolerance_ok, 0.0, tol)
     rows = g.compare(a, b, op, scale, tol)
     rows = g.switch("GEOMETRY", bad, rows, g.empty())
     rows = g.store(rows, "tm_finding", 1)
