@@ -20,3 +20,4 @@ python3 tool_maker/package.py "$tmp/tool.zip"
 run -P tool_maker/tests/author_share.py -- "$tmp"
 run "$tmp/clearance.blend" -P tool_maker/tests/equipment.py -- "$tmp/equipment.blend"
 run "$tmp/equipment.blend" -P tool_maker/tests/equipment.py -- reopen
+run -P tool_maker/tests/composition.py
