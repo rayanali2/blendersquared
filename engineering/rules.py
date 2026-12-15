@@ -122,13 +122,23 @@ def interpret(request, port=18097):
         "intersections",
     }
     alarm = re.search(
-        r"\b(reject|warn|alarm|alert|flag|fail|tell me|report|issue|error|invalid|forbid|disallow)\b",
+        r"\b(reject\w*|warn\w*|alarm|alert|flag\w*|fail\w*|tell me|report|issue|error|invalid|forbid|disallow|violation|unacceptable)\b",
         text,
     )
     deviation = re.search(
         r"tolerance|±|plus or minus|give or take|\+/-|differ\w* from|deviat\w* from",
         text,
     )
+    if not deviation:
+        numbers = list(dict.fromkeys(numbers))
+    if (
+        rule["metric"] in ("vertices", "empty")
+        and alarm
+        and "empty" in text
+        and not numbers
+        and "not empty" not in text
+    ):
+        rule.update(metric="vertices", value=1, tolerance=0, comparison=">=")
     # Quantifiers such as "no two" describe pairs, not the acceptance limit.
     if (
         defect
@@ -170,10 +180,28 @@ def interpret(request, port=18097):
             rule[field] = float(amount) * factor
     # Validate polarity and dimensional consistency of an alarm phrased as a forbidden inequality.
     if alarm and not re.search(r"\b(no|not) (more|less|fewer|greater) than", text):
-        if re.search(r"\b(more than|above|exceeds?|over|greater than)\b", text):
+        if re.search(
+            r"\b(more than|above|exceed\w*|over|greater than|larger than|higher than|beyond)\b",
+            text,
+        ):
             rule["comparison"] = "<="
-        elif re.search(r"\b(less than|below|under|fewer than|closer than)\b", text):
+        elif re.search(
+            r"\b(less than|below|under|fewer than|closer(?: together)? than|shorter than|smaller than|nearer than)\b",
+            text,
+        ):
             rule["comparison"] = ">="
+    # Direction contradictions require clarification even for a schema-valid proposal.
+    if not deviation and not alarm:
+        lower = re.search(
+            r"\b(at least|no fewer than|no less than|minimum of|or more)\b", text
+        )
+        upper = re.search(
+            r"\b(at most|no more than|no greater than|maximum of|or fewer)\b", text
+        )
+        if lower and upper:
+            return {"question": "Which bound should I check first?"}
+        if lower or upper:
+            rule["comparison"] = ">=" if lower else "<="
     if len(numbers) == 2 and deviation:
         rule["comparison"] = "=="
     if rule["metric"] != "nonfinite_count" and re.search(
@@ -210,9 +238,9 @@ def verdict(rule, readings):
     observed = readings.get(test["metric"])
     if observed is None or not math.isfinite(observed):
         return dict(status="inconclusive", reason="Measurement unavailable")
-    delta = observed - test["value"]
-    tol = test["tolerance"]
-    passed = {"==": abs(delta) <= tol, "<=": delta <= tol, ">=": delta >= -tol}[
+    lo = test["value"] - test["tolerance"]
+    hi = test["value"] + test["tolerance"]
+    passed = {"==": lo <= observed <= hi, "<=": observed <= hi, ">=": observed >= lo}[
         test["comparison"]
     ]
     return dict(

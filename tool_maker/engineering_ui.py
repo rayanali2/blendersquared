@@ -8,6 +8,7 @@ from bpy.props import StringProperty, EnumProperty
 ACTIONS = dict(
     inspect="Inspect Tool",
     create="Create Test",
+    remove="Remove Last Test",
     run="Run Checks",
     investigate="Investigate",
     view="View Failure",
@@ -37,12 +38,28 @@ def act(context, task):
     else:
         from .engineering.inspect_tool import inspect_object
         from .engineering.rules import interpret, save_rule
-        from .engineering.repair import inspect_candidate, apply_verified, propose_repair
+        from .engineering.repair import (
+            inspect_candidate,
+            apply_verified,
+            propose_repair,
+        )
 
     ob = context.active_object
     s = context.scene.tm_author
     if not ob or not ob.select_get() or ob.type != "MESH":
         raise ValueError("Select a mesh with a Geometry Nodes modifier")
+    if task not in ("apply", "save", "view"):
+        s.patch = ""
+    if task == "remove":
+        records = json.loads(ob.get("engineering_tests", "[]"))
+        if records:
+            records.pop()
+            ob["engineering_tests"] = json.dumps(records)
+        elif "engineering_rule" in ob:
+            del ob["engineering_rule"]
+        else:
+            raise ValueError("No tests on this object")
+        return f"{len(suite(ob))} tests remain on {ob.name}"
     if task == "inspect":
         data = inspect_object(ob, "live")
         controls = [
@@ -165,13 +182,29 @@ class TM_PT_engineering(bpy.types.Panel):
                 context.active_object.name if context.active_object else "Select a mesh"
             )
         )
+        try:
+            records = suite(context.active_object) if context.active_object else []
+            for record in records:
+                test = record["assertion"]
+                layout.label(
+                    text=f"{test['metric']} {test['comparison']} {test['value']:g} ± {test['tolerance']:g}"
+                )
+        except (TypeError, AttributeError, ValueError, KeyError):
+            layout.label(text="Unreadable saved rule", icon="ERROR")
+            return
         for k, v in ACTIONS.items():
+            if k == "remove" and not records:
+                continue
             if k == "create":
                 layout.prop(s, "expectation", text="")
                 layout.prop(s, "port")
             if k == "save":
                 layout.prop(s, "destination", text="")
-            if k == "apply" and not s.patch:
+            if k == "apply" and (
+                not s.patch
+                or not context.active_object
+                or json.loads(s.patch)["object"] != context.active_object.name
+            ):
                 continue
             layout.operator("tm.engineering", text=v).action = k
         for line in textwrap.wrap(s.finding, 32):
