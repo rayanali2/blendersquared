@@ -23,6 +23,7 @@ if bpy:
         request: StringProperty(
             name="Request", maxlen=1000, options={"SKIP_SAVE"}, update=reset_program
         )
+        expectation: StringProperty(name="Expected result", maxlen=500)
         port: IntProperty(name="Local port", default=8097, min=1024, max=65535)
         a: PointerProperty(name="A", type=bpy.types.Collection)
         b: PointerProperty(name="B", type=bpy.types.Collection)
@@ -144,6 +145,37 @@ if bpy:
             self.report({"INFO"}, "Tool saved. Bind inputs in the modifier")
             return {"FINISHED"}
 
+    class TM_OT_test(Operator):
+        bl_idname = "tm.test_preview"
+        bl_label = "Create Test for Preview"
+        bl_options = {"UNDO"}
+
+        def execute(self, context):
+            s = context.scene.tm_author
+            if not current(s) or not s.expectation.strip():
+                self.report(
+                    {"WARNING"}, "Preview a tool and describe its expected result first"
+                )
+                return {"CANCELLED"}
+            if __package__ == "tool_maker":
+                from engineering.rules import interpret, verdict
+                from engineering.measurements import measure as inspect
+            else:
+                from .engineering.rules import interpret, verdict
+                from .engineering.measurements import measure as inspect
+            try:
+                assertion = interpret(s.expectation, s.port)
+                if "metric" not in assertion:
+                    raise ValueError(next(iter(assertion.values())))
+                rule = dict(expectation=s.expectation, assertion=assertion)
+                result = verdict(rule, inspect(s.preview))
+            except (RuntimeError, ValueError, OSError) as error:
+                self.report({"WARNING"}, str(error))
+                return {"CANCELLED"}
+            s.preview["engineering_rule"] = json.dumps(rule)
+            s.message = f"{result['status']} • {assertion['metric']} {assertion['comparison']} {assertion['value']:g}, measured {result.get('observed','unknown')}"
+            return {"FINISHED"}
+
     class TM_PT_author(Panel):
         bl_space_type = "VIEW_3D"
         bl_region_type = "UI"
@@ -169,7 +201,11 @@ if bpy:
             if p["version"] == 2:
                 box.label(text="A → separate mesh")
                 for step in p["steps"]:
-                    box.label(text=step["op"] + " " + str(step.get("offset_m", "")))
+                    box.label(
+                        text=step["op"]
+                        + " "
+                        + " ".join(f"{k} {v}" for k, v in step.items() if k != "op")
+                    )
             else:
                 box.label(text=f"Tolerance {p['tolerance_m']:g} m")
                 for op in p["code"]:
@@ -184,10 +220,20 @@ if bpy:
             layout.operator("tm.preview")
             row = layout.row()
             row.enabled = current(s)
+            if current(s):
+                layout.prop(s, "expectation")
+                layout.operator("tm.test_preview")
             row.operator("tm.share", icon="EXPORT")
             layout.label(text="Shares tool only. Inputs cleared.")
 
-    classes = (TM_Settings, TM_OT_generate, TM_OT_preview, TM_OT_share, TM_PT_author)
+    classes = (
+        TM_Settings,
+        TM_OT_generate,
+        TM_OT_preview,
+        TM_OT_share,
+        TM_OT_test,
+        TM_PT_author,
+    )
 
 
 def register():

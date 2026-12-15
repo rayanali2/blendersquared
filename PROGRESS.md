@@ -49,3 +49,16 @@ mkdir -p /tmp/repair-proof
 ```
 
 Next is authoring new composable programs.
+
+## M7 · curve tools on the existing computer
+
+Stacks on the repair branch. Select a flat collection of curves as A, clear B, set local port 18097, Generate and Preview. Create Test for Preview reads a separate expectation. The old preview is retained hidden. Share Tool exports the graph with A cleared. Use a new directory with Qwen running for authoring, then repeat in a separate worker with no inference for reuse.
+
+```sh
+d=$(mktemp -d)
+for mode in --author --reuse; do
+  "$B4" -b --factory-startup --offline-mode -Y --python-exit-code 1 -P engineering/test_tools.py -- "$mode" "$d" || exit 1
+done
+```
+
+Next is continuous testing and the inspection panel.

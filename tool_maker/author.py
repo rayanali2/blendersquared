@@ -1,6 +1,6 @@
 """Local structured proposals and portable native tools."""
 
-from .contract import validate
+from .contract import validate, PROCEDURAL
 
 if __package__ == "tool_maker":  # Repository checkout
     from scene_computer.extension.planner import Planner, choices, obj
@@ -84,9 +84,10 @@ def check_inputs(program, a, b):
 
     if validate(program)["version"] == 2:
         if not a or a.children or not 1 <= len(a.objects) <= MAX_OBJECTS:
-            raise ValueError("A needs a flat collection of 1–8 meshes")
-        if any(o.type != "MESH" for o in a.objects):
-            raise ValueError("A requires mesh objects")
+            raise ValueError("A needs 1–8 meshes or curves in a flat collection")
+        kind = "CURVE" if program["steps"][0]["op"] in PROCEDURAL else "MESH"
+        if any(o.type != kind for o in a.objects):
+            raise ValueError(f"A requires {kind} objects")
         return
     for slot, collection in (("a", a), ("b", b)):
         label = slot.upper()
@@ -231,8 +232,16 @@ def propose(request, scene, previous=None, port=8097):
         previous = None
     planner = Planner(request, [], {}, port=port)
     context = dict(request=request, scene=scene, previous=previous)
+    if (
+        scene.get("A")
+        and all(o["type"] == "CURVE" for o in scene["A"])
+        and not scene.get("B")
+    ):
+        return curve_proposal(planner, context)
     capabilities = INTENT
-    if any(item["type"] == "CURVE" for key in ("A", "B") for item in scene.get(key, [])):
+    if any(
+        item["type"] == "CURVE" for key in ("A", "B") for item in scene.get(key, [])
+    ):
         capabilities += (
             " Curve endpoints are available to checks via the tips operation. "
             "Matching mesh vertices to tips is a nearest-distance check. "
@@ -374,3 +383,86 @@ def mesh_proposal(planner, request, previous):
                 return validate(dict(version=2, input="A", steps=steps))
             context.update(rejected=answer, error="Include all displacement controls")
     return {"question": "Which displacement should apply to each output?"}
+
+
+def curve_proposal(planner, context):
+    """Ask for final geometry and an optional filter independently from the scalar controls."""
+    previous = context.get("previous") or {}
+    steps = previous.get("program", {}).get("steps", [])
+    if steps and steps[0]["op"] == "sample":
+        decision = planner.infer(
+            "Classify the change. above keeps sites at or above a Z threshold. below retains lower sites. "
+            "Use replace for other revisions. Return threshold in metres.",
+            dict(request=context["request"]),
+            obj(
+                action=choices(["above", "below", "replace"]),
+                threshold_m={"type": "number"},
+            ),
+            "selection",
+        )
+        if decision["action"] != "replace":
+            op = decision["action"]
+            new = dict(op=op, **{PROCEDURAL[op][3]: decision["threshold_m"]})
+            revised = [steps[0], new] + [
+                s for s in steps[1:] if s["op"] not in ("above", "below")
+            ]
+            return validate(dict(version=2, input="A", steps=revised))
+    route = planner.infer(
+        "Classify the desired final geometry on an available curve. Choose vertices for evenly sampled loose points. "
+        "Choose blocks for boxes or cubes distributed along it. Choose pipe for tubing. "
+        "Choose unsupported for other shapes. Use question for an unclear shape.",
+        dict(request=context["request"]),
+        obj(output=choices(["vertices", "blocks", "pipe", "unsupported", "question"])),
+        "output_geometry",
+    )
+    kind = route["output"]
+    if kind == "unsupported":
+        kind = "gap"
+    if kind in ("gap", "question"):
+        return {
+            kind: "Specify points, cubes with side length, or a tube with radius and required parameters."
+        }
+    sequence = {
+        "vertices": ["sample"],
+        "blocks": ["sample", "blocks"],
+        "pipe": ["pipe"],
+    }[kind]
+    fields = {}
+    for op in sequence:
+        key = PROCEDURAL[op][3]
+        fields[key] = {"type": "integer" if key == "count" else "number"}
+    answer = planner.infer(
+        "Read count, cube side or tube radius in metres. Optional filter on sample heights before instancing. "
+        "Use none for absent operations. lift translates final mesh in Z, hull_box encloses it with padding.",
+        context,
+        obj(
+            **fields,
+            filter=choices(["none", "above", "below"]),
+            threshold_m={"type": "number"},
+            finish=choices(["none", "lift", "hull_box"]),
+            length_m={"type": "number"},
+        ),
+        "dimensions",
+    )
+    result = []
+    for op in sequence:
+        key = PROCEDURAL[op][3]
+        result.append(dict(op=op, **{key: answer[key]}))
+        if op == "sample" and answer["filter"] != "none":
+            op = answer["filter"]
+            result.append(dict(op=op, **{PROCEDURAL[op][3]: answer["threshold_m"]}))
+    if (
+        len(result) > 1
+        and steps
+        and answer["filter"] != "none"
+        and steps[0]["op"] == "sample"
+    ):
+        # Treat a selection edit as a patch. Keep downstream effects unchanged.
+        revised = [steps[0], result[1]] + [
+            s for s in steps[1:] if s["op"] not in ("above", "below")
+        ]
+        return validate(dict(version=2, input="A", steps=revised))
+    if answer["finish"] != "none" and kind != "vertices":
+        op = answer["finish"]
+        result.append(dict(op=op, **{PROCEDURAL[op][3]: answer["length_m"]}))
+    return validate(dict(version=2, input="A", steps=result))
