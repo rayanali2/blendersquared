@@ -28,3 +28,5 @@ python3 -m engineering.test_rules /tmp/live.json
 ```
 
 Next is M3 generated scenarios on three independent graphs.
+
+M3 ran all 208 generated cases. Install engineering/requirements.txt into a disposable environment. With B4 and B5 set, use python -m engineering.search /tmp/search. Each worker is limited to 120 seconds and 3 GiB RSS. Geometry caps are 100k vertices and 150k faces after evaluation. Next is automated reduction and fresh replay.
