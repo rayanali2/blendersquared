@@ -122,7 +122,14 @@ def inspect_candidate(ob, checks):
         for w in getattr(m, "node_warnings", [])
         if w.type == "ERROR"
     ]
-    results = [verdict(dict(assertion=c), readings) for c in checks]
+    results = []
+    for item in checks:
+        c = dict(item)
+        ref = c.pop("reference", None)
+        values = dict(readings)
+        if ref and "geometry_hash" in readings:
+            values["changed"] = int(ref != readings["geometry_hash"])
+        results.append(verdict(dict(assertion=c), values))
     return dict(
         measurements=readings,
         checks=results,

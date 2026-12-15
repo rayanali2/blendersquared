@@ -14,6 +14,7 @@ check(){
 }
 fixtures=engineering/fixtures/repairs
 run -P engineering/test_geometry.py
+run -P engineering/test_evaluation.py
 run "$fixtures/repairs.blend" -P engineering/test_repair.py -- "$out"
 check 3 "$fixtures/repairs.blend" engineering/fixtures/led/suite.json wrong-revision
 check 0 engineering/fixtures/led/GeoNodes_LED_Display.blend engineering/fixtures/led/suite.json led

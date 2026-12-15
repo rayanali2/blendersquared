@@ -128,6 +128,18 @@ def grounded(metric, text):
         r"\b(span|extent|dimension|width|depth|height|size|length)\b", text
     ):
         return False
+    if metric in DISTANCES[4:]:
+        side = (
+            r"minimum|min|lowest|leftmost|bottom|smallest|lower bound"
+            if metric.startswith("min_")
+            else r"maximum|max|highest|rightmost|top|largest|upper bound"
+        )
+        if not re.search(r"\b(?:" + side + r")\b", text):
+            return False
+    if metric in ("min_center_distance", "duplicate_centers") and re.search(
+        r"bounding[ -]box|aabb", text
+    ):
+        return False
     if metric in ("vertices", "components") and re.search(
         r"\b(centroids?|centers?|centres?|nan|finite)\b", text
     ):
@@ -247,12 +259,12 @@ def interpret(request, port=18097):
     ):
         return {"question": "Should I require zero nonfinite coordinates?"}
     if (
-        rule["metric"] in COUNTS
+        rule["metric"] in COUNTS + DISTANCES[:4]
         and rule["comparison"] == ">="
         and rule["value"] <= rule["tolerance"]
     ):
         return {
-            "question": "This condition would accept every count. What minimum should pass?"
+            "question": "This condition would accept every nonnegative value. What minimum should pass?"
         }
     if defect and not numbers and (rule["comparison"] != "==" or rule["value"] != 0):
         return {"question": "How many defects are allowed?"}

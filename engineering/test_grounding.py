@@ -6,6 +6,9 @@ assert EVIDENCE.keys() == REGISTRY.keys()
 for key, request, want in [
     ("nonfinite_count", "check for overlapping boxes", False),
     ("intersections", "check for overlapping boxes", True),
+    ("min_x", "outermost point on world x", False),
+    ("max_x", "rightmost point on world x", True),
+    ("duplicate_centers", "the bounding box centers", False),
     ("min_y", "span on world y", False),
     ("extent_y", "span on world y", True),
     ("extent_y", "span on world x", False),

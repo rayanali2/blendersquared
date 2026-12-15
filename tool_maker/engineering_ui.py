@@ -82,6 +82,10 @@ def act(context, task):
             raise ValueError(next(iter(test.values())))
         records = json.loads(ob.get("engineering_tests", "[]"))
         item = dict(expectation=s.expectation, assertion=test)
+        if test["metric"] == "changed":
+            item["reference"] = inspect_candidate(ob, [])["measurements"][
+                "geometry_hash"
+            ]
         if item not in records:
             records.append(item)
         ob["engineering_tests"] = json.dumps(records)
@@ -90,7 +94,14 @@ def act(context, task):
     rules = suite(ob)
     if not rules:
         raise ValueError("Create a test for this object first")
-    checks = [r["assertion"] for r in rules]
+    checks = [
+        (
+            dict(r["assertion"], reference=r["reference"])
+            if r.get("reference")
+            else r["assertion"]
+        )
+        for r in rules
+    ]
     if task == "save":
         if not ob.modifiers or ob.modifiers[-1].type != "NODES":
             raise ValueError("Expected final Geometry Nodes modifier")
@@ -100,7 +111,14 @@ def act(context, task):
         binding = dict(object=ob.name, modifier=ob.modifiers[-1].name)
         output = [
             save_rule(
-                r["expectation"], binding, r["assertion"], context.scene.frame_current
+                r["expectation"],
+                (
+                    dict(binding, reference=r["reference"])
+                    if r.get("reference")
+                    else binding
+                ),
+                r["assertion"],
+                context.scene.frame_current,
             )
             for r in rules
         ]

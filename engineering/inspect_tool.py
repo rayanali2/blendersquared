@@ -42,6 +42,7 @@ def graph(group, graphs, references):
 
 def inspect_object(obj, revision):
     graphs, references, modifiers = {}, set(), []
+    unbound=[]
     for mod in obj.modifiers:
         entry = dict(name=mod.name, type=mod.type, enabled=mod.show_viewport,
                      active=mod == obj.modifiers.active, controls=[])
@@ -63,10 +64,13 @@ def inspect_object(obj, revision):
             datum = mod.get(port.identifier, getattr(port, "default_value", None))
             if isinstance(datum, bpy.types.ID):
                 references.add(datum)
+            if datum is None and port.socket_type in ("NodeSocketObject","NodeSocketCollection","NodeSocketImage","NodeSocketTexture","NodeSocketMaterial"):
+                used=any(n.type=="GROUP_INPUT" and any(s.identifier==port.identifier and s.is_linked for s in n.outputs) for n in group.nodes)
+                if used:unbound.append(dict(name=mod.name+" / "+port.name,type=port.socket_type,missing=True))
             control["value"] = value(datum)
             entry["controls"].append(control)
     references.update(s.material for s in obj.material_slots if s.material)
-    visited, dependencies = set(), []
+    visited, dependencies = set(), unbound
     while references:
         item = references.pop()
         if item in visited:

@@ -27,6 +27,9 @@ def replay(rule, revision):
             blender=bpy.app.version_string.split()[0], build=bpy.app.build_hash.decode()
         ):
             raise ValueError("Unsupported rule version or Blender build")
+        bpy.context.scene.frame_set(rule["when"]["frame"])
+        if bpy.context.scene.frame_current != rule["when"]["frame"]:
+            raise ValueError("Unsupported frame")
         binding = rule["binding"]
         if binding.get("modifier"):
             target = bpy.context.scene.objects[binding["object"]]
@@ -41,16 +44,6 @@ def replay(rule, revision):
         elif binding["revision"] != revision:
             raise ValueError("Different source revision")
         ob = bpy.context.scene.objects[binding["object"]]
-        bpy.context.scene.frame_set(rule["when"]["frame"])
-        if bpy.context.scene.frame_current != rule["when"]["frame"]:
-            raise ValueError("Unsupported frame")
-        evaluated = ob.evaluated_get(bpy.context.evaluated_depsgraph_get())
-        if any(
-            w.type == "ERROR"
-            for m in evaluated.modifiers
-            for w in getattr(m, "node_warnings", [])
-        ):
-            raise ValueError("Modifier failed evaluation")
         result = measure(ob, binding.get("reference"))
         return dict(verdict(rule, result), measurements=result, object=ob.name)
     except (KeyError, TypeError, ValueError, RuntimeError, OverflowError) as error:

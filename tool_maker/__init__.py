@@ -174,7 +174,11 @@ if bpy:
                 if "metric" not in assertion:
                     raise ValueError(next(iter(assertion.values())))
                 rule = dict(expectation=s.expectation, assertion=assertion)
-                result = verdict(rule, inspect(s.preview))
+                readings = inspect(s.preview)
+                if assertion["metric"] == "changed":
+                    rule["reference"] = readings["geometry_hash"]
+                    readings["changed"] = 0
+                result = verdict(rule, readings)
             except (RuntimeError, ValueError, OSError) as error:
                 self.report({"WARNING"}, str(error))
                 return {"CANCELLED"}
