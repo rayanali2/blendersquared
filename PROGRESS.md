@@ -77,3 +77,16 @@ python3 ../../check.py candidate.blend checks.json /tmp/corrected-results
 Each run needs a fresh output directory. Exit 0 means pass, 2 detected regressions, 3 errors or inconclusive. Candidate bindings explicitly match object and modifier names across revisions. Strict revision bindings remain available. Use trusted scenes. The suite checks evaluated geometry and does not sandbox malicious files.
 
 Next is the native investigation display.
+
+## M9 · Height investigation
+
+Stacks on continuous testing. In the generated file set Target to 500 instead of 2000, then move Step from 1 to 6. The display reads both live objects, rounds their Z extents to millimetres and executes EQ, EMIT, HALT twice. The actual trace drives the instruction label. Source and preview are ordinary editable modifiers on hidden objects. Use the stock 4.5.17 build, unit scale one, a stationary monitor at the origin and this fixture's small integer millimetre range. The computer verifies the edit. Host code proposes the copied graph during the build. No AI or Python is needed to reopen the display.
+
+```sh
+d=$(mktemp -d)
+"$B4" -b --factory-startup --offline-mode -Y engineering/fixtures/repairs/repairs.blend --python-exit-code 1 -P engineering/showcase.py -- "$d/Investigation.blend"
+"$B4" -b --factory-startup --offline-mode -Y "$d/Investigation.blend" --python-exit-code 1 -P engineering/test_showcase.py -- "$d/trace.json"
+BLENDER_USER_RESOURCES="$d/profile" "$B4" --factory-startup --offline-mode -Y "$d/Investigation.blend" --python-exit-code 1 -P engineering/capture_showcase.py -- "$d"
+```
+
+Next is resolving remaining interpretation errors and verifying the release gates.
