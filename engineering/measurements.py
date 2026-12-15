@@ -91,7 +91,10 @@ def measure(ob, reference=None, dependencies=True):
         result["min_" + axis] = lo
         result["max_" + axis] = hi
     boxes = [bounds([points[i] for i in group]) for group in groups]
-    centers = [tuple((lo + hi) / 2 for lo, hi in box) for box in boxes]
+    centers = [
+        tuple(math.fsum(points[i][j] for i in ids) / len(ids) for j in range(3))
+        for ids in groups
+    ]
     result["duplicate_centers"] = len(centers) - len(set(centers))
     if 1 < len(groups) <= 512:
         result["min_center_distance"] = min(

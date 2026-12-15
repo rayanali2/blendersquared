@@ -34,14 +34,48 @@ FORM = obj(
     value={"type": "number"},
     tolerance={"type": "number"},
 )
-PROMPT = """Interpret a single Blender test. Use one metric. vertices and faces are counts.
-components counts connected mesh islands. duplicate_centers counts excess coincident island centers.
-min_center_distance is minimum spacing between island bounding box centers.
-extent_x, extent_y, extent_z are world width, depth and height in metres.
-missing_dependencies and nonfinite_count count defects. intersections counts overlapping box pairs.
-empty and changed are binary indicators (1 means empty or changed). Convert cm /100, mm /1000.
-Use == for exactly, <= for caps, >= for minimums. Use zero tolerance unless explicitly given.
-Use clarify for missing thresholds and unsupported for an unavailable metric."""
+PROMPT = """Translate an artist's requirement into the condition for PASSING a geometry check.
+Return the allowed range, never the alarm condition. Examples of logic:
+Report excess or reject larger -> <=. Warn if too small or closer -> >=.
+A nonempty mesh requires vertices >= 1. A numerical budget is an inclusive upper limit.
+Count metrics: faces (polygons), vertices (verts), components (connected pieces or islands).
+nonfinite_count == 0 means all coordinates finite, no infinity or NaN.
+missing_dependencies == 0 means no missing external files or required inputs.
+duplicate_centers == 0 means unique island centroids. min_center_distance is minimum spacing between centroids.
+intersections counts overlapping box pairs. changed is 1 for modified geometry.
+extent_x, extent_y and extent_z are world width, depth and height in metres.
+min_x/y/z and max_x/y/z refer to world coordinates, never dimensions.
+Convert units. Use == for exact. Default tolerance zero. Use clarify for vague limits or unsupported for unavailable metrics."""
+
+SMALL = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+WORDS = {word: i for i, word in enumerate(SMALL)}
+WORDS.update(
+    {
+        word: i * 10
+        for i, word in enumerate(
+            "twenty thirty forty fifty sixty seventy eighty ninety".split(), 2
+        )
+    }
+)
+WORDS.update(hundred=100, thousand=1000)
+
+
+def digits(text):
+    def replace(match):
+        total = part = 0
+        for word in re.split(r"[ -]+", match.group()):
+            n = WORDS[word]
+            if n == 100:
+                part = max(1, part) * 100
+            elif n == 1000:
+                total += max(1, part) * 1000
+                part = 0
+            else:
+                part += n
+        return str(total + part)
+
+    word = "(?:" + "|".join(WORDS) + ")"
+    return re.sub(r"\b" + word + "(?:[ -]+" + word + r")*\b", replace, text)
 
 
 def validate(test):
@@ -68,6 +102,7 @@ def validate(test):
 
 
 def interpret(request, port=18097):
+    request = digits(request.lower())
     model = Planner(request, [], {}, port=port)
     rule = model.infer(PROMPT, dict(expectation=request), FORM, "assertion")
     if rule["metric"] == "clarify":
@@ -80,11 +115,32 @@ def interpret(request, port=18097):
         r"(?<![a-z0-9.])([+-]?\d*\.?\d+)\s*(millimeters?|millimetres?|centimeters?|centimetres?|metres?|meters?|mm|cm|m)?\b",
         text,
     )
+    # Quantifiers such as "no two" describe pairs, not the acceptance limit.
+    if (
+        rule["metric"]
+        in (
+            "duplicate_centers",
+            "nonfinite_count",
+            "missing_dependencies",
+            "intersections",
+        )
+        and re.search(r"\b(no|none|any|each|unique|never|every|without)\b", text)
+        and rule["value"] == 0
+    ):
+        numbers = []
+    if (
+        rule["metric"] == "min_center_distance"
+        and len(numbers) > 1
+        and sum(bool(u) for _, u in numbers) == 1
+        and not re.search(r"tolerance|±|give or take", text)
+    ):
+        numbers = [(x, u) for x, u in numbers if u]
     if not numbers:
         if rule["value"] not in (0, 1):
             return {"question": "What numerical limit should I check?"}
     elif len(numbers) > 2 or (
-        len(numbers) == 2 and not re.search(r"tolerance|±|plus or minus|\+/-", text)
+        len(numbers) == 2
+        and not re.search(r"tolerance|±|plus or minus|give or take|\+/-", text)
     ):
         return {"question": "Which single limit should this rule check?"}
     else:
@@ -98,6 +154,18 @@ def interpret(request, port=18097):
                 else 0.01 if unit.startswith(("cm", "centi")) else 1
             )
             rule[field] = float(amount) * factor
+    # Validate polarity and dimensional consistency of an alarm phrased as a forbidden inequality.
+    if re.search(r"\b(reject|warn|alarm|alert|flag|fail|tell me|report)\b", text):
+        if re.search(r"\b(more than|above|exceeds?|over|greater than)\b", text):
+            rule["comparison"] = "<="
+        elif re.search(r"\b(less than|below|under|fewer than|closer than)\b", text):
+            rule["comparison"] = ">="
+    if len(numbers) == 2 and re.search(r"±|plus or minus|give or take|\+/-", text):
+        rule["comparison"] = "=="
+    if rule["metric"] != "nonfinite_count" and re.search(
+        r"\b(finite|nonfinite|infinite|infinity|nan)\b", text
+    ):
+        return {"question": "Should I require zero nonfinite coordinates?"}
     return validate(rule)
 
 
