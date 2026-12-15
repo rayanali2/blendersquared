@@ -19,6 +19,12 @@ for name in ("machine.py", "cpu.py", "src/nodes.py", "src/__init__.py", "config/
         data = data.replace(b"from machine import", b"from .machine import")
     files["scene_computer/" + name] = data
 
+for name in ("__init__", "inspect_tool", "measurements", "rules"):
+    data = (root.parent / "engineering" / (name + ".py")).read_bytes()
+    files["engineering/" + name + ".py"] = data.replace(
+        b"from tool_maker.", b"from .."
+    ).replace(b"from engineering.", b"from .")
+
 output = Path(sys.argv[1]) if len(sys.argv)>1 else Path("blender_squared_tool_maker-0.2.0.zip")
 with ZipFile(output, "w") as archive:
     for name, data in sorted(files.items()):

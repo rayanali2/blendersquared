@@ -282,11 +282,44 @@ class Kernel(Base):
         return self.switch("GEOMETRY", overlap, dots, self.join(*boxes))
 
 
+def procedural_step(g,mesh,op,value,factor):
+    if op=="sample":
+        count=g.int("MINIMUM",128,g.int("MAXIMUM",2,value))
+        sites=g.geo("CurveToPoints",{"Curve":mesh,"Count":count},mode="COUNT")
+        return g.geo("PointsToVertices",{"Points":sites})
+    length=g.math("MULTIPLY",value,factor)
+    if op in ("above","below"):
+        z=g.node("ShaderNodeSeparateXYZ",{0:g.pos}).outputs[2]
+        exclude=g.cmp("LESS_THAN" if op=="above" else "GREATER_THAN",z,length,"FLOAT")
+        return g.geo("DeleteGeometry",{0:mesh,"Selection":exclude},domain="POINT")
+    if op=="blocks":
+        cube=g.geo("MeshCube",{"Size":g.xyz(length,length,length)})
+        copies=g.geo("InstanceOnPoints",{"Points":mesh,"Instance":cube})
+        return g.geo("RealizeInstances",{0:copies})
+    if op=="pipe":
+        circle=g.geo("CurvePrimitiveCircle",{"Resolution":12,"Radius":length},mode="RADIUS")
+        return g.geo("CurveToMesh",{"Curve":mesh,"Profile Curve":circle,"Fill Caps":True})
+    if op=="lift":
+        return g.geo("SetPosition",{0:mesh,"Offset":g.xyz(0,0,length)})
+    if op=="hull_box":
+        box=g.node("GeometryNodeBoundBox",{0:mesh}).outputs
+        center=g.vec("SCALE",g.vec("ADD",box["Min"],box["Max"]),.5)
+        extra=g.math("MULTIPLY",2,length)
+        size=g.vec("ADD",g.vec("SUBTRACT",box["Max"],box["Min"]),g.xyz(extra,extra,extra))
+        return g.geo("SetPosition",{0:g.geo("MeshCube",{"Size":size}),"Offset":center})
+    raise ValueError("Unknown procedural instruction")
+
+
 def mesh_tool(program, collection, group, run, rom):
-    from .contract import MESH_OPS
+    from .contract import MESH_OPS, PROCEDURAL
     ports = {"Geometry": "GEOMETRY", "A": "COLLECTION", "Metres per unit": "FLOAT"}
     params = {"A": collection, "Metres per unit": bpy.context.scene.unit_settings.scale_length}
     for i, step in enumerate(program["steps"], 1):
+        if step["op"] in PROCEDURAL:
+            key=PROCEDURAL[step["op"]][3]
+            name=f"{i} {key}"
+            ports[name]="INT" if key=="count" else "FLOAT"
+            params[name]=int(step[key]) if key=="count" else float(step[key])
         if "offset_m" in step:
             name = f"{i} {step['op']} m"
             ports[name] = "VECTOR"
@@ -299,7 +332,10 @@ def mesh_tool(program, collection, group, run, rom):
     for index, step in enumerate(program["steps"]):
         token = g.read(result["Output"], "token", index)
         op = step["op"]
-        if op == "envelope":
+        if op in PROCEDURAL:
+            key=PROCEDURAL[op][3]
+            candidate=procedural_step(g,mesh,op,g.i[f"{index+1} {key}"],factor)
+        elif op == "envelope":
             candidate = g.geo("BoundBox", {0: mesh})
         else:
             offset = g.vec("SCALE", g.i[f"{index + 1} {op} m"], factor)
