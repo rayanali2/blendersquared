@@ -32,3 +32,11 @@ Next is M3 generated scenarios on three independent graphs.
 M3 ran all 208 generated cases. Install engineering/requirements.txt into a disposable environment. With B4 and B5 set, use python -m engineering.search /tmp/search. Each worker is limited to 120 seconds and 3 GiB RSS. Geometry caps are 100k vertices and 150k faces after evaluation. Next is automated reduction and fresh replay.
 
 M4 acceptance passed. Run python -m engineering.discover /tmp/search/array.json /tmp/new-discovery with the M3 environment and a fresh output directory. Open difference/case.difference.blend in Blender 5.3.1. To replay use BLENDER="$B5" python3 regression/gn.py run /tmp/new-discovery/difference/case.difference.blend --out /tmp/recheck. Exit 2 denotes the detected difference.
+
+M5 investigates the single-spline historical Array case. Start the Qwen server per tool_maker/COMPOSITION.md. Run the following on the reduced M4 artifact. The agent receives a reachable upstream graph summary and center coordinates, selects a projection and chooses the order of three interventions. The harness restores and measures the original between experiments.
+
+```sh
+"$B5" -b --factory-startup --offline-mode -Y /tmp/new-discovery/minimal.blend --python-exit-code 1 -P engineering/diagnose.py -- /tmp/diagnosis.json
+```
+
+Next is isolated repair verification.
