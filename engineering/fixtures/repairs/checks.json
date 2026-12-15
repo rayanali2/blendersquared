@@ -1,0 +1,52 @@
+[
+  {
+    "schema": 1,
+    "expectation": "HeightFault extent_z",
+    "binding": {
+      "object": "HeightFault",
+      "modifier": "Fabrication"
+    },
+    "assertion": {
+      "metric": "extent_z",
+      "value": 2,
+      "tolerance": 0,
+      "comparison": "=="
+    },
+    "when": {
+      "frame": 1
+    },
+    "evidence": [
+      "value",
+      "geometry_hash"
+    ],
+    "environment": {
+      "blender": "4.5.17",
+      "build": "2f5ec98689b8"
+    }
+  },
+  {
+    "schema": 1,
+    "expectation": "PairFault components",
+    "binding": {
+      "object": "PairFault",
+      "modifier": "Fabrication"
+    },
+    "assertion": {
+      "metric": "components",
+      "value": 2,
+      "tolerance": 0,
+      "comparison": "=="
+    },
+    "when": {
+      "frame": 1
+    },
+    "evidence": [
+      "value",
+      "geometry_hash"
+    ],
+    "environment": {
+      "blender": "4.5.17",
+      "build": "2f5ec98689b8"
+    }
+  }
+]

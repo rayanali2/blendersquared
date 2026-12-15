@@ -59,10 +59,7 @@ def validate(test):
         if (
             type(x) not in (int, float)
             or not math.isfinite(x)
-            or (
-                x < 0
-                and (field == "tolerance" or test["metric"][:4] not in ("min_", "max_"))
-            )
+            or (x < 0 and (field == "tolerance" or test["metric"] not in DISTANCES[4:]))
         ):
             raise ValueError("Expected a finite non-negative limit")
         if test["metric"] in COUNTS and int(x) != x:
@@ -80,24 +77,27 @@ def interpret(request, port=18097):
     # Bind explicit numeric literals before treating a model proposal as executable.
     text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", request.lower())
     numbers = re.findall(
-        r"(?<![a-z0-9.])(\d*\.?\d+)\s*(millimeters?|millimetres?|centimeters?|centimetres?|metres?|meters?|mm|cm|m)?\b",
+        r"(?<![a-z0-9.])([+-]?\d*\.?\d+)\s*(millimeters?|millimetres?|centimeters?|centimetres?|metres?|meters?|mm|cm|m)?\b",
         text,
     )
-    if len(numbers) == 1:
-        amount, unit = numbers[0]
-        if unit and rule["metric"] in COUNTS:
-            return {"question": "Is this a count or a distance?"}
-        factor = (
-            0.001
-            if unit.startswith(("mm", "milli"))
-            else 0.01 if unit.startswith(("cm", "centi")) else 1
-        )
-        rule["value"] = float(amount) * factor
-        rule["tolerance"] = 0
-    elif not numbers and rule["value"] not in (0, 1):
-        return {"question": "What numerical limit should I check?"}
-    elif len(numbers) > 1 and not re.search(r"tolerance|±|plus or minus", text):
+    if not numbers:
+        if rule["value"] not in (0, 1):
+            return {"question": "What numerical limit should I check?"}
+    elif len(numbers) > 2 or (
+        len(numbers) == 2 and not re.search(r"tolerance|±|plus or minus|\+/-", text)
+    ):
         return {"question": "Which single limit should this rule check?"}
+    else:
+        rule["tolerance"] = 0
+        for field, (amount, unit) in zip(("value", "tolerance"), numbers):
+            if unit and rule["metric"] in COUNTS:
+                return {"question": "Is this a count or a distance?"}
+            factor = (
+                0.001
+                if unit.startswith(("mm", "milli"))
+                else 0.01 if unit.startswith(("cm", "centi")) else 1
+            )
+            rule[field] = float(amount) * factor
     return validate(rule)
 
 

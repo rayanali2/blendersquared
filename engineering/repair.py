@@ -11,12 +11,7 @@ from engineering.measurements import measure
 from engineering.rules import verdict
 from engineering.inspect_tool import inspect_object
 
-PATCHES = {
-    "setting": ("socket", "value"),
-    "bind": ("socket", "name"),
-    "connect": ("from_node", "from_socket", "to_node", "to_socket"),
-    "offset": ("xyz_m",),
-}
+from engineering.registry import PATCHES
 
 
 def patch(mod, change):
