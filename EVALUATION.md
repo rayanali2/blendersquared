@@ -1,0 +1,7 @@
+# Frozen corpus
+
+Historical inputs from 53def47 include Curve to Tube, cyclic Array and MolecularNodes with eight passing controls. Run regression/gn.py verify under Blender 5.3.1.
+
+The independent evaluator sealed 20 requests and ten paired defect specifications in blind-v1.json, SHA-256 e443db79b250bfdf39253f1e25859808173b645101d5142d723c1dadd13487e7. Keep these out of model prompts until scoring. The existing Tool Maker trials measure tuned behavior only.
+
+External LED display at c5fe1d07ef49930f7d73c9f40d3c9f45966baac7 has SHA-256 53d05c251286ff41940a9c2192e36773cb735f7263d01fb766ae2797ccb9ffbb. Hold out additional unfamiliar assets for final evaluation.
