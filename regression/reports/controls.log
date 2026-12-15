@@ -1,0 +1,12 @@
+00:00.520  blend            | Read blend: "<regression>/fixtures/controls.blend"
+Info: Saved as "controls.blend"
+Base (16, 24, 12)
+Unchanged (16, 24, 12)
+Retessellated (52, 96, 48)
+Reordered (16, 24, 12)
+Empty (0, 0, 0)
+Also Empty (0, 0, 0)
+PASS saved stack, numeric inputs, world bounds, area, ordering, linear subdivision, empties
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02)
+
+Blender quit

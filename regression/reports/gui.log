@@ -1,0 +1,12 @@
+00:00.756  blend            | Read blend: "<regression>/differences/tube-missing.difference.blend"
+PASS reopened editable difference
+00:04.519  operator         | WARNING 1 case, 1 changed, 0 errors
+Info: Saved copy as "weld.blend"
+Info: Captured weld
+Result 1 case, 1 changed, 0 errors
+PASS installed extension in GUI with real modal suite
+00:05.227  blend            | Saved session recovery to "<temp>/quit.blend"
+00:05.228  blend            | Writing user preferences: "<temp>/config/userpref.blend"
+00:05.228  reports          | Preferences saved
+
+Blender quit

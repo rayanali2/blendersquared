@@ -1,0 +1,49 @@
+building: gn_regression.zip
+complete
+created: "gn_regression.zip", 11410
+Success parsing TOML in "gn_regression.zip"
+STATUS Installed "gn_regression"
+00:00.023  color_management | Using config from OCIO: "<build>/Blender.app/Contents/Resources/5.3/datafiles/colormanagement/config.ocio"
+00:00.442  blend            | Read blend: "<temp>/reports/extension/translate.difference.blend"
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02)
+
+Blender quit
+Info: Saved as "current.blend"
+Error: Use letters, digits, _ or - in the case name
+Blocked as intended: Error: Use letters, digits, _ or - in the case name
+
+Info: Saved copy as "translate.blend"
+Info: Captured translate
+Error: Case or fixture already exists. Choose a new case name
+Blocked as intended: Error: Case or fixture already exists. Choose a new case name
+
+Error: Run the suite and choose a changed case
+Blocked as intended: Error: Run the suite and choose a changed case
+
+PASS capture, validation, source preserved, no overwrite, unreviewed approval guard
+Warning: 1 case, 1 changed, 0 errors
+Error: Explicit approval of the reviewed signature is required
+Blocked as intended: Error: Explicit approval of the reviewed signature is required
+
+Error: Explicit approval of the reviewed signature is required
+Blocked as intended: Error: Explicit approval of the reviewed signature is required
+
+Error: Files changed since comparison. Run Suite again
+Blocked as intended: Error: Files changed since comparison. Run Suite again
+
+Error: Files changed since comparison. Run Suite again
+Blocked as intended: Error: Files changed since comparison. Run Suite again
+
+Error: Files changed since comparison. Run Suite again
+Blocked as intended: Error: Files changed since comparison. Run Suite again
+
+Error: Files changed since comparison. Run Suite again
+Blocked as intended: Error: Files changed since comparison. Run Suite again
+
+Info: Accepted. Run Suite to verify
+Info: 1 case, 0 changed, 0 errors
+PASS Run Suite, background Open Difference, stale and confirmation guards, approval, rerun, source preserved
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02)
+
+Blender quit
+PASS installed extension in GUI with real modal suite

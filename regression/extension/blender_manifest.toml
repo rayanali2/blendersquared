@@ -1,0 +1,16 @@
+schema_version = "1.0.0"
+id = "gn_regression"
+version = "1.0.0"
+name = "Geometry Nodes Regression"
+tagline = "Capture and compare evaluated geometry from two node groups"
+maintainer = "BlenderSquared contributors"
+type = "add-on"
+tags = ["Geometry Nodes"]
+blender_version_min = "5.3.1"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[permissions]
+files = "Read and write cases, snapshots, reports and differences"
+
+[build]
+paths_exclude_pattern = ["__pycache__/", "*.pyc", "*.zip", ".*"]

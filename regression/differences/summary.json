@@ -1,0 +1,3093 @@
+[
+  {
+    "case": "independent-control",
+    "status": "pass",
+    "difference": null,
+    "signature": "d2591a082db8ca2ac69a0751fdb015608bf5e22c8b3e53b34dc6cfcbbd7b2535",
+    "blender": "5.3.1",
+    "build": "6dba84d904e6",
+    "old": {
+      "vertices": 8,
+      "edges": 12,
+      "faces": 8,
+      "triangles": 8,
+      "components": 2,
+      "bounds": [
+        [
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "fccc20e6c4bcd5d56cee9217235dc77d39920745719e6df522690e9f3bea24d8",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_1": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        }
+      },
+      "stack": [
+        [
+          "NODES",
+          "Nodes",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "new": {
+      "vertices": 8,
+      "edges": 12,
+      "faces": 8,
+      "triangles": 8,
+      "components": 2,
+      "bounds": [
+        [
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "fccc20e6c4bcd5d56cee9217235dc77d39920745719e6df522690e9f3bea24d8",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_1": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        }
+      },
+      "stack": [
+        [
+          "NODES",
+          "Nodes",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "metrics": {
+      "bounds_delta": 0.0,
+      "old_to_new": {
+        "max_estimate": 2.528810796320613e-07,
+        "rms": 8.769446833884646e-08,
+        "probes": 2056
+      },
+      "new_to_old": {
+        "max_estimate": 2.528810796320613e-07,
+        "rms": 8.769446833884646e-08,
+        "probes": 2056
+      }
+    },
+    "reasons": [],
+    "accepted": false
+  },
+  {
+    "case": "independent",
+    "status": "different",
+    "difference": "independent.difference.blend",
+    "signature": "cd9937295302ec4e44e1d996c456e8c1f38efb9623f85fc6140488f58e7354ea",
+    "blender": "5.3.1",
+    "build": "6dba84d904e6",
+    "old": {
+      "vertices": 8,
+      "edges": 12,
+      "faces": 8,
+      "triangles": 8,
+      "components": 2,
+      "bounds": [
+        [
+          -4.5,
+          -0.5,
+          -1.0
+        ],
+        [
+          7.0,
+          3.0,
+          2.5
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "9caae955ff401ee27a46e4f2fd52fed0cb22de592a7a7ee3f6081553bafac464",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_1": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        }
+      },
+      "stack": [
+        [
+          "NODES",
+          "Nodes",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "new": {
+      "vertices": 8,
+      "edges": 12,
+      "faces": 8,
+      "triangles": 8,
+      "components": 2,
+      "bounds": [
+        [
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "fccc20e6c4bcd5d56cee9217235dc77d39920745719e6df522690e9f3bea24d8",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_1": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        }
+      },
+      "stack": [
+        [
+          "NODES",
+          "Nodes",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "metrics": {
+      "bounds_delta": 6.0,
+      "old_to_new": {
+        "max_estimate": 6.324555397033691,
+        "rms": 4.9589733748595854,
+        "probes": 2056
+      },
+      "new_to_old": {
+        "max_estimate": 4.9811177253723145,
+        "rms": 3.918025543027111,
+        "probes": 2056
+      }
+    },
+    "reasons": [
+      "bounds",
+      "old_to_new",
+      "new_to_old"
+    ],
+    "accepted": false
+  },
+  {
+    "case": "reorder",
+    "status": "pass",
+    "difference": null,
+    "signature": "e35f0a2fc303069d661e0ff5eb0758250c27388d7297611a0a60d32340547f8d",
+    "blender": "5.3.1",
+    "build": "6dba84d904e6",
+    "old": {
+      "vertices": 16,
+      "edges": 24,
+      "faces": 12,
+      "triangles": 24,
+      "components": 2,
+      "bounds": [
+        [
+          0.25,
+          -1.5,
+          -1.0
+        ],
+        [
+          6.25,
+          0.5,
+          1.0
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "7423a5f259e9cd7bc606d0ca8bcf7953cf1e5fc083e04efaca25e28ef58bf42c",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_1": {
+          "value": 1.25,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_2": {
+          "value": -0.5,
+          "type": 1,
+          "attribute_name": ""
+        }
+      },
+      "stack": [
+        [
+          "ARRAY",
+          "Pair",
+          true
+        ],
+        [
+          "NODES",
+          "Nodes",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "new": {
+      "vertices": 16,
+      "edges": 24,
+      "faces": 12,
+      "triangles": 24,
+      "components": 2,
+      "bounds": [
+        [
+          0.25,
+          -1.5,
+          -1.0
+        ],
+        [
+          6.25,
+          0.5,
+          1.0
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "85576805bba9710c584de08532a0f0ca5f96ece5e6d3e400fc91192ad8c63131",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_1": {
+          "value": 1.25,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_2": {
+          "value": -0.5,
+          "type": 1,
+          "attribute_name": ""
+        }
+      },
+      "stack": [
+        [
+          "ARRAY",
+          "Pair",
+          true
+        ],
+        [
+          "NODES",
+          "Nodes",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "metrics": {
+      "bounds_delta": 0.0,
+      "old_to_new": {
+        "max_estimate": 4.915124804938387e-07,
+        "rms": 1.0370613685120376e-07,
+        "probes": 2064
+      },
+      "new_to_old": {
+        "max_estimate": 4.915124804938387e-07,
+        "rms": 1.0370613685120376e-07,
+        "probes": 2064
+      }
+    },
+    "reasons": [],
+    "accepted": false
+  },
+  {
+    "case": "retessellation",
+    "status": "pass",
+    "difference": null,
+    "signature": "f8b9ef465680bb12efce1278f6b9b4373c6384c20b7f91292e3637df718b81c0",
+    "blender": "5.3.1",
+    "build": "6dba84d904e6",
+    "old": {
+      "vertices": 16,
+      "edges": 24,
+      "faces": 12,
+      "triangles": 24,
+      "components": 2,
+      "bounds": [
+        [
+          0.25,
+          -1.5,
+          -1.0
+        ],
+        [
+          6.25,
+          0.5,
+          1.0
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "7423a5f259e9cd7bc606d0ca8bcf7953cf1e5fc083e04efaca25e28ef58bf42c",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_1": {
+          "value": 1.25,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_2": {
+          "value": -0.5,
+          "type": 1,
+          "attribute_name": ""
+        }
+      },
+      "stack": [
+        [
+          "ARRAY",
+          "Pair",
+          true
+        ],
+        [
+          "NODES",
+          "Nodes",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "new": {
+      "vertices": 52,
+      "edges": 96,
+      "faces": 48,
+      "triangles": 96,
+      "components": 2,
+      "bounds": [
+        [
+          0.25,
+          -1.5,
+          -1.0
+        ],
+        [
+          6.25,
+          0.5,
+          1.0
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "0becc10cf52535669464ec358152306910e37128ce35e457c56b12da5aab378d",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_1": {
+          "value": 1.25,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_2": {
+          "value": -0.5,
+          "type": 1,
+          "attribute_name": ""
+        }
+      },
+      "stack": [
+        [
+          "ARRAY",
+          "Pair",
+          true
+        ],
+        [
+          "NODES",
+          "Nodes",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "metrics": {
+      "bounds_delta": 0.0,
+      "old_to_new": {
+        "max_estimate": 4.951133405484143e-07,
+        "rms": 8.145054675088559e-08,
+        "probes": 2064
+      },
+      "new_to_old": {
+        "max_estimate": 5.031211003370117e-07,
+        "rms": 1.0716340278537033e-07,
+        "probes": 2100
+      }
+    },
+    "reasons": [],
+    "accepted": false
+  },
+  {
+    "case": "third-control",
+    "status": "pass",
+    "difference": null,
+    "signature": "d81169c95f156302b231860e3cd9bdaf58e75254d3f0dd89e12cbb808ad528ba",
+    "blender": "5.3.1",
+    "build": "6dba84d904e6",
+    "old": {
+      "vertices": 32,
+      "edges": 48,
+      "faces": 24,
+      "triangles": 48,
+      "components": 4,
+      "bounds": [
+        [
+          -3.25,
+          -3.25,
+          -0.25
+        ],
+        [
+          3.25,
+          3.25,
+          0.25
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "43c27834460705f9735ac7a58c6bab63de5b81e46534bbbffa5873f78a5a8412",
+      "inputs": {
+        "Socket_7": {
+          "type": 0
+        },
+        "Socket_2": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_33": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_5": {
+          "value": 4,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_34": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_37": {
+          "value": 0.7853981852531433,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_35": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_14": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_25": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_8": {
+          "value": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_21": {
+          "value": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_9": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_10": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_11": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_29": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_28": {
+          "value": 3.1415927410125732,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_6": {
+          "value": 0.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_24": {
+          "value": null,
+          "type": 1
+        },
+        "Socket_27": {
+          "value": [
+            "OBJECT",
+            "Octagon Per Curve"
+          ],
+          "type": 1
+        },
+        "Socket_26": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_38": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_12": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_50": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_17": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_42": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_15": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_43": {
+          "value": 1,
+          "type": 1
+        },
+        "Socket_19": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_44": {
+          "value": 0.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_45": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_22": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_46": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_18": {
+          "value": 0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_31": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_32": {
+          "value": 0.0010000000474974513,
+          "type": 1,
+          "attribute_name": ""
+        }
+      },
+      "stack": [
+        [
+          "NODES",
+          "Nodes",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "new": {
+      "vertices": 32,
+      "edges": 48,
+      "faces": 24,
+      "triangles": 48,
+      "components": 4,
+      "bounds": [
+        [
+          -3.25,
+          -3.25,
+          -0.25
+        ],
+        [
+          3.25,
+          3.25,
+          0.25
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "43c27834460705f9735ac7a58c6bab63de5b81e46534bbbffa5873f78a5a8412",
+      "inputs": {
+        "Socket_7": {
+          "type": 0
+        },
+        "Socket_2": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_33": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_5": {
+          "value": 4,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_34": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_37": {
+          "value": 0.7853981852531433,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_35": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_14": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_25": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_8": {
+          "value": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_21": {
+          "value": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_9": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_10": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_11": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_29": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_28": {
+          "value": 3.1415927410125732,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_6": {
+          "value": 0.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_24": {
+          "value": null,
+          "type": 1
+        },
+        "Socket_27": {
+          "value": [
+            "OBJECT",
+            "Octagon Per Curve"
+          ],
+          "type": 1
+        },
+        "Socket_26": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_38": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_12": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_50": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_17": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_42": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_15": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_43": {
+          "value": 1,
+          "type": 1
+        },
+        "Socket_19": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_44": {
+          "value": 0.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_45": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_22": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_46": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_18": {
+          "value": 0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_31": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_32": {
+          "value": 0.0010000000474974513,
+          "type": 1,
+          "attribute_name": ""
+        }
+      },
+      "stack": [
+        [
+          "NODES",
+          "Nodes",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "metrics": {
+      "bounds_delta": 0.0,
+      "old_to_new": {
+        "max_estimate": 2.409948933745909e-07,
+        "rms": 5.8011028195847753e-08,
+        "probes": 2080
+      },
+      "new_to_old": {
+        "max_estimate": 2.409948933745909e-07,
+        "rms": 5.8011028195847753e-08,
+        "probes": 2080
+      }
+    },
+    "reasons": [],
+    "accepted": false
+  },
+  {
+    "case": "third",
+    "status": "different",
+    "difference": "third.difference.blend",
+    "signature": "bfea71226f6cbf02b35e2e0aaaea4f35dfe9a803450c2a48cc64876dc9e863f4",
+    "blender": "5.3.1",
+    "build": "6dba84d904e6",
+    "old": {
+      "vertices": 32,
+      "edges": 48,
+      "faces": 24,
+      "triangles": 48,
+      "components": 4,
+      "bounds": [
+        [
+          -1.66421377658844,
+          -2.6642136573791504,
+          -0.25
+        ],
+        [
+          3.25,
+          2.6642134189605713,
+          0.25
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "bd51c66e3c45fc682721076d901f817d665aa7ea53ac5e146c747a495edc520f",
+      "inputs": {
+        "Socket_7": {
+          "type": 0
+        },
+        "Socket_2": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_33": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_5": {
+          "value": 4,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_34": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_37": {
+          "value": 0.7853981852531433,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_35": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_14": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_25": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_8": {
+          "value": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_21": {
+          "value": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_9": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_10": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_11": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_29": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_28": {
+          "value": 3.1415927410125732,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_6": {
+          "value": 0.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_24": {
+          "value": null,
+          "type": 1
+        },
+        "Socket_27": {
+          "value": [
+            "OBJECT",
+            "Octagon Cyclic"
+          ],
+          "type": 1
+        },
+        "Socket_26": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_38": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_12": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_50": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_17": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_42": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_15": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_43": {
+          "value": 1,
+          "type": 1
+        },
+        "Socket_19": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_44": {
+          "value": 0.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_45": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_22": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_46": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_18": {
+          "value": 0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_31": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_32": {
+          "value": 0.0010000000474974513,
+          "type": 1,
+          "attribute_name": ""
+        }
+      },
+      "stack": [
+        [
+          "NODES",
+          "Nodes",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "new": {
+      "vertices": 32,
+      "edges": 48,
+      "faces": 24,
+      "triangles": 48,
+      "components": 4,
+      "bounds": [
+        [
+          -3.25,
+          -3.25,
+          -0.25
+        ],
+        [
+          3.25,
+          3.25,
+          0.25
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "43c27834460705f9735ac7a58c6bab63de5b81e46534bbbffa5873f78a5a8412",
+      "inputs": {
+        "Socket_7": {
+          "type": 0
+        },
+        "Socket_2": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_33": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_5": {
+          "value": 4,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_34": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_37": {
+          "value": 0.7853981852531433,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_35": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_14": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_25": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_8": {
+          "value": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_21": {
+          "value": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_9": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_10": {
+          "value": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_11": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_29": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_28": {
+          "value": 3.1415927410125732,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_6": {
+          "value": 0.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_24": {
+          "value": null,
+          "type": 1
+        },
+        "Socket_27": {
+          "value": [
+            "OBJECT",
+            "Octagon Cyclic"
+          ],
+          "type": 1
+        },
+        "Socket_26": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_38": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_12": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_50": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_17": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_42": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_15": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_43": {
+          "value": 1,
+          "type": 1
+        },
+        "Socket_19": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_44": {
+          "value": 0.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_45": {
+          "value": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_22": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_46": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_18": {
+          "value": 0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_31": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_32": {
+          "value": 0.0010000000474974513,
+          "type": 1,
+          "attribute_name": ""
+        }
+      },
+      "stack": [
+        [
+          "NODES",
+          "Nodes",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "metrics": {
+      "bounds_delta": 1.58578622341156,
+      "old_to_new": {
+        "max_estimate": 1.5307339429855347,
+        "rms": 0.87808413919922,
+        "probes": 2080
+      },
+      "new_to_old": {
+        "max_estimate": 2.6822407245635986,
+        "rms": 1.487455144139826,
+        "probes": 2080
+      }
+    },
+    "reasons": [
+      "bounds",
+      "old_to_new",
+      "new_to_old"
+    ],
+    "accepted": false
+  },
+  {
+    "case": "tube-flat",
+    "status": "pass",
+    "difference": null,
+    "signature": "c9a2f02fce92b8f5dd9e58a4b53a34bbad1e0e5517bb9bc4a840d5699d84b48d",
+    "blender": "5.3.1",
+    "build": "6dba84d904e6",
+    "old": {
+      "vertices": 12,
+      "edges": 18,
+      "faces": 10,
+      "triangles": 16,
+      "components": 2,
+      "bounds": [
+        [
+          -1.0,
+          -0.5,
+          0.0
+        ],
+        [
+          1.0,
+          0.5,
+          2.0
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "28860b83ccefad6d45488aa77169692767b3a41a7a38578fabeb771004746cda",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_5": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_4": {
+          "value": 1,
+          "type": 1
+        },
+        "Socket_26": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_3": {
+          "value": [
+            "OBJECT",
+            "Two triangular splines"
+          ],
+          "type": 1
+        },
+        "Socket_27": {
+          "type": 0
+        },
+        "Socket_2": {
+          "value": 8,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_11": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_36": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_32": {
+          "value": 4,
+          "type": 1
+        },
+        "Socket_33": {
+          "value": 10,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_37": {
+          "value": 0.10000000149011612,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_38": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_39": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_10": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_25": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_21": {
+          "value": null,
+          "type": 1
+        },
+        "Socket_22": {
+          "value": null,
+          "type": 1
+        },
+        "Socket_23": {
+          "type": 0
+        },
+        "Socket_24": {
+          "type": 0
+        },
+        "Socket_28": {
+          "value": 12,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_15": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_13": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_14": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_30": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_31": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_17": {
+          "value": "UVMap",
+          "type": 1
+        },
+        "Socket_19": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_20": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_29": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        }
+      },
+      "stack": [
+        [
+          "NODES",
+          "Tube",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "new": {
+      "vertices": 12,
+      "edges": 18,
+      "faces": 10,
+      "triangles": 16,
+      "components": 2,
+      "bounds": [
+        [
+          -1.0,
+          -0.5,
+          0.0
+        ],
+        [
+          1.0,
+          0.5,
+          2.0
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "28860b83ccefad6d45488aa77169692767b3a41a7a38578fabeb771004746cda",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_5": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_4": {
+          "value": 1,
+          "type": 1
+        },
+        "Socket_26": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_3": {
+          "value": [
+            "OBJECT",
+            "Two triangular splines"
+          ],
+          "type": 1
+        },
+        "Socket_27": {
+          "type": 0
+        },
+        "Socket_2": {
+          "value": 8,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_11": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_36": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_32": {
+          "value": 4,
+          "type": 1
+        },
+        "Socket_33": {
+          "value": 10,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_37": {
+          "value": 0.10000000149011612,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_38": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_39": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_10": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_25": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_21": {
+          "value": null,
+          "type": 1
+        },
+        "Socket_22": {
+          "value": null,
+          "type": 1
+        },
+        "Socket_23": {
+          "type": 0
+        },
+        "Socket_24": {
+          "type": 0
+        },
+        "Socket_28": {
+          "value": 12,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_15": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_13": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_14": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_30": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_31": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_17": {
+          "value": "UVMap",
+          "type": 1
+        },
+        "Socket_19": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_20": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_29": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        }
+      },
+      "stack": [
+        [
+          "NODES",
+          "Tube",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "metrics": {
+      "bounds_delta": 0.0,
+      "old_to_new": {
+        "max_estimate": 2.682209014892578e-07,
+        "rms": 7.410414790543205e-08,
+        "probes": 4108
+      },
+      "new_to_old": {
+        "max_estimate": 2.682209014892578e-07,
+        "rms": 7.410414790543205e-08,
+        "probes": 4108
+      }
+    },
+    "reasons": [],
+    "accepted": false
+  },
+  {
+    "case": "tube-missing",
+    "status": "different",
+    "difference": "tube-missing.difference.blend",
+    "signature": "1055bd453a9dc0883539ebfff6f590f1ea430a9be12e8e2620c59f0ba08bcdb4",
+    "blender": "5.3.1",
+    "build": "6dba84d904e6",
+    "old": {
+      "vertices": 10,
+      "edges": 17,
+      "faces": 6,
+      "triangles": 12,
+      "components": 1,
+      "bounds": [
+        [
+          -1.0,
+          -0.5,
+          0.0
+        ],
+        [
+          1.0,
+          0.5,
+          2.0
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "0068e06f72db044d392b7cce51ae3a2c53a1861500df15c7fdeae55dc5e162b3",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_5": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_4": {
+          "value": 1,
+          "type": 1
+        },
+        "Socket_26": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_3": {
+          "value": [
+            "OBJECT",
+            "Two triangular splines"
+          ],
+          "type": 1
+        },
+        "Socket_27": {
+          "type": 0
+        },
+        "Socket_2": {
+          "value": 8,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_11": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_36": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_32": {
+          "value": 4,
+          "type": 1
+        },
+        "Socket_33": {
+          "value": 10,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_37": {
+          "value": 0.10000000149011612,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_38": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_39": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_10": {
+          "value": 3,
+          "type": 1
+        },
+        "Socket_25": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_21": {
+          "value": null,
+          "type": 1
+        },
+        "Socket_22": {
+          "value": null,
+          "type": 1
+        },
+        "Socket_23": {
+          "type": 0
+        },
+        "Socket_24": {
+          "type": 0
+        },
+        "Socket_28": {
+          "value": 12,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_15": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_13": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_14": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_30": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_31": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_17": {
+          "value": "UVMap",
+          "type": 1
+        },
+        "Socket_19": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_20": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_29": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        }
+      },
+      "stack": [
+        [
+          "NODES",
+          "Tube",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "new": {
+      "vertices": 12,
+      "edges": 18,
+      "faces": 6,
+      "triangles": 12,
+      "components": 2,
+      "bounds": [
+        [
+          -1.0,
+          -0.5,
+          0.0
+        ],
+        [
+          1.0,
+          0.5,
+          2.0
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "e83bc24bc1f64406b4cb43e71e7cee2dfc90b511a16ff79f32925646f390a751",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_5": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_4": {
+          "value": 1,
+          "type": 1
+        },
+        "Socket_26": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_3": {
+          "value": [
+            "OBJECT",
+            "Two triangular splines"
+          ],
+          "type": 1
+        },
+        "Socket_27": {
+          "type": 0
+        },
+        "Socket_2": {
+          "value": 8,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_11": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_36": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_32": {
+          "value": 4,
+          "type": 1
+        },
+        "Socket_33": {
+          "value": 10,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_37": {
+          "value": 0.10000000149011612,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_38": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_39": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_10": {
+          "value": 3,
+          "type": 1
+        },
+        "Socket_25": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_21": {
+          "value": null,
+          "type": 1
+        },
+        "Socket_22": {
+          "value": null,
+          "type": 1
+        },
+        "Socket_23": {
+          "type": 0
+        },
+        "Socket_24": {
+          "type": 0
+        },
+        "Socket_28": {
+          "value": 12,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_15": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_13": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_14": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_30": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_31": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_17": {
+          "value": "UVMap",
+          "type": 1
+        },
+        "Socket_19": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_20": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_29": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        }
+      },
+      "stack": [
+        [
+          "NODES",
+          "Tube",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "metrics": {
+      "bounds_delta": 0.0,
+      "old_to_new": {
+        "max_estimate": 0.09000000357627869,
+        "rms": 0.023067284607085504,
+        "probes": 4106
+      },
+      "new_to_old": {
+        "max_estimate": 0.04024922475218773,
+        "rms": 0.019034934858210627,
+        "probes": 4108
+      }
+    },
+    "reasons": [
+      "old_to_new",
+      "new_to_old",
+      "components"
+    ],
+    "accepted": false
+  },
+  {
+    "case": "tube-off",
+    "status": "pass",
+    "difference": null,
+    "signature": "a8fd3fa8a02ff448e8a8658709db2fcb4a4f9d110b813fe804c84d4e44fd996f",
+    "blender": "5.3.1",
+    "build": "6dba84d904e6",
+    "old": {
+      "vertices": 12,
+      "edges": 18,
+      "faces": 6,
+      "triangles": 12,
+      "components": 2,
+      "bounds": [
+        [
+          -1.0,
+          -0.5,
+          0.0
+        ],
+        [
+          1.0,
+          0.5,
+          2.0
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "e83bc24bc1f64406b4cb43e71e7cee2dfc90b511a16ff79f32925646f390a751",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_5": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_4": {
+          "value": 1,
+          "type": 1
+        },
+        "Socket_26": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_3": {
+          "value": [
+            "OBJECT",
+            "Two triangular splines"
+          ],
+          "type": 1
+        },
+        "Socket_27": {
+          "type": 0
+        },
+        "Socket_2": {
+          "value": 8,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_11": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_36": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_32": {
+          "value": 4,
+          "type": 1
+        },
+        "Socket_33": {
+          "value": 10,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_37": {
+          "value": 0.10000000149011612,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_38": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_39": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_10": {
+          "value": 3,
+          "type": 1
+        },
+        "Socket_25": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_21": {
+          "value": null,
+          "type": 1
+        },
+        "Socket_22": {
+          "value": null,
+          "type": 1
+        },
+        "Socket_23": {
+          "type": 0
+        },
+        "Socket_24": {
+          "type": 0
+        },
+        "Socket_28": {
+          "value": 12,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_15": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_13": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_14": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_30": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_31": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_17": {
+          "value": "UVMap",
+          "type": 1
+        },
+        "Socket_19": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_20": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_29": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        }
+      },
+      "stack": [
+        [
+          "NODES",
+          "Tube",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "new": {
+      "vertices": 12,
+      "edges": 18,
+      "faces": 6,
+      "triangles": 12,
+      "components": 2,
+      "bounds": [
+        [
+          -1.0,
+          -0.5,
+          0.0
+        ],
+        [
+          1.0,
+          0.5,
+          2.0
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "e83bc24bc1f64406b4cb43e71e7cee2dfc90b511a16ff79f32925646f390a751",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_5": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_4": {
+          "value": 1,
+          "type": 1
+        },
+        "Socket_26": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_3": {
+          "value": [
+            "OBJECT",
+            "Two triangular splines"
+          ],
+          "type": 1
+        },
+        "Socket_27": {
+          "type": 0
+        },
+        "Socket_2": {
+          "value": 8,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_11": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_36": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_32": {
+          "value": 4,
+          "type": 1
+        },
+        "Socket_33": {
+          "value": 10,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_37": {
+          "value": 0.10000000149011612,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_38": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_39": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_10": {
+          "value": 3,
+          "type": 1
+        },
+        "Socket_25": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_21": {
+          "value": null,
+          "type": 1
+        },
+        "Socket_22": {
+          "value": null,
+          "type": 1
+        },
+        "Socket_23": {
+          "type": 0
+        },
+        "Socket_24": {
+          "type": 0
+        },
+        "Socket_28": {
+          "value": 12,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_15": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_13": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_14": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_30": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_31": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_17": {
+          "value": "UVMap",
+          "type": 1
+        },
+        "Socket_19": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_20": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_29": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        }
+      },
+      "stack": [
+        [
+          "NODES",
+          "Tube",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "metrics": {
+      "bounds_delta": 0.0,
+      "old_to_new": {
+        "max_estimate": 2.640492482441914e-07,
+        "rms": 7.737180770138757e-08,
+        "probes": 4108
+      },
+      "new_to_old": {
+        "max_estimate": 2.640492482441914e-07,
+        "rms": 7.737180770138757e-08,
+        "probes": 4108
+      }
+    },
+    "reasons": [],
+    "accepted": false
+  },
+  {
+    "case": "tube-valid",
+    "status": "pass",
+    "difference": null,
+    "signature": "c5c85b4307ae163f8a477b8a4569e7e4e4be63cf5210706164d6e871ccf8dd78",
+    "blender": "5.3.1",
+    "build": "6dba84d904e6",
+    "old": {
+      "vertices": 24,
+      "edges": 30,
+      "faces": 10,
+      "triangles": 16,
+      "components": 6,
+      "bounds": [
+        [
+          -1.0,
+          -0.5,
+          0.0
+        ],
+        [
+          1.0,
+          0.5,
+          2.0
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "bf5fbbdf9df1647d2984f84a35cfe46cc481edd721a2fb2c31d63ea46029abc5",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_5": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_4": {
+          "value": 1,
+          "type": 1
+        },
+        "Socket_26": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_3": {
+          "value": [
+            "OBJECT",
+            "Separated profile"
+          ],
+          "type": 1
+        },
+        "Socket_27": {
+          "type": 0
+        },
+        "Socket_2": {
+          "value": 8,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_11": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_36": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_32": {
+          "value": 4,
+          "type": 1
+        },
+        "Socket_33": {
+          "value": 10,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_37": {
+          "value": 0.10000000149011612,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_38": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_39": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_10": {
+          "value": 3,
+          "type": 1
+        },
+        "Socket_25": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_21": {
+          "value": [
+            "OBJECT",
+            "Separated cap source"
+          ],
+          "type": 1
+        },
+        "Socket_22": {
+          "value": [
+            "OBJECT",
+            "Separated cap source"
+          ],
+          "type": 1
+        },
+        "Socket_23": {
+          "type": 0
+        },
+        "Socket_24": {
+          "type": 0
+        },
+        "Socket_28": {
+          "value": 12,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_15": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_13": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_14": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_30": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_31": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_17": {
+          "value": "UVMap",
+          "type": 1
+        },
+        "Socket_19": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_20": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_29": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        }
+      },
+      "stack": [
+        [
+          "NODES",
+          "Tube",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "new": {
+      "vertices": 12,
+      "edges": 18,
+      "faces": 10,
+      "triangles": 16,
+      "components": 2,
+      "bounds": [
+        [
+          -1.0,
+          -0.5,
+          0.0
+        ],
+        [
+          1.0,
+          0.5,
+          2.0
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "20163db718bf5f5ef4bd6e658bf56c25041f33a1e5ba024f2a7ce92108422274",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_5": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_4": {
+          "value": 1,
+          "type": 1
+        },
+        "Socket_26": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_3": {
+          "value": [
+            "OBJECT",
+            "Separated profile"
+          ],
+          "type": 1
+        },
+        "Socket_27": {
+          "type": 0
+        },
+        "Socket_2": {
+          "value": 8,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_11": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_36": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_32": {
+          "value": 4,
+          "type": 1
+        },
+        "Socket_33": {
+          "value": 10,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_37": {
+          "value": 0.10000000149011612,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_38": {
+          "value": 1.0,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_39": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_10": {
+          "value": 3,
+          "type": 1
+        },
+        "Socket_25": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_21": {
+          "value": [
+            "OBJECT",
+            "Separated cap source"
+          ],
+          "type": 1
+        },
+        "Socket_22": {
+          "value": [
+            "OBJECT",
+            "Separated cap source"
+          ],
+          "type": 1
+        },
+        "Socket_23": {
+          "type": 0
+        },
+        "Socket_24": {
+          "type": 0
+        },
+        "Socket_28": {
+          "value": 12,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_15": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_13": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_14": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_30": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_31": {
+          "value": false,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        },
+        "Socket_17": {
+          "value": "UVMap",
+          "type": 1
+        },
+        "Socket_19": {
+          "value": 2,
+          "type": 1
+        },
+        "Socket_20": {
+          "value": 0,
+          "type": 1
+        },
+        "Socket_29": {
+          "value": true,
+          "type": 1,
+          "attribute_name": "",
+          "layer_name": ""
+        }
+      },
+      "stack": [
+        [
+          "NODES",
+          "Tube",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "metrics": {
+      "bounds_delta": 0.0,
+      "old_to_new": {
+        "max_estimate": 3.0538294026882795e-07,
+        "rms": 7.452806368650094e-08,
+        "probes": 4120
+      },
+      "new_to_old": {
+        "max_estimate": 3.0538294026882795e-07,
+        "rms": 7.463683737175467e-08,
+        "probes": 4108
+      }
+    },
+    "reasons": [],
+    "accepted": false
+  },
+  {
+    "case": "unchanged",
+    "status": "pass",
+    "difference": null,
+    "signature": "c41746564d7ebf08b24e17bcdaf6ce757edb006bd78dc82cabe369c5096cfecf",
+    "blender": "5.3.1",
+    "build": "6dba84d904e6",
+    "old": {
+      "vertices": 16,
+      "edges": 24,
+      "faces": 12,
+      "triangles": 24,
+      "components": 2,
+      "bounds": [
+        [
+          0.25,
+          -1.5,
+          -1.0
+        ],
+        [
+          6.25,
+          0.5,
+          1.0
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "7423a5f259e9cd7bc606d0ca8bcf7953cf1e5fc083e04efaca25e28ef58bf42c",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_1": {
+          "value": 1.25,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_2": {
+          "value": -0.5,
+          "type": 1,
+          "attribute_name": ""
+        }
+      },
+      "stack": [
+        [
+          "ARRAY",
+          "Pair",
+          true
+        ],
+        [
+          "NODES",
+          "Nodes",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "new": {
+      "vertices": 16,
+      "edges": 24,
+      "faces": 12,
+      "triangles": 24,
+      "components": 2,
+      "bounds": [
+        [
+          0.25,
+          -1.5,
+          -1.0
+        ],
+        [
+          6.25,
+          0.5,
+          1.0
+        ]
+      ],
+      "empty": false,
+      "mesh_sha256": "7423a5f259e9cd7bc606d0ca8bcf7953cf1e5fc083e04efaca25e28ef58bf42c",
+      "inputs": {
+        "Socket_0": {
+          "type": 0
+        },
+        "Socket_1": {
+          "value": 1.25,
+          "type": 1,
+          "attribute_name": ""
+        },
+        "Socket_2": {
+          "value": -0.5,
+          "type": 1,
+          "attribute_name": ""
+        }
+      },
+      "stack": [
+        [
+          "ARRAY",
+          "Pair",
+          true
+        ],
+        [
+          "NODES",
+          "Nodes",
+          true
+        ]
+      ],
+      "warnings": []
+    },
+    "metrics": {
+      "bounds_delta": 0.0,
+      "old_to_new": {
+        "max_estimate": 4.915124804938387e-07,
+        "rms": 1.0370613685120376e-07,
+        "probes": 2064
+      },
+      "new_to_old": {
+        "max_estimate": 4.915124804938387e-07,
+        "rms": 1.0370613685120376e-07,
+        "probes": 2064
+      }
+    },
+    "reasons": [],
+    "accepted": false
+  }
+]

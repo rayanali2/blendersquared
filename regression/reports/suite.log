@@ -1,0 +1,37 @@
+00:00.381  blend            | Read blend: "<regression>/fixtures/independent.blend"
+00:00.391  blend            | Read blend: "<regression>/fixtures/independent.blend"
+independent-control pass []
+00:00.403  blend            | Read blend: "<regression>/fixtures/independent.blend"
+00:00.411  blend            | Read blend: "<regression>/fixtures/independent.blend"
+Info: Saved copy as "independent.difference.blend"
+independent different ['bounds', 'old_to_new', 'new_to_old']
+00:00.461  blend            | Read blend: "<regression>/fixtures/controls.blend"
+00:00.468  blend            | Read blend: "<regression>/fixtures/controls.blend"
+reorder pass []
+00:00.479  blend            | Read blend: "<regression>/fixtures/controls.blend"
+00:00.486  blend            | Read blend: "<regression>/fixtures/controls.blend"
+retessellation pass []
+00:00.497  blend            | Read blend: "<regression>/fixtures/third.blend"
+00:00.531  blend            | Read blend: "<regression>/fixtures/third.blend"
+third-control pass []
+00:00.579  blend            | Read blend: "<regression>/fixtures/third.blend"
+00:00.616  blend            | Read blend: "<regression>/fixtures/third.blend"
+Info: Saved copy as "third.difference.blend"
+third different ['bounds', 'old_to_new', 'new_to_old']
+00:00.689  blend            | Read blend: "<regression>/fixtures/tube.blend"
+00:00.733  blend            | Read blend: "<regression>/fixtures/tube.blend"
+tube-flat pass []
+00:00.792  blend            | Read blend: "<regression>/fixtures/tube.blend"
+00:00.836  blend            | Read blend: "<regression>/fixtures/tube.blend"
+Info: Saved copy as "tube-missing.difference.blend"
+tube-missing different ['old_to_new', 'new_to_old', 'components']
+00:00.917  blend            | Read blend: "<regression>/fixtures/tube.blend"
+00:00.959  blend            | Read blend: "<regression>/fixtures/tube.blend"
+tube-off pass []
+00:01.013  blend            | Read blend: "<regression>/fixtures/tube.blend"
+00:01.055  blend            | Read blend: "<regression>/fixtures/tube.blend"
+tube-valid pass []
+00:01.110  blend            | Read blend: "<regression>/fixtures/controls.blend"
+00:01.122  blend            | Read blend: "<regression>/fixtures/controls.blend"
+unchanged pass []
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02)

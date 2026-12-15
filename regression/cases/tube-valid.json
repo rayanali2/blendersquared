@@ -1,0 +1,14 @@
+{
+  "fixture": "../fixtures/tube.blend",
+  "object": "Path \u2022 valid",
+  "modifier": "Tube",
+  "frame": 1,
+  "samples": 4096,
+  "tolerances": {
+    "distance": 1e-05,
+    "bounds": 1e-05
+  },
+  "expected": "pass",
+  "old": "Curve to Tube fd26937c",
+  "new": "Curve to Tube d14ab62a"
+}

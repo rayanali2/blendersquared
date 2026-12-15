@@ -1,0 +1,49 @@
+fd26937c79842726b843953d8293d34c148dc653 271744b2e20dd6ba0b9428ddd3acc61c4319695548aa7f3acd174ec1c950e402 887489 CC0 - Public Domain 617 nodes
+d14ab62af57d0901f3fc80ed95b48e27bdcecde8 ff740f8f0b756c8b50da90ea4375320f217f78d43dc115e4c9dfb440c37fe512 889640 CC0 - Public Domain 650 nodes
+00:03.359  blend            | Read blend: "<regression>/fixtures/tube.blend"
+00:03.402  blend            | Read blend: "<regression>/fixtures/tube.blend"
+Info: Saved as "tube.blend"
+tube-flat old / new
+old [12, 18, 10, 2] inner X at z=0,2 [[-0.09, 0.09], [-0.09, 0.09]]
+new [12, 18, 10, 2] inner X at z=0,2 [[-0.09, 0.09], [-0.09, 0.09]]
+{'bounds_delta': 0.0, 'old_to_new': {'max_estimate': 2.682209014892578e-07, 'rms': 7.410414790543205e-08, 'probes': 4108}, 'new_to_old': {'max_estimate': 2.682209014892578e-07, 'rms': 7.410414790543205e-08, 'probes': 4108}} []
+00:03.458  blend            | Read blend: "<regression>/fixtures/tube.blend"
+00:03.502  blend            | Read blend: "<regression>/fixtures/tube.blend"
+tube-missing old / new
+old [10, 17, 6, 1] inner X at z=0,2 [[0.0], [0.0]]
+new [12, 18, 6, 2] inner X at z=0,2 [[-0.09, 0.09], [-0.09, 0.09]]
+{'bounds_delta': 0.0, 'old_to_new': {'max_estimate': 0.09000000357627869, 'rms': 0.023067284607085504, 'probes': 4106}, 'new_to_old': {'max_estimate': 0.04024922475218773, 'rms': 0.019034934858210627, 'probes': 4108}} ['old_to_new', 'new_to_old', 'components']
+00:03.558  blend            | Read blend: "<regression>/fixtures/tube.blend"
+00:03.599  blend            | Read blend: "<regression>/fixtures/tube.blend"
+tube-off old / new
+old [12, 18, 6, 2] inner X at z=0,2 [[-0.09, 0.09], [-0.09, 0.09]]
+new [12, 18, 6, 2] inner X at z=0,2 [[-0.09, 0.09], [-0.09, 0.09]]
+{'bounds_delta': 0.0, 'old_to_new': {'max_estimate': 2.640492482441914e-07, 'rms': 7.737180770138757e-08, 'probes': 4108}, 'new_to_old': {'max_estimate': 2.640492482441914e-07, 'rms': 7.737180770138757e-08, 'probes': 4108}} []
+00:03.653  blend            | Read blend: "<regression>/fixtures/tube.blend"
+00:03.693  blend            | Read blend: "<regression>/fixtures/tube.blend"
+tube-valid old / new
+old [24, 30, 10, 6] inner X at z=0,2 [[], []]
+new [12, 18, 10, 2] inner X at z=0,2 [[], []]
+{'bounds_delta': 0.0, 'old_to_new': {'max_estimate': 3.0538294026882795e-07, 'rms': 7.452806368650094e-08, 'probes': 4120}, 'new_to_old': {'max_estimate': 3.0538294026882795e-07, 'rms': 7.463683737175467e-08, 'probes': 4108}} []
+00:03.750  blend            | Read blend: "<regression>/fixtures/tube.blend"
+00:03.790  blend            | Read blend: "<regression>/fixtures/tube.blend"
+tube-end old / new
+old [16, 23, 8, 3] inner X at z=0,2 [[-0.09, 0.0, 0.09], [0.0]]
+new [11, 18, 8, 1] inner X at z=0,2 [[-0.09, 0.09], [0.0]]
+{'bounds_delta': 0.0, 'old_to_new': {'max_estimate': 0.2856338918209076, 'rms': 0.03288087616866872, 'probes': 4112}, 'new_to_old': {'max_estimate': 0.29150286316871643, 'rms': 0.03494151216953842, 'probes': 4107}} ['old_to_new', 'new_to_old']
+00:03.845  blend            | Read blend: "<regression>/fixtures/tube.blend"
+00:03.887  blend            | Read blend: "<regression>/fixtures/tube.blend"
+tube-round old / new
+old [66, 136, 72, 1] inner X at z=0,2 [[], []]
+new [34, 72, 40, 1] inner X at z=0,2 [[], []]
+{'bounds_delta': 0.06766247749328613, 'old_to_new': {'max_estimate': 0.10808553546667099, 'rms': 0.039951985512542414, 'probes': 4162}, 'new_to_old': {'max_estimate': 0.10534697026014328, 'rms': 0.037720753468092845, 'probes': 4130}} ['bounds', 'old_to_new', 'new_to_old']
+00:03.946  blend            | Read blend: "<regression>/fixtures/tube.blend"
+00:03.988  blend            | Read blend: "<regression>/fixtures/tube.blend"
+tube-start old / new
+old [16, 23, 8, 3] inner X at z=0,2 [[0.0], [-0.09, 0.0, 0.09]]
+new [11, 18, 8, 1] inner X at z=0,2 [[0.0], [-0.09, 0.09]]
+{'bounds_delta': 0.0, 'old_to_new': {'max_estimate': 0.2856338322162628, 'rms': 0.032805854030249285, 'probes': 4112}, 'new_to_old': {'max_estimate': 0.29150286316871643, 'rms': 0.03494869254572186, 'probes': 4107}} ['old_to_new', 'new_to_old']
+PASS upstream tube and cap checks
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02)
+
+Blender quit

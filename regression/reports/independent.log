@@ -1,0 +1,16 @@
+Blender 5.3.1 6dba84d904e6
+old 7fe5e54243a0b70b37731f6f108e7e6574127980 b0fddc998abeb4a3a5da601a51807dda41d46ff5789ff0936097e17b6cf10f69
+Set Position offset supplied by GeometryNodeCaptureAttribute
+new 32a2ad8d09b9635530d64d45c946266f12520cda e1e33e396ae6118babcccc7cc13aa92657e1cdd6647f6b1f9240c329ea594bb4
+00:02.244  blend            | Read blend: "<regression>/fixtures/independent.blend"
+Set Position offset supplied by ShaderNodeVectorMath
+Shared interface [('Socket_2', 'Geometry', 'NodeSocketGeometry'), ('Socket_0', 'Geometry', 'NodeSocketGeometry'), ('Socket_1', 'Selection', 'NodeSocketBool')]
+Info: Saved as "independent.blend"
+Translated old local centroids [(6.0, 2.0, 0.0), (-4.0, 0.0, 2.0)]
+Translated new local centroids [(0.0, 0.0, 0.0), (0.0, 0.0, 0.0)]
+Centred old local centroids [(0.0, 0.0, 0.0), (0.0, 0.0, 0.0)]
+Centred new local centroids [(0.0, 0.0, 0.0), (0.0, 0.0, 0.0)]
+PASS both revision signatures and zero-offset control
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:43:02)
+
+Blender quit
