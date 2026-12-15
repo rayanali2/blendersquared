@@ -18,12 +18,19 @@ def replay(rule, revision):
         ):
             raise ValueError("Unsupported rule version or Blender build")
         binding = rule["binding"]
-        if binding["revision"] != revision:
+        if binding.get("modifier"):
+            target = bpy.context.scene.objects[binding["object"]]
+            if (
+                target.modifiers[binding["modifier"]].type != "NODES"
+                or "revision" in binding
+            ):
+                raise ValueError("Expected a named Geometry Nodes candidate")
+        elif binding["revision"] != revision:
             raise ValueError("Different source revision")
         ob = bpy.context.scene.objects[binding["object"]]
         bpy.context.scene.frame_set(rule["when"]["frame"])
         result = measure(ob, binding.get("reference"))
-        return dict(verdict(rule, result), measurements=result)
+        return dict(verdict(rule, result), measurements=result, object=ob.name)
     except (KeyError, TypeError, ValueError, RuntimeError, OverflowError) as error:
         return dict(status="inconclusive", reason=str(error))
 
