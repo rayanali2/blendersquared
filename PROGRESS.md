@@ -62,3 +62,18 @@ done
 ```
 
 Next is continuous testing and the inspection panel.
+
+## M8 · Geometry Checks
+
+Stacks on tool creation. Build with `python3 tool_maker/package.py /tmp/tool.zip`. In Blender 4.5.17 install from disk. Select HeightFault in engineering/fixtures/repairs/repairs.blend, hide the other objects, then open N → Blender² → Geometry Checks. Set port 18097 and enter “The height must be exactly 2 metres”. Create Test calls Qwen. Run Checks, Investigate and Preview Repair work locally. Inspect the proposed change and use Apply Verified Repair. Undo restores the original. Save Suite writes a new JSON file. Save a copy of your scene to preserve the edit. The panel frames the failing object. Detailed difference overlays and automated search remain separate workers.
+
+```sh
+export BLENDER="$B4"
+cd engineering/fixtures/repairs
+python3 ../../check.py repairs.blend checks.json /tmp/broken-results
+python3 ../../check.py candidate.blend checks.json /tmp/corrected-results
+```
+
+Each run needs a fresh output directory. Exit 0 means pass, 2 detected regressions, 3 errors or inconclusive. Candidate bindings explicitly match object and modifier names across revisions. Strict revision bindings remain available. Use trusted scenes. The suite checks evaluated geometry and does not sandbox malicious files.
+
+Next is the native investigation display.

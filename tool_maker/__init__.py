@@ -15,6 +15,7 @@ if bpy:
     from bpy_extras.io_utils import ExportHelper
     from .author import propose, observe, measure, share, check_inputs
     from .contract import validate
+    from .engineering_ui import TM_PT_engineering, TM_OT_engineering
 
     def reset_program(self, context):
         self.program = ""
@@ -22,6 +23,11 @@ if bpy:
     class TM_Settings(PropertyGroup):
         request: StringProperty(
             name="Request", maxlen=1000, options={"SKIP_SAVE"}, update=reset_program
+        )
+        patch: StringProperty(options={"SKIP_SAVE"})
+        finding: StringProperty(options={"SKIP_SAVE"})
+        destination: StringProperty(
+            name="Suite", subtype="FILE_PATH", default="//checks.json"
         )
         expectation: StringProperty(name="Expected result", maxlen=500)
         port: IntProperty(name="Local port", default=8097, min=1024, max=65535)
@@ -227,6 +233,8 @@ if bpy:
             layout.label(text="Shares tool only. Inputs cleared.")
 
     classes = (
+        TM_OT_engineering,
+        TM_PT_engineering,
         TM_Settings,
         TM_OT_generate,
         TM_OT_preview,
