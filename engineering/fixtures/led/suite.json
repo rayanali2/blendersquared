@@ -1,0 +1,102 @@
+[
+  {
+    "schema": 1,
+    "expectation": "The LED display must never exceed 15000 faces",
+    "binding": {
+      "object": "LED-Text-Display",
+      "revision": "53d05c251286ff41940a9c2192e36773cb735f7263d01fb766ae2797ccb9ffbb"
+    },
+    "assertion": {
+      "metric": "faces",
+      "comparison": "<=",
+      "value": 15000.0,
+      "tolerance": 0
+    },
+    "when": {
+      "frame": 1
+    },
+    "evidence": [
+      "value",
+      "geometry_hash"
+    ],
+    "environment": {
+      "blender": "4.5.17",
+      "build": "2f5ec98689b8"
+    }
+  },
+  {
+    "schema": 1,
+    "expectation": "Keep this object at or below 15000 polygons",
+    "binding": {
+      "object": "LED-Text-Display",
+      "revision": "53d05c251286ff41940a9c2192e36773cb735f7263d01fb766ae2797ccb9ffbb"
+    },
+    "assertion": {
+      "metric": "faces",
+      "comparison": "<=",
+      "value": 15000.0,
+      "tolerance": 0
+    },
+    "when": {
+      "frame": 1
+    },
+    "evidence": [
+      "value",
+      "geometry_hash"
+    ],
+    "environment": {
+      "blender": "4.5.17",
+      "build": "2f5ec98689b8"
+    }
+  },
+  {
+    "schema": 1,
+    "expectation": "Only allow up to 15000 faces",
+    "binding": {
+      "object": "LED-Text-Display",
+      "revision": "53d05c251286ff41940a9c2192e36773cb735f7263d01fb766ae2797ccb9ffbb"
+    },
+    "assertion": {
+      "metric": "faces",
+      "comparison": "<=",
+      "value": 15000.0,
+      "tolerance": 0
+    },
+    "when": {
+      "frame": 1
+    },
+    "evidence": [
+      "value",
+      "geometry_hash"
+    ],
+    "environment": {
+      "blender": "4.5.17",
+      "build": "2f5ec98689b8"
+    }
+  },
+  {
+    "schema": 1,
+    "expectation": "The width must be at least 200 cm",
+    "binding": {
+      "object": "LED-Text-Display",
+      "revision": "53d05c251286ff41940a9c2192e36773cb735f7263d01fb766ae2797ccb9ffbb"
+    },
+    "assertion": {
+      "metric": "extent_x",
+      "comparison": ">=",
+      "value": 2.0,
+      "tolerance": 0
+    },
+    "when": {
+      "frame": 1
+    },
+    "evidence": [
+      "value",
+      "geometry_hash"
+    ],
+    "environment": {
+      "blender": "4.5.17",
+      "build": "2f5ec98689b8"
+    }
+  }
+]
