@@ -101,6 +101,40 @@ def validate(test):
     return test
 
 
+# Keep interpretation and acceptance separate. These are evidence requirements
+# for model-selected measurements. No match can generate a test by itself.
+EVIDENCE = {
+    "vertices": r"vert(?:ex|ices|s)?|points?|empty|nonempty",
+    "faces": r"faces?|polys?|polygons?|facets?",
+    "components": r"components?|islands?|pieces?|parts?|connected|disconnected|shells?|chunks?|connectedness",
+    "nonfinite_count": r"finite|nonfinite|infinite|infinities|infinity|nan|inf|nonfinite|numerical",
+    "missing_dependencies": r"dependenc\w+|missing|unresolved|references?|files?|resources?|assets?|links?|inputs?|fonts?|textures?",
+    "duplicate_centers": r"cent(?:er|re|roid)(?:s|ed|d)?|coincident|duplicate\w*|coincide\w*",
+    "min_center_distance": r"cent(?:er|re|roid)(?:s|ed|d)?|spacing|clearance|apart|gap|distance|separation",
+    "intersections": r"overlap\w*|intersect\w*|colli\w*|penetrat\w*|interior\w*|contact",
+    "empty": r"empty|nonempty|nothing|geometry",
+    "changed": r"chang\w*|same|match\w*|differ\w*|identical",
+}
+for axis, dimension in zip("xyz", ("width|wide", "depth|deep", "height|tall")):
+    EVIDENCE["extent_" + axis] = axis + "|" + dimension
+    for prefix in ("min_", "max_"):
+        EVIDENCE[prefix + axis] = axis
+
+
+def grounded(metric, text):
+    if not re.search(r"\b(?:" + EVIDENCE[metric] + r")\b", text):
+        return False
+    if metric in DISTANCES[4:] and re.search(
+        r"\b(span|extent|dimension|width|depth|height|size|length)\b", text
+    ):
+        return False
+    if metric in ("vertices", "components") and re.search(
+        r"\b(centroids?|centers?|centres?|nan|finite)\b", text
+    ):
+        return False
+    return True
+
+
 def interpret(request, port=18097):
     request = digits(request.lower())
     model = Planner(request, [], {}, port=port)
@@ -111,6 +145,10 @@ def interpret(request, port=18097):
         return {"gap": "No registered measurement matches the expectation"}
     # Bind explicit numeric literals before treating a model proposal as executable.
     text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", request.lower())
+    if not grounded(rule["metric"], text):
+        return {
+            "question": f"I cannot confirm {rule['metric']} from the request. Which quantity should I measure?"
+        }
     numbers = re.findall(
         r"(?<![a-z0-9.])([+-]?\d*\.?\d+)\s*(millimeters?|millimetres?|centimeters?|centimetres?|metres?|meters?|mm|cm|m)?\b",
         text,
