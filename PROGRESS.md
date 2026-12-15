@@ -18,3 +18,13 @@ python3 engineering/vision.py /tmp/led "$MODEL_DIR" "$MTMD_CLI"
 ```
 
 Next is M2 saved rules and offline evaluation.
+
+M2 adds typed expectations, SHA-bound replay and measured diagnostics. Acceptance commands from this checkout follow. The interpretation test needs Qwen on 18097. The other two run offline.
+
+```sh
+python3 -m engineering.test_rules /tmp/live.json
+"$B4" -b --factory-startup --offline-mode -Y --python-exit-code 1 -P engineering/test_geometry.py
+"$B4" -b --factory-startup --offline-mode -Y engineering/fixtures/led/GeoNodes_LED_Display.blend --python-exit-code 1 -P engineering/replay.py -- engineering/fixtures/led/suite.json /tmp/replay.json
+```
+
+Next is M3 generated scenarios on three independent graphs.
