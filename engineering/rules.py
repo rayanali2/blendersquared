@@ -16,6 +16,7 @@ COUNTS = (
     "changed",
 )
 DISTANCES = ("min_center_distance", "extent_x", "extent_y", "extent_z")
+DISTANCES += tuple(prefix + axis for prefix in ("min_", "max_") for axis in "xyz")
 REGISTRY = {
     name: dict(
         input="bound mesh",
@@ -55,7 +56,14 @@ def validate(test):
         raise ValueError("Unknown metric or comparison")
     for field in ("value", "tolerance"):
         x = test[field]
-        if type(x) not in (int, float) or not math.isfinite(x) or x < 0:
+        if (
+            type(x) not in (int, float)
+            or not math.isfinite(x)
+            or (
+                x < 0
+                and (field == "tolerance" or test["metric"][:4] not in ("min_", "max_"))
+            )
+        ):
             raise ValueError("Expected a finite non-negative limit")
         if test["metric"] in COUNTS and int(x) != x:
             raise ValueError("Count limits must be integral")

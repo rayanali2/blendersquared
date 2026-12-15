@@ -88,6 +88,8 @@ def measure(ob, reference=None, dependencies=True):
         return result
     for axis, (lo, hi) in zip("xyz", bounds(points)):
         result["extent_" + axis] = hi - lo
+        result["min_" + axis] = lo
+        result["max_" + axis] = hi
     boxes = [bounds([points[i] for i in group]) for group in groups]
     centers = [tuple((lo + hi) / 2 for lo, hi in box) for box in boxes]
     result["duplicate_centers"] = len(centers) - len(set(centers))

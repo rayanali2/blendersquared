@@ -40,3 +40,12 @@ M5 investigates the single-spline historical Array case. Start the Qwen server p
 ```
 
 Next is isolated repair verification.
+
+M6 tests settings and link repairs on a separate evaluator's fixtures. Run the command below with a new output directory. Read repairs.json to compare the changes, timing and verification before opening verified.blend. Preview works on copied objects and node groups. Control drift or a stale preview blocks acceptance.
+
+```sh
+mkdir -p /tmp/repair-proof
+"$B4" -b --factory-startup --offline-mode -Y engineering/fixtures/repairs/repairs.blend --python-exit-code 1 -P engineering/test_repair.py -- /tmp/repair-proof
+```
+
+Next is authoring new composable programs.

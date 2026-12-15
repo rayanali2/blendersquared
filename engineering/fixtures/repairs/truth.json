@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "units": "m",
+  "modifier": "Fabrication",
+  "cases": {
+    "HeightFault": {
+      "before": {
+        "bounds": [
+          [
+            -0.5,
+            -0.5,
+            -0.25
+          ],
+          [
+            0.5,
+            0.5,
+            0.25
+          ]
+        ],
+        "components": 1
+      },
+      "expected": {
+        "bounds": [
+          [
+            -0.5,
+            -0.5,
+            -1
+          ],
+          [
+            0.5,
+            0.5,
+            1
+          ]
+        ],
+        "components": 1
+      },
+      "repair": {
+        "kind": "setting",
+        "socket": "Socket_2",
+        "value": 2.0
+      }
+    },
+    "HeightControl": {
+      "before": {
+        "bounds": [
+          [
+            -0.5,
+            -0.5,
+            -1
+          ],
+          [
+            0.5,
+            0.5,
+            1
+          ]
+        ],
+        "components": 1
+      },
+      "expected": {
+        "bounds": [
+          [
+            -0.5,
+            -0.5,
+            -1
+          ],
+          [
+            0.5,
+            0.5,
+            1
+          ]
+        ],
+        "components": 1
+      },
+      "repair": null
+    },
+    "PairFault": {
+      "before": {
+        "bounds": [
+          [
+            2.5,
+            -0.5,
+            -0.5
+          ],
+          [
+            3.5,
+            0.5,
+            0.5
+          ]
+        ],
+        "components": 1
+      },
+      "expected": {
+        "bounds": [
+          [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          [
+            3.5,
+            0.5,
+            0.5
+          ]
+        ],
+        "components": 2
+      },
+      "repair": {
+        "kind": "replace_link",
+        "source": [
+          "Both",
+          0
+        ],
+        "destination": [
+          "Result",
+          0
+        ]
+      }
+    },
+    "PairControl": {
+      "before": {
+        "bounds": [
+          [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          [
+            3.5,
+            0.5,
+            0.5
+          ]
+        ],
+        "components": 2
+      },
+      "expected": {
+        "bounds": [
+          [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          [
+            3.5,
+            0.5,
+            0.5
+          ]
+        ],
+        "components": 2
+      },
+      "repair": null
+    }
+  }
+}
