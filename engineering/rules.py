@@ -115,33 +115,47 @@ def interpret(request, port=18097):
         r"(?<![a-z0-9.])([+-]?\d*\.?\d+)\s*(millimeters?|millimetres?|centimeters?|centimetres?|metres?|meters?|mm|cm|m)?\b",
         text,
     )
+    defect = rule["metric"] in {
+        "nonfinite_count",
+        "duplicate_centers",
+        "missing_dependencies",
+        "intersections",
+    }
+    alarm = re.search(
+        r"\b(reject|warn|alarm|alert|flag|fail|tell me|report|issue|error|invalid|forbid|disallow)\b",
+        text,
+    )
+    deviation = re.search(
+        r"tolerance|±|plus or minus|give or take|\+/-|differ\w* from|deviat\w* from",
+        text,
+    )
     # Quantifiers such as "no two" describe pairs, not the acceptance limit.
     if (
-        rule["metric"]
-        in (
-            "duplicate_centers",
-            "nonfinite_count",
-            "missing_dependencies",
-            "intersections",
-        )
+        defect
         and re.search(r"\b(no|none|any|each|unique|never|every|without)\b", text)
-        and rule["value"] == 0
+        and (not numbers or numbers == [("0", "")] or "no 2 " in text)
     ):
+        rule.update(value=0, tolerance=0, comparison="==")
+        numbers = []
+    if (
+        rule["metric"] in ("vertices", "faces", "components")
+        and numbers == [("0", "")]
+        and alarm
+        and not re.search(r"more|above|over|greater|exceed", text)
+    ):
+        rule.update(value=1, tolerance=0, comparison=">=")
         numbers = []
     if (
         rule["metric"] == "min_center_distance"
         and len(numbers) > 1
         and sum(bool(u) for _, u in numbers) == 1
-        and not re.search(r"tolerance|±|give or take", text)
+        and not deviation
     ):
         numbers = [(x, u) for x, u in numbers if u]
     if not numbers:
         if rule["value"] not in (0, 1):
             return {"question": "What numerical limit should I check?"}
-    elif len(numbers) > 2 or (
-        len(numbers) == 2
-        and not re.search(r"tolerance|±|plus or minus|give or take|\+/-", text)
-    ):
+    elif len(numbers) > 2 or (len(numbers) == 2 and not deviation):
         return {"question": "Which single limit should this rule check?"}
     else:
         rule["tolerance"] = 0
@@ -155,17 +169,27 @@ def interpret(request, port=18097):
             )
             rule[field] = float(amount) * factor
     # Validate polarity and dimensional consistency of an alarm phrased as a forbidden inequality.
-    if re.search(r"\b(reject|warn|alarm|alert|flag|fail|tell me|report)\b", text):
+    if alarm and not re.search(r"\b(no|not) (more|less|fewer|greater) than", text):
         if re.search(r"\b(more than|above|exceeds?|over|greater than)\b", text):
             rule["comparison"] = "<="
         elif re.search(r"\b(less than|below|under|fewer than|closer than)\b", text):
             rule["comparison"] = ">="
-    if len(numbers) == 2 and re.search(r"±|plus or minus|give or take|\+/-", text):
+    if len(numbers) == 2 and deviation:
         rule["comparison"] = "=="
     if rule["metric"] != "nonfinite_count" and re.search(
         r"\b(finite|nonfinite|infinite|infinity|nan)\b", text
     ):
         return {"question": "Should I require zero nonfinite coordinates?"}
+    if (
+        rule["metric"] in COUNTS
+        and rule["comparison"] == ">="
+        and rule["value"] <= rule["tolerance"]
+    ):
+        return {
+            "question": "This condition would accept every count. What minimum should pass?"
+        }
+    if defect and not numbers and (rule["comparison"] != "==" or rule["value"] != 0):
+        return {"question": "How many defects are allowed?"}
     return validate(rule)
 
 

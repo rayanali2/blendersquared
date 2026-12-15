@@ -13,6 +13,16 @@ from engineering.rules import verdict
 
 def replay(rule, revision):
     try:
+        if (
+            not isinstance(rule, dict)
+            or type(rule.get("schema")) is not int
+            or not isinstance(rule.get("binding"), dict)
+            or not isinstance(rule.get("when"), dict)
+            or set(rule["when"]) != {"frame"}
+            or type(rule["when"]["frame"]) is not int
+            or rule.get("evidence") != ["value", "geometry_hash"]
+        ):
+            raise ValueError("Invalid rule or unsupported conditions")
         if rule["schema"] != 1 or rule["environment"] != dict(
             blender=bpy.app.version_string.split()[0], build=bpy.app.build_hash.decode()
         ):
@@ -20,8 +30,11 @@ def replay(rule, revision):
         binding = rule["binding"]
         if binding.get("modifier"):
             target = bpy.context.scene.objects[binding["object"]]
+            mod = target.modifiers[binding["modifier"]]
             if (
-                target.modifiers[binding["modifier"]].type != "NODES"
+                mod.type != "NODES"
+                or not mod.node_group
+                or not mod.show_viewport
                 or "revision" in binding
             ):
                 raise ValueError("Expected a named Geometry Nodes candidate")
@@ -29,6 +42,15 @@ def replay(rule, revision):
             raise ValueError("Different source revision")
         ob = bpy.context.scene.objects[binding["object"]]
         bpy.context.scene.frame_set(rule["when"]["frame"])
+        if bpy.context.scene.frame_current != rule["when"]["frame"]:
+            raise ValueError("Unsupported frame")
+        evaluated = ob.evaluated_get(bpy.context.evaluated_depsgraph_get())
+        if any(
+            w.type == "ERROR"
+            for m in evaluated.modifiers
+            for w in getattr(m, "node_warnings", [])
+        ):
+            raise ValueError("Modifier failed evaluation")
         result = measure(ob, binding.get("reference"))
         return dict(verdict(rule, result), measurements=result, object=ob.name)
     except (KeyError, TypeError, ValueError, RuntimeError, OverflowError) as error:

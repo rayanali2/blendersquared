@@ -27,3 +27,5 @@ First blind test e443db79… gave 11/20 exact rules, 17/20 valid and three demon
 Three fresh native showcase processes reproduced the same trace hash b9725fed4a54f612782711a55141d92a326a43597d703e1dcdfb79c040eaec5b. Each compared both evaluated objects against standalone heights at each of six steps and changed original height, target and preview height. The desktop capture also switched the verdicts by changing only Target.
 
 Blind v2 at 7ff6749 gave 17/20 exact and 19/20 executable. Two wrong passes were demonstrated on Blender data. A zero vertex alarm became a vacuous lower limit and a duplicate alarm required duplicates. One deviation tolerance required clarification. All ten mutation pairs had correct controls and detection, three identical fresh runs. These pairs assess deterministic execution separately from language.
+
+After enforcing non-vacuous limits and checking defect counts and deviation units, v2 reran at 20/20. This is tuned. The independent evaluator froze v3 SHA-256 6531162558aaf388cf4e79c2cbffeb44daa45394c3f6af841ea692e463371883 before assessing these changes.
