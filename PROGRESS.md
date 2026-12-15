@@ -8,3 +8,13 @@ python3 engineering/baseline.py --out ../reports live
 ```
 
 Next is read-only inspection of the independent LED display.
+
+M1 used the CC0 LED asset. The inspector discovered the integer Density control, text object, bulb collection, material and missing Pop Warner.ttf dependency. The default evaluated 12,366 faces. Original font appearance is inconclusive. Capture with a disposable Blender profile.
+
+```sh
+"$B4" --factory-startup --offline-mode -Y engineering/fixtures/led/GeoNodes_LED_Display.blend --python-exit-code 1 -P engineering/views.py -- LED-Text-Display /tmp/led
+cp engineering/fixtures/led/labels.json /tmp/led/
+python3 engineering/vision.py /tmp/led "$MODEL_DIR" "$MTMD_CLI"
+```
+
+Next is M2 saved rules and offline evaluation.

@@ -1,0 +1,5 @@
+{
+  "FRONT":{"orientation":"horizontal","readable":"no"},
+  "TOP":{"orientation":"horizontal","readable":"no"},
+  "RIGHT":{"orientation":"vertical","readable":"no"}
+}
