@@ -53,10 +53,34 @@ def cuboid(ids, box, points, faces):
     )
 
 
+def validate_evaluation(evaluated):
+    # Warnings alone miss malformed groups and Blender may return a fallback mesh.
+    for mod in evaluated.modifiers:
+        if mod.type != "NODES":
+            continue
+        if not mod.show_viewport or not mod.node_group:
+            raise ValueError("Disabled or unbound Geometry Nodes modifier")
+        if any(w.type == "ERROR" for w in getattr(mod, "node_warnings", [])):
+            raise ValueError("Geometry Nodes reported an evaluation error")
+        output = next(
+            (
+                n
+                for n in mod.node_group.nodes
+                if n.type == "GROUP_OUTPUT" and n.is_active_output
+            ),
+            None,
+        )
+        if not output or not any(
+            s.type == "GEOMETRY" and s.enabled and s.is_linked for s in output.inputs
+        ):
+            raise ValueError("Missing or disconnected active geometry output")
+
+
 def measure(ob, reference=None, dependencies=True):
     evaluated = ob.evaluated_get(bpy.context.evaluated_depsgraph_get())
     if evaluated.type != "MESH":
         raise ValueError("A mesh output is required")
+    validate_evaluation(evaluated)
     mesh = evaluated.data
     if len(mesh.vertices) > 250000 or len(mesh.polygons) > 250000:
         raise ValueError("Geometry inspection budget exceeded")
@@ -91,7 +115,10 @@ def measure(ob, reference=None, dependencies=True):
         result["min_" + axis] = lo
         result["max_" + axis] = hi
     boxes = [bounds([points[i] for i in group]) for group in groups]
-    centers = [tuple((lo + hi) / 2 for lo, hi in box) for box in boxes]
+    centers = [
+        tuple(math.fsum(points[i][j] for i in ids) / len(ids) for j in range(3))
+        for ids in groups
+    ]
     result["duplicate_centers"] = len(centers) - len(set(centers))
     if 1 < len(groups) <= 512:
         result["min_center_distance"] = min(

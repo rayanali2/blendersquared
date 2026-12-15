@@ -8,6 +8,7 @@ from bpy.props import StringProperty, EnumProperty
 ACTIONS = dict(
     inspect="Inspect Tool",
     create="Create Test",
+    remove="Remove Last Test",
     run="Run Checks",
     investigate="Investigate",
     view="View Failure",
@@ -37,12 +38,28 @@ def act(context, task):
     else:
         from .engineering.inspect_tool import inspect_object
         from .engineering.rules import interpret, save_rule
-        from .engineering.repair import inspect_candidate, apply_verified, propose_repair
+        from .engineering.repair import (
+            inspect_candidate,
+            apply_verified,
+            propose_repair,
+        )
 
     ob = context.active_object
     s = context.scene.tm_author
     if not ob or not ob.select_get() or ob.type != "MESH":
         raise ValueError("Select a mesh with a Geometry Nodes modifier")
+    if task not in ("apply", "save", "view"):
+        s.patch = ""
+    if task == "remove":
+        records = json.loads(ob.get("engineering_tests", "[]"))
+        if records:
+            records.pop()
+            ob["engineering_tests"] = json.dumps(records)
+        elif "engineering_rule" in ob:
+            del ob["engineering_rule"]
+        else:
+            raise ValueError("No tests on this object")
+        return f"{len(suite(ob))} tests remain on {ob.name}"
     if task == "inspect":
         data = inspect_object(ob, "live")
         controls = [
@@ -65,6 +82,10 @@ def act(context, task):
             raise ValueError(next(iter(test.values())))
         records = json.loads(ob.get("engineering_tests", "[]"))
         item = dict(expectation=s.expectation, assertion=test)
+        if test["metric"] == "changed":
+            item["reference"] = inspect_candidate(ob, [])["measurements"][
+                "geometry_hash"
+            ]
         if item not in records:
             records.append(item)
         ob["engineering_tests"] = json.dumps(records)
@@ -73,7 +94,14 @@ def act(context, task):
     rules = suite(ob)
     if not rules:
         raise ValueError("Create a test for this object first")
-    checks = [r["assertion"] for r in rules]
+    checks = [
+        (
+            dict(r["assertion"], reference=r["reference"])
+            if r.get("reference")
+            else r["assertion"]
+        )
+        for r in rules
+    ]
     if task == "save":
         if not ob.modifiers or ob.modifiers[-1].type != "NODES":
             raise ValueError("Expected final Geometry Nodes modifier")
@@ -83,7 +111,14 @@ def act(context, task):
         binding = dict(object=ob.name, modifier=ob.modifiers[-1].name)
         output = [
             save_rule(
-                r["expectation"], binding, r["assertion"], context.scene.frame_current
+                r["expectation"],
+                (
+                    dict(binding, reference=r["reference"])
+                    if r.get("reference")
+                    else binding
+                ),
+                r["assertion"],
+                context.scene.frame_current,
             )
             for r in rules
         ]
@@ -165,13 +200,29 @@ class TM_PT_engineering(bpy.types.Panel):
                 context.active_object.name if context.active_object else "Select a mesh"
             )
         )
+        try:
+            records = suite(context.active_object) if context.active_object else []
+            for record in records:
+                test = record["assertion"]
+                layout.label(
+                    text=f"{test['metric']} {test['comparison']} {test['value']:g} ± {test['tolerance']:g}"
+                )
+        except (TypeError, AttributeError, ValueError, KeyError):
+            layout.label(text="Unreadable saved rule", icon="ERROR")
+            return
         for k, v in ACTIONS.items():
+            if k == "remove" and not records:
+                continue
             if k == "create":
                 layout.prop(s, "expectation", text="")
                 layout.prop(s, "port")
             if k == "save":
                 layout.prop(s, "destination", text="")
-            if k == "apply" and not s.patch:
+            if k == "apply" and (
+                not s.patch
+                or not context.active_object
+                or json.loads(s.patch)["object"] != context.active_object.name
+            ):
                 continue
             layout.operator("tm.engineering", text=v).action = k
         for line in textwrap.wrap(s.finding, 32):

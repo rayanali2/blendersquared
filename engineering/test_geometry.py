@@ -19,6 +19,13 @@ rule = save_rule(
     dict(metric="intersections", comparison="==", value=0, tolerance=0),
 )
 assert replay(rule, "other")["status"] == "inconclusive"
+for corrupt in (
+    dict(rule, binding=[]),
+    dict(rule, schema=True),
+    dict(rule, when={"frame": 1, "unhandled": True}),
+    dict(rule, evidence=[]),
+):
+    assert replay(corrupt, "fixture")["status"] == "inconclusive"
 assert replay({}, "fixture")["status"] == "inconclusive"
 assert replay(dict(rule, assertion={}), "fixture")["status"] == "inconclusive"
 bpy.ops.mesh.primitive_cube_add(location=(2, 0, 0))
