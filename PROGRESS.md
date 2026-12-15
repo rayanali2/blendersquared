@@ -90,3 +90,7 @@ BLENDER_USER_RESOURCES="$d/profile" "$B4" --factory-startup --offline-mode -Y "$
 ```
 
 Next is resolving remaining interpretation errors and verifying the release gates.
+
+## Verification checkpoint
+
+The final language, deterministic geometry, desktop and offline gates passed at 1cf4d2f. Active graph checks reject animated disabled and disconnected modifiers. A changed rule stores a baseline geometry hash. Three shipped historical failures plus the reduced Array replayed three times each. The draft stack remains unmerged. Next, validate a second external procedural asset with an independent maintainer and measure how often optional bindings trigger dependency warnings. Human trials remain unverified.
