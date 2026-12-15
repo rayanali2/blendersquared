@@ -1,0 +1,14 @@
+{
+  "fixture": "../fixtures/independent.blend",
+  "object": "Translated",
+  "modifier": "Nodes",
+  "old": "MN611 Before",
+  "new": "MN611 Fixed",
+  "frame": 1,
+  "tolerances": {
+    "distance": 1e-05,
+    "bounds": 1e-05
+  },
+  "samples": 2048,
+  "expected": "different"
+}

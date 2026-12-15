@@ -1,0 +1,14 @@
+{
+  "fixture": "../../fixtures/controls.blend",
+  "object": "Control",
+  "modifier": "Nodes",
+  "old": "Base",
+  "new": "Empty",
+  "frame": 1,
+  "tolerances": {
+    "distance": 1e-05,
+    "bounds": 1e-05
+  },
+  "samples": 2048,
+  "expected": "different"
+}
