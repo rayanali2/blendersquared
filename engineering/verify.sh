@@ -13,6 +13,7 @@ check(){
     test "$actual" = "$1"
 }
 fixtures=engineering/fixtures/repairs
+python3 -m engineering.test_grounding
 run -P engineering/test_geometry.py
 run -P engineering/test_evaluation.py
 run "$fixtures/repairs.blend" -P engineering/test_repair.py -- "$out"

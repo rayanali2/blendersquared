@@ -1,5 +1,6 @@
 """Portable test contracts. Interpreter output is a proposal until validated."""
 
+from decimal import Decimal
 import math
 import re
 from tool_maker.author import Planner, choices, obj
@@ -151,6 +152,12 @@ def interpret(request, port=18097):
     request = digits(request.lower())
     model = Planner(request, [], {}, port=port)
     rule = model.infer(PROMPT, dict(expectation=request), FORM, "assertion")
+    return bind_proposal(request, rule)
+
+
+def bind_proposal(request, proposal):
+    """Bind and verify a model proposal. Also usable by offline safety tests."""
+    rule = dict(proposal)
     if rule["metric"] == "clarify":
         return {"question": "What numerical limit and units should this test use?"}
     if rule["metric"] == "unsupported":
@@ -227,7 +234,7 @@ def interpret(request, port=18097):
                 if unit.startswith(("mm", "milli"))
                 else 0.01 if unit.startswith(("cm", "centi")) else 1
             )
-            rule[field] = float(amount) * factor
+            rule[field] = float(Decimal(amount) * Decimal(str(factor)))
     # Validate polarity and dimensional consistency of an alarm phrased as a forbidden inequality.
     if alarm and not re.search(r"\b(no|not) (more|less|fewer|greater) than", text):
         if re.search(
@@ -265,6 +272,12 @@ def interpret(request, port=18097):
     ):
         return {
             "question": "This condition would accept every nonnegative value. What minimum should pass?"
+        }
+    if defect and (
+        rule["comparison"] == ">=" or (rule["comparison"] == "==" and rule["value"] > 0)
+    ):
+        return {
+            "question": "This would require defects to pass. What is the maximum allowed count?"
         }
     if defect and not numbers and (rule["comparison"] != "==" or rule["value"] != 0):
         return {"question": "How many defects are allowed?"}
